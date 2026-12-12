@@ -141,6 +141,7 @@ const list = [
   'WhoisQuery',
   'MtrQuery',
   'BDPCalc',
+  'NVRCalc',
   'RobotsTxtGenerator',
   'CSRGenerator',
   'WebSocketDebug',

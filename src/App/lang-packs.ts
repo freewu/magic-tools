@@ -129,6 +129,7 @@ import DnsQuery from './DnsQuery/lang';
 import WhoisQuery from './WhoisQuery/lang';
 import MtrQuery from './MtrQuery/lang';
 import BDPCalc from './BDPCalc/lang';
+import NVRCalc from './NVRCalc/lang';
 import RobotsTxtGenerator from './RobotsTxtGenerator/lang';
 import CSRGenerator from './CSRGenerator/lang';
 import AppStore from './AppStore/lang';
@@ -298,6 +299,7 @@ export const langPacks = {
   WhoisQuery: WhoisQuery,
   MtrQuery: MtrQuery,
   BDPCalc: BDPCalc,
+  NVRCalc: NVRCalc,
   RobotsTxtGenerator: RobotsTxtGenerator,
   CSRGenerator: CSRGenerator,
   AppStore,
