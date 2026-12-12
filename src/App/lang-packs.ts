@@ -128,6 +128,7 @@ import WebTDKCheck from './WebTDKCheck/lang';
 import DnsQuery from './DnsQuery/lang';
 import WhoisQuery from './WhoisQuery/lang';
 import MtrQuery from './MtrQuery/lang';
+import BDPCalc from './BDPCalc/lang';
 import RobotsTxtGenerator from './RobotsTxtGenerator/lang';
 import CSRGenerator from './CSRGenerator/lang';
 import AppStore from './AppStore/lang';
@@ -296,6 +297,7 @@ export const langPacks = {
   DnsQuery: DnsQuery,
   WhoisQuery: WhoisQuery,
   MtrQuery: MtrQuery,
+  BDPCalc: BDPCalc,
   RobotsTxtGenerator: RobotsTxtGenerator,
   CSRGenerator: CSRGenerator,
   AppStore,
