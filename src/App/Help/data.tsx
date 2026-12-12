@@ -94,6 +94,33 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2026-12-12 V2.28.0 Release", "2026-12-12 V2.28.0 Release", "2026-12-12 V2.28.0 Release"),
+    items: trio(
+      [
+        "新增应用: 带宽时延积 (BDP) 计算 / NVR 存储计算 / RAID 容量计算 (工具总数 162 → 165, 「站长工具」由 16 个增加到 19 个)",
+        "新增功能: BDP 计算按 带宽 × RTT 给出在途包数与建议 TCP 窗口 (2 × BDP), 超过 65535 字节时给出 RFC 7323 窗口缩放系数与 tcp_rmem 建议值, 附 RTT / 带宽参考表",
+        "新增功能: NVR 存储计算按码率、小时数、天数、路数与冗余百分比估算录像容量, 给出硬盘数量与余量, 内置 720P ~ 4K 的 H.264 / H.265 码率参考表, 容量按厂商标称十进制换算并提示系统内 1024 进制显示会偏小",
+        "新增功能: RAID 容量计算覆盖 RAID0/1/5/6/10/50/60 与 JBOD, 给出可用容量 / 裸容量 / 利用率 / 校验盘 / 容错能力并折算 TiB, 内置最少盘数、偶数盘与完整分组校验, 附同级对比表与级别对照表",
+        "体验改进: 罗马数字撤下应用中心的 NEW 徽标 (由 BDP / NVR / RAID 三个站长工具接替)",
+      ],
+      [
+        "新增應用: 頻寬延遲積 (BDP) 計算 / NVR 儲存計算 / RAID 容量計算 (工具總數 162 → 165, 「站長工具」由 16 個增加到 19 個)",
+        "新增功能: BDP 計算依 頻寬 × RTT 給出在途封包數與建議 TCP 視窗 (2 × BDP), 超過 65535 位元組時給出 RFC 7323 視窗縮放係數與 tcp_rmem 建議值, 附 RTT / 頻寬參考表",
+        "新增功能: NVR 儲存計算依位元率、小時數、天數、路數與冗餘百分比估算錄影容量, 給出硬碟數量與餘量, 內建 720P ~ 4K 的 H.264 / H.265 位元率參考表, 容量依廠商標稱十進位換算並提示系統內 1024 進位顯示會偏小",
+        "新增功能: RAID 容量計算涵蓋 RAID0/1/5/6/10/50/60 與 JBOD, 給出可容量 / 裸容量 / 使用率 / 校驗碟 / 容錯能力並折算 TiB, 內建最少碟數、偶數碟與完整分組校驗, 附同級對比表與級別對照表",
+        "體驗改進: 羅馬數字撤下應用中心的 NEW 徽標 (由 BDP / NVR / RAID 三個站長工具接替)",
+      ],
+      [
+        "New apps: Bandwidth-Delay Product (BDP) Calculator / NVR Storage Calculator / RAID Capacity Calculator (tools 162 → 165, Webmaster 16 → 19)",
+        "New features: the BDP calculator derives in-flight packets and the recommended TCP window (2 × BDP) from bandwidth × RTT, reports the RFC 7323 window scale factor and a tcp_rmem suggestion above 65535 bytes, and ships RTT / bandwidth reference tables",
+        "New features: the NVR storage calculator estimates recording capacity from bitrate, hours per day, retention days, camera count and a redundancy percentage, shows the disk count and spare headroom, and includes H.264 / H.265 bitrate tables for 720P through 4K with vendor decimal capacity plus a note that 1024-based OS figures look smaller",
+        "New features: the RAID calculator covers RAID0/1/5/6/10/50/60 and JBOD, reporting usable / raw capacity, utilization, parity disks and fault tolerance in TiB, validating minimum disk counts, even disks and complete groups, with level comparison and reference tables",
+        "Improvements: Roman Numerals dropped its App Center NEW badge (now used by the three new webmaster tools)",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-11-25 V2.27.0 Release", "2026-11-25 V2.27.0 Release", "2026-11-25 V2.27.0 Release"),
     items: trio(
       [
