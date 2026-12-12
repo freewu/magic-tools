@@ -142,6 +142,7 @@ const list = [
   'MtrQuery',
   'BDPCalc',
   'NVRCalc',
+  'RAIDCalc',
   'RobotsTxtGenerator',
   'CSRGenerator',
   'WebSocketDebug',

@@ -130,6 +130,7 @@ import WhoisQuery from './WhoisQuery/lang';
 import MtrQuery from './MtrQuery/lang';
 import BDPCalc from './BDPCalc/lang';
 import NVRCalc from './NVRCalc/lang';
+import RAIDCalc from './RAIDCalc/lang';
 import RobotsTxtGenerator from './RobotsTxtGenerator/lang';
 import CSRGenerator from './CSRGenerator/lang';
 import AppStore from './AppStore/lang';
@@ -300,6 +301,7 @@ export const langPacks = {
   MtrQuery: MtrQuery,
   BDPCalc: BDPCalc,
   NVRCalc: NVRCalc,
+  RAIDCalc: RAIDCalc,
   RobotsTxtGenerator: RobotsTxtGenerator,
   CSRGenerator: CSRGenerator,
   AppStore,

@@ -1,0 +1,101 @@
+// RAIDCalc 语言包: 名称 (zh-CN = define.tsx AppName 默认; 缺省回退 zh-CN)
+export default {
+  default: 'zh-CN',
+  'zh-TW': { appName: "RAID 容量計算" },
+  en: { appName: "RAID Capacity Calculator" },
+} as const;
+
+// 界面文案词条 (zh 短语即 key; 缺 zh-CN 时回退原文)
+const raidlangRows: Record<string, [string, string]> = {
+  'RAID 容量计算器': ['RAID 容量計算器', 'RAID capacity calculator'],
+  '按磁盘数量与单盘容量计算各 RAID 级别的可用容量、冗余开销与容错能力。容量按厂商标称的十进制换算 (1 TB = 1000 GB), 同时折算成系统内显示的 TiB。': ['依磁碟數量與單碟容量計算各 RAID 級別的可容量、冗餘開銷與容錯能力。容量依廠商標稱的十進位換算 (1 TB = 1000 GB), 同時折算成系統內顯示的 TiB。', 'Work out the usable capacity, redundancy overhead and fault tolerance of each RAID level from the disk count and disk size. Capacities follow the vendor decimal convention (1 TB = 1000 GB) and are also converted to the TiB an OS would display.'],
+  '参数': ['參數', 'Parameters'],
+  'RAID 级别': ['RAID 級別', 'RAID level'],
+  '磁盘数量': ['磁碟數量', 'Disks'],
+  '热备盘': ['熱備碟', 'Hot spares'],
+  '单盘容量': ['單碟容量', 'Disk size'],
+  '每组盘数': ['每組碟數', 'Disks per group'],
+  '块': ['顆', ''],
+  '清空': ['清空', 'Clear'],
+  '快速示例:': ['快速範例:', 'Quick examples:'],
+  '4 盘 4TB RAID5': ['4 顆 4TB RAID5', '4 × 4TB RAID5'],
+  '8 盘 8TB RAID6': ['8 顆 8TB RAID6', '8 × 8TB RAID6'],
+  '12 盘 1.2TB RAID10': ['12 顆 1.2TB RAID10', '12 × 1.2TB RAID10'],
+  '24 盘 16TB RAID60': ['24 顆 16TB RAID60', '24 × 16TB RAID60'],
+  '计算结果': ['計算結果', 'Result'],
+  '可用容量': ['可容量', 'Usable capacity'],
+  '系统内显示约': ['系統內顯示約', 'Shown by the OS as'],
+  '裸容量': ['裸容量', 'Raw capacity'],
+  '冗余 + 热备占用': ['冗餘 + 熱備佔用', 'Redundancy + hot spare'],
+  '容量利用率': ['容量使用率', 'Utilization'],
+  '校验 / 镜像盘': ['校驗 / 鏡像碟', 'Parity / mirror disks'],
+  '磁盘分配': ['磁碟分配', 'Disk allocation'],
+  '{n} 块': ['{n} 顆', '{n}'],
+  '数据盘 {d} 块 · 校验盘 {p} 块 · 热备 {s} 块': ['資料碟 {d} 顆 · 校驗碟 {p} 顆 · 熱備 {s} 顆', 'data {d} · parity {p} · hot spare {s}'],
+  '容错能力': ['容錯能力', 'Fault tolerance'],
+  '可坏 {n} 块': ['可壞 {n} 顆', '{n} disk(s) may fail'],
+  '{n} 块 × {cap} · 阵列 {a} 块 · 热备 {s} 块': ['{n} 顆 × {cap} · 陣列 {a} 顆 · 熱備 {s} 顆', '{n} × {cap} · array {a} · hot spare {s}'],
+  '{n} 块盘未能加入阵列 (可作为热备)': ['{n} 顆碟未能加入陣列 (可作為熱備)', '{n} disk(s) could not join the array (usable as hot spares)'],
+  '1 TB 标称 ≈ 0.909 TiB: 系统按 1024 进制显示, 与厂商标称的十进制不同, 采购时不要按 1 TB = 1024 GiB 估算。': ['1 TB 標稱 ≈ 0.909 TiB: 系統依 1024 進位顯示, 與廠商標稱的十進位不同, 採購時不要依 1 TB = 1024 GiB 估算。', 'A nominal 1 TB ≈ 0.909 TiB: the OS displays binary units, unlike the vendor decimal rating — do not plan capacity as 1 TB = 1024 GiB.'],
+  '同级对比 (当前盘数与单盘容量)': ['同級對比 (目前碟數與單碟容量)', 'Level comparison (current disks and disk size)'],
+  '级别': ['級別', 'Level'],
+  '状态': ['狀態', 'Status'],
+  '当前方案': ['目前方案', 'Current'],
+  '可组建': ['可組建', 'Buildable'],
+  'RAID 级别对照': ['RAID 級別對照', 'RAID level reference'],
+  '最少盘数': ['最少碟數', 'Min disks'],
+  '可用容量公式': ['可容量公式', 'Usable capacity'],
+  '容错': ['容錯', 'Tolerance'],
+  '适用场景': ['適用情境', 'Typical use'],
+  '计算说明': ['計算說明', 'Notes'],
+  '容量按厂商标称的十进制换算 (1 TB = 1000 GB), 系统内按 1024 进制显示, 因此 1 TB 硬盘实际显示约 931 GiB。': ['容量依廠商標稱的十進位換算 (1 TB = 1000 GB), 系統內依 1024 進位顯示, 因此 1 TB 硬碟實際顯示約 931 GiB。', 'Capacity uses the vendor decimal convention (1 TB = 1000 GB) while operating systems display binary units, so a 1 TB disk shows about 931 GiB.'],
+  '热备盘不参与阵列容量计算, 仅在故障时顶替, 计算时已从阵列盘中扣除。': ['熱備碟不參與陣列容量計算, 僅在故障時頂替, 計算時已從陣列碟中扣除。', 'Hot spares do not contribute capacity — they only take over after a failure and are excluded from the array disks here.'],
+  'RAID50 / RAID60 按完整分组计算, 不足一组的磁盘不会计入容量, 可考虑作为热备。': ['RAID50 / RAID60 依完整分組計算, 不足一組的磁碟不會計入容量, 可考慮作為熱備。', 'RAID50 / RAID60 are computed over complete groups; disks that do not fill a group add no capacity and are better used as hot spares.'],
+  'RAID 只解决磁盘故障导致的可用性问题, 不是备份; 仍需要独立的数据备份与快照策略。': ['RAID 只解決磁碟故障導致的可用性問題, 不是備份; 仍需要獨立的資料備份與快照策略。', 'RAID only addresses availability after a disk failure — it is not a backup. Keep an independent backup and snapshot policy.'],
+  '大容量盘重建 RAID5 耗时长、期间再坏一块盘即丢数据, 生产环境建议 RAID6 或 RAID10。': ['大容量碟重建 RAID5 耗時長、期間再壞一顆碟即遺失資料, 生產環境建議 RAID6 或 RAID10。', 'Rebuilding RAID5 with large disks takes a long time and a second failure during rebuild loses data — RAID6 or RAID10 is recommended in production.'],
+  '未知的 RAID 级别': ['未知的 RAID 級別', 'Unknown RAID level'],
+  '磁盘数量必须大于 0': ['磁碟數量必須大於 0', 'The disk count must be greater than 0'],
+  '单盘容量必须大于 0': ['單碟容量必須大於 0', 'The disk size must be greater than 0'],
+  '热备盘数量不能为负数': ['熱備碟數量不能為負數', 'Hot spare count cannot be negative'],
+  '热备盘数量必须小于磁盘总数': ['熱備碟數量必須小於磁碟總數', 'Hot spares must be fewer than the total disks'],
+  '当前级别至少需要 {n} 块盘 (不含热备)': ['目前級別至少需要 {n} 顆碟 (不含熱備)', 'This level needs at least {n} disks (excluding hot spares)'],
+  'RAID10 需要偶数块盘': ['RAID10 需要偶數顆碟', 'RAID10 requires an even number of disks'],
+  '{level} 每组盘数至少为 {n}': ['{level} 每組碟數至少為 {n}', '{level} needs at least {n} disks per group'],
+  '每组盘数不能大于阵列磁盘数': ['每組碟數不能大於陣列磁碟數', 'Disks per group cannot exceed the array disks'],
+  '{level} 至少需要 2 个完整分组': ['{level} 至少需要 2 個完整分組', '{level} needs at least 2 complete groups'],
+  '当前参数下没有可用数据盘': ['目前參數下沒有可用資料碟', 'No usable data disks with these parameters'],
+  'n × 单盘容量': ['n × 單碟容量', 'n × disk size'],
+  '⌊n ÷ 2⌋ × 单盘容量': ['⌊n ÷ 2⌋ × 單碟容量', '⌊n ÷ 2⌋ × disk size'],
+  '(n − 1) × 单盘容量': ['(n − 1) × 單碟容量', '(n − 1) × disk size'],
+  '(n − 2) × 单盘容量': ['(n − 2) × 單碟容量', '(n − 2) × disk size'],
+  '(n ÷ 2) × 单盘容量': ['(n ÷ 2) × 單碟容量', '(n ÷ 2) × disk size'],
+  '组数 × (每组盘数 − 1) × 单盘容量': ['組數 × (每組碟數 − 1) × 單碟容量', 'groups × (disks per group − 1) × disk size'],
+  '组数 × (每组盘数 − 2) × 单盘容量': ['組數 × (每組碟數 − 2) × 單碟容量', 'groups × (disks per group − 2) × disk size'],
+  '无冗余, 任意一块盘故障即全部数据丢失': ['無冗餘, 任一顆碟故障即全部資料遺失', 'No redundancy — a single disk failure loses everything'],
+  '每个镜像组可坏 1 块': ['每個鏡像組可壞 1 顆', 'One disk per mirror group may fail'],
+  '可坏 1 块': ['可壞 1 顆', '1 disk may fail'],
+  '可坏 2 块': ['可壞 2 顆', '2 disks may fail'],
+  '每组可坏 1 块': ['每組可壞 1 顆', 'One disk per group may fail'],
+  '每组可坏 2 块': ['每組可壞 2 顆', 'Two disks per group may fail'],
+  '无冗余, 单盘故障仅影响该盘数据': ['無冗餘, 單碟故障僅影響該碟資料', 'No redundancy — a disk failure only loses that disk'],
+  '临时数据、缓存、可重建的中间结果': ['暫存資料、快取、可重建的中間結果', 'Scratch data, caches, rebuildable intermediate results'],
+  '系统盘、小容量高可靠场景': ['系統碟、小容量高可靠情境', 'Boot disks and small, highly reliable setups'],
+  '读多写少的文件服务、备份存储': ['讀多寫少的檔案服務、備份儲存', 'Read-heavy file services and backup storage'],
+  '大容量盘、重建窗口长的归档存储': ['大容量碟、重建視窗長的歸檔儲存', 'Large disks and archive storage with long rebuild windows'],
+  '数据库、虚拟化等对 IO 与可靠性要求高的场景': ['資料庫、虛擬化等對 IO 與可靠性要求高的情境', 'Databases and virtualization where IO and reliability matter'],
+  '容量与性能兼顾的中大型阵列': ['容量與效能兼顧的中大型陣列', 'Mid-to-large arrays balancing capacity and performance'],
+  '大容量、高可靠要求的分层存储': ['大容量、高可靠要求的分層儲存', 'Tiered storage needing high capacity and reliability'],
+  '单盘直通或简单容量叠加, 无冗余': ['單碟直通或簡單容量疊加, 無冗餘', 'Single-disk passthrough or simple capacity pooling, no redundancy'],
+};
+
+// 取词: 无命中回退 zh 原文 (与共享 ui-lang 行为一致)
+export const rd = (locale: string, zh: string): string => {
+  const hit = raidlangRows[zh];
+  if (!hit) return zh;
+  return locale === 'zh-TW' ? hit[0] : locale === 'en' ? hit[1] : zh;
+};
+export const rdT = (locale: string, zhTpl: string, vars?: Record<string, string | number>): string => {
+  let out = rd(locale, zhTpl);
+  if (vars) out = out.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+  return out;
+};
