@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能開發工具箱 —— 10 大分類、162 個實用工具，桌面 + Web 雙端。**
+**全能開發工具箱 —— 10 大分類、165 個實用工具，桌面 + Web 雙端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -48,11 +48,11 @@ Base64 圖片 · ASCII 圖片 · 程式碼截圖 · ICO 生成 · App Icon 生�
 ### 🎲 產生器 *(15)*
 二維碼生成(批次, logo/標籤) · 條碼生成(CODE128/EAN/UPC/CODE39/ITF/MSI/Pharmacode) · 密碼生成(強度分析) · OTP 密碼產生器(TOTP/HOTP, 二維碼匯出) · htpasswd 生成 · 資料產生(JSON/CSV/SQL) · 點陣字產生器 · 數獨產生器(4/6/9 宮格, 唯一解, A4 列印) · 字帖產生器(米字格/田字格/回宮格/作文格, A4 列印) · Cron 規則產生(解析 + 下次執行時間) · .gitignore 產生(60+ 現成範本: 語言/框架與工具/編輯器/作業系統, 技術棧一鍵組合, 自訂追加, 跨範本自動去重) · 白板(Excalidraw 無限畫布: 圖形/箭頭/文字/手繪, 本機自動儲存, 匯出 PNG/SVG/畫布檔案 —— 不連網、無協作) · 聊天產生器(9 種平台風格: 微信/QQ/Slack/Telegram/Discord/WhatsApp/LINE/釘釘/飛書, 手機或桌面視窗預覽, 文字/圖片/語音/時間分隔四類訊息, 微信另支援紅包/轉帳卡片, 可設定聊天標題、暱稱、頭像、勿擾與手機狀態列, 匯出 PNG) · 拼豆圖紙 (上傳圖片產生拼豆圖紙: 6 種品牌色卡 (MARD / COCO / Artkal / Artkal Mini / Perler / Hama)、圖紙豆數、用色數限制、CIEDE2000 感知匹配、抖動、自動去背景、亮度/對比度/飽和度、畫筆/橡皮/換色/魔棒與復原重做、熨燙用的鏡像預覽、總豆數/成品尺寸/拼豆板統計, 匯出可列印 PNG 與色號/用量 CSV) · 假裝開會 (三套會議軟體介面 —— 騰訊會議 / Zoom / Microsoft Teams：假參與者頭像與名牌、隨機高亮的發言者、走動的計時器、會逐條到來的聊天訊息、參與者清單、假分享螢幕投影片、沉浸全螢幕 (Esc 離開)、自己的畫面可用攝影機或上傳照片代替、可合成背景人聲營造「辦公室很忙」氛圍)
 
-### 🎮 遊戲 *(6)*
+### 🎮 遊戲 *(9)*
 2048(4×4 / 5×5 / 6×6 棋盤上合併數字, 方向鍵 / WASD / 滑動操作, 可復原最近 20 步, 最高分依棋盤分別記錄, 達到目標後還能繼續挑戰, 桌面版與 Web 版都能玩) · 俄羅斯方塊(10×20 經典下落方塊: 方向鍵 / WASD 移動, X·Z 雙向旋轉, 空白鍵硬降, C 暫存, 7-bag 隨機器 + 3 個方塊預覽, 幽靈方塊落點提示, 貼牆自動微調; 軟降 / 硬降計分, 一次消 1~4 行依等級翻倍計分 (每消 10 行升級, 等級越高下落越快), 記錄最高分, 支援全螢幕) · 掃雷(經典排雷: 初級 9×9/10 雷、中級 16×16/40 雷、高級 30×16/99 雷, 也可自訂寬高與雷數, 首點及 3×3 鄰域必定無雷, 右鍵 旗 → 問號 → 空 循環標記, 雙擊 / 中鍵一鍵連開, 觸屏長按插旗, 每種棋盤分別記錄最快通關用時, 三檔格子大小, 計時與全螢幕) · NES 模擬器(用 jsnes 核心在本機跑 .nes 遊戲: 拖入或選擇檔案即可開始, 顯示卡帶 Mapper / PRG / CHR / 制式 / 鏡像 / 電池存檔, 虛擬十字鍵, 支援 USB / 藍牙手把, 鍵位可逐個重綁, F5 / F8 快速存讀檔 + .nesstate 存檔匯入匯出, PNG 截圖, 0.5×~2× 倍速與音量調節, 暫停 / 重置 / 全螢幕, 全螢幕時畫面底部浮出虛擬按鍵 (可關 / 可調透明度, 按下有動效)) · Sega 模擬器(用 Genesis Plus GX 的 WebAssembly 核心 + EmulatorJS 4.2.3 在本機跑 Mega Drive / Genesis、Master System、Game Gear 遊戲: 選擇或拖入 .md / .bin / .gen / .smd / .sms / .gg 檔案 (也支援 .zip / .7z 壓縮檔自動解壓), 依副檔名自動判定機型, 顯示機型 / 檔案大小 / 核心版本, 預設音量與自動全螢幕可設, 支援即時存檔與依 ROM 名記住電池存檔, 鍵盤鍵位可逐個重綁 (點一下按鍵再按新鍵, 存本機, 執行中即時生效), 畫面上的半透明虛擬按鍵 (透明度可調, 按鍵按下有動效), 手把支援, 全螢幕, 完全離線執行) · 貪吃蛇(經典 20×20 貪吃蛇: 四段速度與四段尺寸, 記分與設定都在棋盤上方, 可開穿牆與 12 格固定障礙, 限時 9 秒的金蘋果 30 分, 方向鍵 / WASD 轉向 (帶轉向佇列), 手機滑動棋盤或點螢幕方向盤, 音效用 Web Audio 現場合成, 最高分存本機, 支援全螢幕, 桌面版與 Web 版都能玩)
 
-### 🌐 站長工具 *(16)*
-HTML 標籤去除 · 瀏覽器指紋 · CSR 申請文件(本機產生 RSA 私鑰 + PKCS#10 請求, 支援 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 檢查 · 關鍵詞密度 · 網頁TDK 資訊檢測 · DNS 查詢(僅桌面版) · Whois 查詢(僅桌面版) · MTR 查詢(僅桌面版: traceroute + ping, 逐跳丟包/RTT/抖動) · robots.txt 生成 · iptables 規則(日常情境一鍵產生: 開放連接埠 / 封鎖 IP / 封鎖網段 / 連接埠轉發; 也可解析現有規則或依表單產生指令, 支援 iptables-save) · tc 規則(HTB / TBF / netem 限速與弱網模擬, 入口限速走 ifb) · nginx 設定(靜態站點 / SPA / PHP / 反向代理, 含 TLS、gzip、靜態快取、限流、防盜連, 直接產生 vhost 設定檔)
+### 🌐 站長工具 *(19)*
+HTML 標籤去除 · 瀏覽器指紋 · CSR 申請文件(本機產生 RSA 私鑰 + PKCS#10 請求, 支援 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 檢查 · 關鍵詞密度 · 網頁TDK 資訊檢測 · DNS 查詢(僅桌面版) · Whois 查詢(僅桌面版) · MTR 查詢(僅桌面版: traceroute + ping, 逐跳丟包/RTT/抖動) · robots.txt 生成 · iptables 規則(日常情境一鍵產生: 開放連接埠 / 封鎖 IP / 封鎖網段 / 連接埠轉發; 也可解析現有規則或依表單產生指令, 支援 iptables-save) · tc 規則(HTB / TBF / netem 限速與弱網模擬, 入口限速走 ifb) · nginx 設定(靜態站點 / SPA / PHP / 反向代理, 含 TLS、gzip、靜態快取、限流、防盜連, 直接產生 vhost 設定檔) · 頻寬延遲積計算(頻寬 × RTT 算鏈路上在途資料量, 給出在途封包數與建議 TCP 視窗 2 × BDP, 超 65535 位元組時給 RFC 7323 視窗縮放係數與 tcp_rmem 建議值) · NVR 儲存計算(依位元率 × 每天小時數 × 保存天數 × 路數 + 冗餘百分比估算錄影容量, 給出總容量與所需硬碟數量 / 餘量, 內建 720P~4K 的 H.264 / H.265 位元率參考表, 點位元率即套用) · RAID 容量計算(RAID0/1/5/6/10/50/60 與 JBOD: 可容量 / 裸容量 / 使用率 / 校驗碟 / 容錯能力, 折算系統內 TiB, 含最少碟數、偶數碟與完整分組校驗, 同級對比表與級別對照表)
 
 ### 🧩 其他 *(19)*
 CSS 配色 · 行數統計 · 正則表達式 · 檔案比較 · 格子紙(可列印方格 / 點陣 / 橫線紙, A3·A4·B5·B6) · 鍵盤按鍵資訊 · Chmod 權限 · ASCII 文字 · CIDR 計算器 · WebSocket 偵錯 · 提詞器(調速/淡入淡出/逐行高亮/閱讀基準線可開關、自訂顏色並上下調整位置/全螢幕, 開始前可先倒計時, 空格 開始·暫停·取消倒計時, 預設值可在設定裡改/頁面一鍵儲存) · BOM 檢查(偵測 / 移除 / 新增 UTF-8·UTF-16·UTF-32 BOM, 編碼推測與文字預覽) · 節拍器(20~300 BPM, 拍號與拍內細分, 3 種音色 + 音量, 開始前預排拍倒計時, 全螢幕閃爍圓點, 連擊測速) · 螢幕錄製(瀏覽器專享: 擷取螢幕/視窗/分頁, 可選系統聲音與麥克風, 影格率·位元率·解析度可選, 一鍵儲存 WebM/MP4) · 二維碼解析(上傳/拖曳/貼上二維碼圖片, 用 jsQR 讀出內容: 網址·WiFi 配網·名片·郵件·電話·簡訊·座標·動態密碼, 結構化欄位顯示, 預覽圖上框出二維碼位置, 反色策略可調, 本機歷史記錄) · 敏感詞檢測(Aho–Corasick 掃描, 通用/小紅書/微信公眾號三套詞庫: 危險等級、命中位置與替換建議, 一鍵打碼與報告匯出, 寬鬆匹配可揪出「微 信」這類繞過寫法) · 番茄鐘(專注/短休/長休循環, 5 種內建合成提示音或指定自己的音訊檔, 提示音可設重複次數, 彈窗通知桌面端用系統彈窗, 時鐘背景與專注/休息數字配色可調, 背景可換成自己的圖片, 全螢幕支援空格/Enter 開始·暫停) · Zip 壓縮(拖曳檔案或資料夾並保留目錄層級, 壓縮等級 0~9, 自訂壓縮檔名, 重名自動加序號, 顯示壓縮前後體積) · Zip 解壓(項目清單依大小/時間顯示, 全選/反選, 文字與圖片線上預覽, 依壓縮檔內層級解壓到指定目錄, 單一項目也可直接下載, 中文檔名編碼 auto/UTF-8/GBK/Big5)
@@ -95,15 +95,15 @@ magic-tools
 │   │   ├── app-modules.ts    # 建置期用 import.meta.glob 靜態收集 (取代 webpack context 動態匯入)
 │   │   ├── app-i18n.ts       # 應用註冊表: appNameOf() 等取各工具/固定頁三語名稱
 │   │   ├── lang-packs.ts     # 彙總各工具 lang.ts 的預設語言包 (default 匯出)
-│   │   └── <工具>/           # 每工具一個目錄 (目前 162 個, 清單見下) — 兩步註冊
+│   │   └── <工具>/           # 每工具一個目錄 (目前 165 個, 清單見下) — 兩步註冊
 │   │       ├── define.tsx    # 註冊中繼資料: AppName(zh-CN 預設名) / Icon / Type(分組)
 │   │       ├── index.tsx     # 工具頁面元件 (預設匯出, 懶載入)
 │   │       ├── lang.ts       # 預設語言包 + 三語詞條 (zh 短語即 key, 值=[zh-TW, en]) + 本地取詞函式
 │   │       ├── lib.ts        # 純函式邏輯, 頁面與單測共用 (絕大多數工具)
-│   │       ├── lib.test.ts   # jest 單測 (147 個工具; 開發時用 `npm test -- src/App/<工具>` 只跑該工具)
-│   │       ├── data.ts       # 選項/常數表與型別 (79 個工具)
-│   │       ├── setting.tsx   # 設定中心內本工具的設定面板 (77 個工具)
-│   │       └── intro.tsx     # About/說明 三語內容 (59 個工具)
+│   │       ├── lib.test.ts   # jest 單測 (163 個工具; 開發時用 `npm test -- src/App/<工具>` 只跑該工具)
+│   │       ├── data.ts       # 選項/常數表與型別 (89 個工具)
+│   │       ├── setting.tsx   # 設定中心內本工具的設定面板 (88 個工具)
+│   │       └── intro.tsx     # About/說明 三語內容 (70 個工具)
 │   ├── layout/           # 主框架: 側邊欄/內容區
 │   ├── hook/             # 全域狀態: 主題/應用上下文
 │   └── lib/              # 共用工具庫
@@ -114,7 +114,7 @@ magic-tools
 
 ### `src/App/` 現有工具清單
 
-[`src/App/`](src/App/) 下現有 **162** 個工具目錄, 每個目錄 = 一個工具, 由其中 `define.tsx` 宣告。**新增工具需兩步登記**：(1) 把目錄名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 陣列 (該陣列決定側邊欄/應用中心選單順序與路由; `import.meta.glob` 只負責發現頁面元件, 不決定選單); (2) 把其 `lang.ts` 預設匯出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名稱與介面文案才能隨語言切換。按下表 `Type` 分組列出 (與側邊欄/上方功能總覽一致), 括號內為目錄數。除下列公共檔案外, 個別工具另有私有檔案 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
+[`src/App/`](src/App/) 下現有 **165** 個工具目錄, 每個目錄 = 一個工具, 由其中 `define.tsx` 宣告。**新增工具需兩步登記**：(1) 把目錄名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 陣列 (該陣列決定側邊欄/應用中心選單順序與路由; `import.meta.glob` 只負責發現頁面元件, 不決定選單); (2) 把其 `lang.ts` 預設匯出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名稱與介面文案才能隨語言切換。按下表 `Type` 分組列出 (與側邊欄/上方功能總覽一致), 括號內為目錄數。除下列公共檔案外, 個別工具另有私有檔案 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
 
 **🔐 加解密 *(23)*** — `AESCrypto` · `BlowfishCrypto` · `CaesarCrypto` · `ChaCha20Crypto` · `CiscoType7` · `DESCrypto` · `HillCrypto` · `RC2Crypto` · `RC4Crypto` · `RC5Crypto` · `RC6Crypto` · `RSACrypto` · `RabbitCrypto` · `RailFenceCrypto` · `SM2Crypto` · `SM4Crypto` · `SM9Crypto` · `TEACrypto` · `TripleDESCrypto` · `VigenereCrypto` · `XTEACrypto` · `XXTEACrypto` · `ZucCrypto`
 
@@ -130,7 +130,7 @@ magic-tools
 
 **🎲 產生器 *(15)*** — `BarcodeGenerator` · `BeadPatternGenerator` · `ChatGenerator` · `CopybookGenerator` · `CronRules` · `DotMatrixFont` · `FakeMeeting` · `GitignoreGenerator` · `HtpasswdGenerator` · `MockData` · `OTPGenerator` · `PasswordGenerator` · `QRCodeGenerator` · `SudokuGenerator` · `Whiteboard`
 
-**🌐 站長工具 *(16)*** — `BrowserFingerprint` · `CSRGenerator` · `CookieAnalyzer` · `DnsQuery` · `HtmlStripText` · `IptablesRules` · `KeywordDensity` · `MtrQuery` · `NginxConfig` · `RobotsTxtGenerator` · `SitemapCheck` · `TcRules` · `UrlExtract` · `UserAgentParser` · `WebTDKCheck` · `WhoisQuery`
+**🌐 站長工具 *(19)*** — `BDPCalc` · `BrowserFingerprint` · `CSRGenerator` · `CookieAnalyzer` · `DnsQuery` · `HtmlStripText` · `IptablesRules` · `KeywordDensity` · `MtrQuery` · `NVRCalc` · `NginxConfig` · `RAIDCalc` · `RobotsTxtGenerator` · `SitemapCheck` · `TcRules` · `UrlExtract` · `UserAgentParser` · `WebTDKCheck` · `WhoisQuery`
 
 **🎮 遊戲 *(9)*** — `Game2048` · `Tetris` · `Minesweeper` · `NesEmulator` · `GameBoy` · `FreeCell` · `SpiderSolitaire` · `SegaEmulator` · `Snake`
 
