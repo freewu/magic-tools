@@ -14,6 +14,7 @@ const shell: LangPack = {
     'cat.image': '图片',
     'cat.generator': '生成器',
     'cat.game': '游戏',
+    'cat.network': '网络工具',
     'cat.webmaster': '站长工具',
     'cat.misc': '其它',
     // 设置中心左侧「系统设置」分组
@@ -44,6 +45,7 @@ const shell: LangPack = {
     'cat.image': '圖片',
     'cat.generator': '產生器',
     'cat.game': '遊戲',
+    'cat.network': '網路工具',
     'cat.webmaster': '站長工具',
     'cat.misc': '其他',
     system: '系統設定',
@@ -68,6 +70,7 @@ const shell: LangPack = {
     'cat.image': 'Image Tools',
     'cat.generator': 'Generators',
     'cat.game': 'Games',
+    'cat.network': 'Network Tools',
     'cat.webmaster': 'Webmaster Tools',
     'cat.misc': 'Utilities',
     system: 'System',

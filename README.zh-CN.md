@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能开发工具箱 —— 10 大分类、165 个实用工具，桌面 + Web 双端。**
+**全能开发工具箱 —— 11 大分类、195 个实用工具，桌面 + Web 双端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -16,7 +16,7 @@
 
 ## ✨ 亮点
 
-- **100+ 常用开发工具**，按 10 大分类组织：编解码、类型转换、加解密、值计算、格式化、图片、生成器、游戏、站长工具与实用小工具。
+- **100+ 常用开发工具**，按 11 大分类组织：编解码、类型转换、加解密、值计算、格式化、图片、生成器、游戏、网络工具、站长工具与实用小工具。
 - **完整的密码学套件** —— 对称加密（AES / DES / 3DES / SM4 / ChaCha20 / Blowfish / Rabbit / RC2–RC6 / TEA / XTEA / XXTEA / 祖冲之 ZUC）、非对称（RSA / SM2 国密）、古典密码（凯撒 / 栅栏 / 维吉尼亚 / 希尔），以及 Cisco Type 7。
 - **哈希与 MAC** —— MD5、SHA-1/2、SHA-3、Keccak、SM3、BCrypt、Scrypt、PBKDF2、HKDF、HMAC、CMAC、KMAC，以及 BCC / LRC / CRC 校验。
 - **批量二维码 / 条形码** —— 一次生成多条并预览，桌面版一键选择文件夹导出全部 PNG。
@@ -50,6 +50,9 @@ Base64图片 · ASCII 图片 · 代码截图 · ICO 生成 · App Icon 生成 ·
 
 ### 🎮 游戏 *(9)*
 2048(4×4 / 5×5 / 6×6 棋盘上合并数字, 方向键 / WASD / 滑动操作, 可撤销最近 20 步, 最高分按棋盘分别记录, 达到目标后还能继续挑战, 桌面版与 Web 版都能玩) · 俄罗斯方块(10×20 经典下落方块: 方向键 / WASD 移动, X·Z 双向旋转, 空格硬降, C 暂存, 7-bag 随机器 + 3 个方块预览, 幽灵方块落点提示, 贴墙自动微调; 软降 / 硬降计分, 一次消 1~4 行按等级翻倍计分 (每消 10 行升级, 等级越高下落越快), 记录最高分, 支持全屏) · 扫雷(经典排雷: 初级 9×9/10 雷、中级 16×16/40 雷、高级 30×16/99 雷, 也可自定义宽高与雷数, 首点及 3×3 邻域必定无雷, 右键 旗 → 问号 → 空 循环标记, 双击 / 中键一键连开, 触屏长按插旗, 每种棋盘分别记录最快通关用时, 三档格子大小, 计时与全屏) · NES 模拟器(用 jsnes 核心在本地跑 .nes 游戏: 拖入或选择文件即可开始, 显示卡带 Mapper / PRG / CHR / 制式 / 镜像 / 电池存档, 虚拟十字键, 支持 USB / 蓝牙手柄, 键位可逐个重绑, F5 / F8 快速存读档 + .nesstate 存档导入导出, PNG 截屏, 0.5×~2× 倍速与音量调节, 暂停 / 重置 / 全屏, 全屏时画面底部浮出虚拟按键 (可关 / 可调透明度, 按下有动效)) · Sega 模拟器(用 Genesis Plus GX 的 WebAssembly 核心 + EmulatorJS 4.2.3 在本地跑 Mega Drive / Genesis、Master System、Game Gear 游戏: 选择或拖入 .md / .bin / .gen / .smd / .sms / .gg 文件 (也支持 .zip / .7z 压缩包自动解压), 按扩展名自动判定机型, 显示机型 / 文件大小 / 核心版本, 默认音量与自动全屏可设, 支持即时存档与按 ROM 名记忆电池存档, 键盘键位可逐个重绑 (点一下按键再按新键, 存本机, 运行中即时生效), 画面上的半透明虚拟按键 (透明度可调, 按键按下有动效), 手柄支持, 全屏, 完全离线运行) · 贪吃蛇(经典 20×20 贪吃蛇: 四档速度与四档尺寸, 记分与设置都在棋盘上方, 可开穿墙与 12 格固定障碍, 限时 9 秒的金苹果 30 分, 方向键 / WASD 转向 (带转向队列), 手机滑动棋盘或点屏幕方向盘, 音效用 Web Audio 现场合成, 最高分存本地, 支持全屏, 桌面版与 Web 版都能玩)
+
+### 🌐 网络工具 *(30)*
+IP 子网计算器(网络/广播/掩码/可用范围与二进制) · 子网划分工具(按前缀或子网数拆分) · 子网速查表(prefix / mask / wildcard / 主机数) · 通配符掩码计算器 · ACL 规则助手(通配符匹配与 ACL 生成) · MAC 地址处理(格式转换与厂商前缀) · VLAN ID 校验(1-4094 与保留 ID) · VLAN 规划工具(按部门分配 ID / 名称 / 网段) · 路由汇总计算器(多网段合并为最短前缀) · 掩码批量转换(prefix / mask / wildcard / hex 批量互转) · AS 号校验(公网 / 私网 / 保留) · 掩码二进制可视化(逐位展示网络位与主机位) · IP 地址排序(混合 IPv4 / CIDR 排序去重) · VLSM 规划计算器(按主机数分配变长子网) · IPv6 子网计算器(压缩 / 展开与子网划分) · IP 协议号查询(ICMP / TCP / UDP 等) · CIDR 地址空间可视化(按块展示占比) · 路由优先级对比(华为 / 思科等路由协议优先级) · 子网比特可视化 · VLAN 隔离可视化(同 VLAN / 跨 VLAN 通信) · 报文头部可视化(以太网 / IP / TCP / UDP) · 掩码数轴可视化 · 路由路径绘图器(逐跳路径与掩码) · MTU 分片可视化(分片偏移 / DF) · 端口速率双工看板(速率 / 双工 / 自协商兼容) · 公网/私网 IP 判断 · IPAM 地址规划器(已用 / 空闲 / 冲突与下一可用子网) · DHCP 地址池规划器(网关 / 地址池 / 排除范围 / 可用数) · DNS 记录校验器(A / AAAA / CNAME / MX / TXT 等) · 网段重叠批量检测器(多 CIDR 冲突检测)
 
 ### 🌐 站长工具 *(19)*
 HTML 标签去除 · 浏览器指纹 · CSR 申请文件(本机生成 RSA 私钥 + PKCS#10 请求, 支持 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 检查 · 关键词密度 · 网页TDK信息检测 · DNS 查询(仅桌面版) · Whois 查询(仅桌面版) · MTR 查询(仅桌面版: traceroute + ping, 逐跳丢包/RTT/抖动) · robots.txt 生成 · iptables 规则(日常场景一键生成: 开放端口 / 封禁 IP / 封禁网段 / 端口转发; 也可解析已有规则或按表单生成命令, 支持 iptables-save) · tc 规则(HTB / TBF / netem 限速与弱网模拟, 入口限速走 ifb) · nginx 配置(静态站点 / SPA / PHP / 反向代理, 含 TLS、gzip、静态缓存、限流、防盗链, 直接生成 vhost 配置文件) · 带宽时延积计算(带宽 × RTT 算链路上在途数据量, 给出在途包数与建议 TCP 窗口 2 × BDP, 超 65535 字节时给 RFC 7323 窗口缩放系数与 tcp_rmem 建议值) · NVR 存储计算(按码率 × 每天小时数 × 保存天数 × 路数 + 冗余百分比估算录像容量, 给出总容量与所需硬盘数量 / 余量, 内置 720P~4K 的 H.264 / H.265 码率参考表, 点码率即套用) · RAID 容量计算(RAID0/1/5/6/10/50/60 与 JBOD: 可用容量 / 裸容量 / 利用率 / 校验盘 / 容错能力, 折算系统内 TiB, 含最少盘数、偶数盘与完整分组校验, 同级对比表与级别对照表)
@@ -95,7 +98,7 @@ magic-tools
 │   │   ├── app-modules.ts    # 构建期用 import.meta.glob 静态收集 (替代 webpack context 动态导入)
 │   │   ├── app-i18n.ts       # 应用注册表: appNameOf() 等取各工具/固定页三语名称
 │   │   ├── lang-packs.ts     # 汇总各工具 lang.ts 的默认语言包 (default 导出)
-│   │   └── <工具>/           # 每工具一个目录 (当前 165 个, 清单见下) — 两步注册
+│   │   └── <工具>/           # 每工具一个目录 (当前 195 个, 清单见下) — 两步注册
 │   │       ├── define.tsx    # 注册元数据: AppName(zh-CN 默认名) / Icon / Type(分组)
 │   │       ├── index.tsx     # 工具页面组件 (默认导出, 懒加载)
 │   │       ├── lang.ts       # 默认语言包 + 三语词条 (zh 短语即 key, 值=[zh-TW, en]) + 本地取词函数
@@ -114,7 +117,7 @@ magic-tools
 
 ### `src/App/` 现有工具清单
 
-[`src/App/`](src/App/) 下现有 **165** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
+[`src/App/`](src/App/) 下现有 **195** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
 
 **🔐 加解密 *(23)*** — `AESCrypto` · `BlowfishCrypto` · `CaesarCrypto` · `ChaCha20Crypto` · `CiscoType7` · `DESCrypto` · `HillCrypto` · `RC2Crypto` · `RC4Crypto` · `RC5Crypto` · `RC6Crypto` · `RSACrypto` · `RabbitCrypto` · `RailFenceCrypto` · `SM2Crypto` · `SM4Crypto` · `SM9Crypto` · `TEACrypto` · `TripleDESCrypto` · `VigenereCrypto` · `XTEACrypto` · `XXTEACrypto` · `ZucCrypto`
 
@@ -129,6 +132,8 @@ magic-tools
 **🖼️ 图片 *(19)*** — `AppIconGenerator` · `AsciiImageGenerator` · `Base64Image` · `CodeShot` · `GifGenerator` · `GifSplit` · `IcoGenerator` · `ImageColor` · `ImageColorPicker` · `ImageGrayscale` · `ImageNegative` · `ImageResize` · `ImageSharpen` · `ImageSplit` · `ImageToSvg` · `ImageWatermark` · `PixelArt` · `PlaceholderImage` · `ShieldBadgeGenerator`
 
 **🎲 生成器 *(15)*** — `BarcodeGenerator` · `BeadPatternGenerator` · `ChatGenerator` · `CopybookGenerator` · `CronRules` · `DotMatrixFont` · `FakeMeeting` · `GitignoreGenerator` · `HtpasswdGenerator` · `MockData` · `OTPGenerator` · `PasswordGenerator` · `QRCodeGenerator` · `SudokuGenerator` · `Whiteboard`
+
+**🌐 网络工具 *(30)*** — `IpSubnetCalc` · `SubnetTool` · `SubnetCheatSheet` · `WildcardMask` · `AclTool` · `MacTool` · `VlanCheck` · `VlanPlanner` · `RouteSum` · `MaskBatch` · `AsCheck` · `MaskBinary` · `IpSort` · `VlsmCalc` · `Ipv6Subnet` · `IpProtocol` · `CidrVisualizer` · `RoutePriority` · `SubnetBits` · `VlanVisualizer` · `PacketHeader` · `MaskNumberline` · `RouteDraw` · `MtuFragment` · `PortDuplex` · `IpCheck` · `Ipam` · `DhcpPool` · `DnsRecordCheck` · `CidrOverlap`
 
 **🌐 站长工具 *(19)*** — `BDPCalc` · `BrowserFingerprint` · `CSRGenerator` · `CookieAnalyzer` · `DnsQuery` · `HtmlStripText` · `IptablesRules` · `KeywordDensity` · `MtrQuery` · `NVRCalc` · `NginxConfig` · `RAIDCalc` · `RobotsTxtGenerator` · `SitemapCheck` · `TcRules` · `UrlExtract` · `UserAgentParser` · `WebTDKCheck` · `WhoisQuery`
 

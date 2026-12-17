@@ -7,6 +7,7 @@ import { SettingCodec } from "./setting-codec"
 import { SettingImage } from "./setting-image"
 import { SettingGenerator } from "./setting-generator"
 import { SettingGame } from "./setting-game"
+import { SettingNetwork } from "./setting-network"
 import { SettingWebmaster } from "./setting-webmaster"
 import { SettingMisc } from "./setting-misc"
 import { SettingFormatter } from "./setting-formatter"
@@ -56,6 +57,11 @@ export const itemList = [
     key : 'game',
     label : '游戏',
     children: <SettingGame />
+  },
+  {
+    key : 'network',
+    label : '网络工具',
+    children: <SettingNetwork />
   },
   {
     key : 'webmaster',

@@ -800,6 +800,7 @@ const ROWS: Record<string, Row> = {
     '吃到食物 / 撞到障礙時會發出提示音, 用 Web Audio 合成, 不載入任何音訊檔',
     'Beeps on eating and crashing are synthesised with Web Audio — no audio files are loaded',
   ],
+  '网络工具均为即时计算, 暂无全局设置项': ['網路工具均為即時計算, 暫無全域設定項', 'Network tools compute on the fly — no global settings yet'],
 };
 
 /**

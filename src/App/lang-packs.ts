@@ -169,6 +169,36 @@ import FreeCell from './FreeCell/lang';
 import SpiderSolitaire from './SpiderSolitaire/lang';
 import SegaEmulator from './SegaEmulator/lang';
 import Snake from './Snake/lang';
+import IpSubnetCalc from './IpSubnetCalc/lang';
+import SubnetTool from './SubnetTool/lang';
+import SubnetCheatSheet from './SubnetCheatSheet/lang';
+import WildcardMask from './WildcardMask/lang';
+import AclTool from './AclTool/lang';
+import MacTool from './MacTool/lang';
+import VlanCheck from './VlanCheck/lang';
+import VlanPlanner from './VlanPlanner/lang';
+import RouteSum from './RouteSum/lang';
+import MaskBatch from './MaskBatch/lang';
+import AsCheck from './AsCheck/lang';
+import MaskBinary from './MaskBinary/lang';
+import IpSort from './IpSort/lang';
+import VlsmCalc from './VlsmCalc/lang';
+import Ipv6Subnet from './Ipv6Subnet/lang';
+import IpProtocol from './IpProtocol/lang';
+import CidrVisualizer from './CidrVisualizer/lang';
+import RoutePriority from './RoutePriority/lang';
+import SubnetBits from './SubnetBits/lang';
+import VlanVisualizer from './VlanVisualizer/lang';
+import PacketHeader from './PacketHeader/lang';
+import MaskNumberline from './MaskNumberline/lang';
+import RouteDraw from './RouteDraw/lang';
+import MtuFragment from './MtuFragment/lang';
+import PortDuplex from './PortDuplex/lang';
+import IpCheck from './IpCheck/lang';
+import Ipam from './Ipam/lang';
+import DhcpPool from './DhcpPool/lang';
+import DnsRecordCheck from './DnsRecordCheck/lang';
+import CidrOverlap from './CidrOverlap/lang';
 
 export const langPacks = {
   Hash: Hash,
@@ -340,4 +370,34 @@ export const langPacks = {
   SpiderSolitaire,
   SegaEmulator,
   Snake,
+  IpSubnetCalc,
+  SubnetTool,
+  SubnetCheatSheet,
+  WildcardMask,
+  AclTool,
+  MacTool,
+  VlanCheck,
+  VlanPlanner,
+  RouteSum,
+  MaskBatch,
+  AsCheck,
+  MaskBinary,
+  IpSort,
+  VlsmCalc,
+  Ipv6Subnet,
+  IpProtocol,
+  CidrVisualizer,
+  RoutePriority,
+  SubnetBits,
+  VlanVisualizer,
+  PacketHeader,
+  MaskNumberline,
+  RouteDraw,
+  MtuFragment,
+  PortDuplex,
+  IpCheck,
+  Ipam,
+  DhcpPool,
+  DnsRecordCheck,
+  CidrOverlap,
 };

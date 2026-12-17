@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能開發工具箱 —— 10 大分類、165 個實用工具，桌面 + Web 雙端。**
+**全能開發工具箱 —— 11 大分類、195 個實用工具，桌面 + Web 雙端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -16,7 +16,7 @@
 
 ## ✨ 亮點
 
-- **100+ 常用開發工具**，依 10 大分類組織：編解碼、類型轉換、加解密、值計算、格式化、圖片、產生器、遊戲、站長工具與實用工具。
+- **100+ 常用開發工具**，依 11 大分類組織：編解碼、類型轉換、加解密、值計算、格式化、圖片、產生器、遊戲、網路工具、站長工具與實用工具。
 - **完整的密碼學套件** —— 對稱加密（AES / DES / 3DES / SM4 / ChaCha20 / Blowfish / Rabbit / RC2–RC6 / TEA / XTEA / XXTEA / 祖沖之 ZUC）、非對稱（RSA / SM2 國密）、古典密碼（凱撒 / 柵欄 / 維吉尼亞 / 希爾），以及 Cisco Type 7。
 - **雜湊與 MAC** —— MD5、SHA-1/2、SHA-3、Keccak、SM3、BCrypt、Scrypt、PBKDF2、HKDF、HMAC、CMAC、KMAC，以及 BCC / LRC / CRC 檢查碼。
 - **批次 QR Code / 條碼** —— 一次產生多筆並預覽，桌面版可一鍵選取資料夾匯出全部 PNG。
@@ -50,6 +50,9 @@ Base64 圖片 · ASCII 圖片 · 程式碼截圖 · ICO 生成 · App Icon 生�
 
 ### 🎮 遊戲 *(9)*
 2048(4×4 / 5×5 / 6×6 棋盤上合併數字, 方向鍵 / WASD / 滑動操作, 可復原最近 20 步, 最高分依棋盤分別記錄, 達到目標後還能繼續挑戰, 桌面版與 Web 版都能玩) · 俄羅斯方塊(10×20 經典下落方塊: 方向鍵 / WASD 移動, X·Z 雙向旋轉, 空白鍵硬降, C 暫存, 7-bag 隨機器 + 3 個方塊預覽, 幽靈方塊落點提示, 貼牆自動微調; 軟降 / 硬降計分, 一次消 1~4 行依等級翻倍計分 (每消 10 行升級, 等級越高下落越快), 記錄最高分, 支援全螢幕) · 掃雷(經典排雷: 初級 9×9/10 雷、中級 16×16/40 雷、高級 30×16/99 雷, 也可自訂寬高與雷數, 首點及 3×3 鄰域必定無雷, 右鍵 旗 → 問號 → 空 循環標記, 雙擊 / 中鍵一鍵連開, 觸屏長按插旗, 每種棋盤分別記錄最快通關用時, 三檔格子大小, 計時與全螢幕) · NES 模擬器(用 jsnes 核心在本機跑 .nes 遊戲: 拖入或選擇檔案即可開始, 顯示卡帶 Mapper / PRG / CHR / 制式 / 鏡像 / 電池存檔, 虛擬十字鍵, 支援 USB / 藍牙手把, 鍵位可逐個重綁, F5 / F8 快速存讀檔 + .nesstate 存檔匯入匯出, PNG 截圖, 0.5×~2× 倍速與音量調節, 暫停 / 重置 / 全螢幕, 全螢幕時畫面底部浮出虛擬按鍵 (可關 / 可調透明度, 按下有動效)) · Sega 模擬器(用 Genesis Plus GX 的 WebAssembly 核心 + EmulatorJS 4.2.3 在本機跑 Mega Drive / Genesis、Master System、Game Gear 遊戲: 選擇或拖入 .md / .bin / .gen / .smd / .sms / .gg 檔案 (也支援 .zip / .7z 壓縮檔自動解壓), 依副檔名自動判定機型, 顯示機型 / 檔案大小 / 核心版本, 預設音量與自動全螢幕可設, 支援即時存檔與依 ROM 名記住電池存檔, 鍵盤鍵位可逐個重綁 (點一下按鍵再按新鍵, 存本機, 執行中即時生效), 畫面上的半透明虛擬按鍵 (透明度可調, 按鍵按下有動效), 手把支援, 全螢幕, 完全離線執行) · 貪吃蛇(經典 20×20 貪吃蛇: 四段速度與四段尺寸, 記分與設定都在棋盤上方, 可開穿牆與 12 格固定障礙, 限時 9 秒的金蘋果 30 分, 方向鍵 / WASD 轉向 (帶轉向佇列), 手機滑動棋盤或點螢幕方向盤, 音效用 Web Audio 現場合成, 最高分存本機, 支援全螢幕, 桌面版與 Web 版都能玩)
+
+### 🌐 網路工具 *(30)*
+IP 子網路計算器(網路 / 廣播 / 遮罩 / 可用範圍與二進位) · 子網路劃分工具(依前綴或子網路數拆分) · 子網路速查表(prefix / mask / wildcard / 主機數) · 萬用字元遮罩計算器 · ACL 規則助手(萬用字元比對與 ACL 產生) · MAC 位址處理(格式轉換與廠商前綴) · VLAN ID 校驗(1-4094 與保留 ID) · VLAN 規劃工具(依部門分配 ID / 名稱 / 網段) · 路由彙總計算器(多網段合併為最短前綴) · 遮罩批次轉換(prefix / mask / wildcard / hex 批次互轉) · AS 號校驗(公網 / 私網 / 保留) · 遮罩二進位視覺化(逐位展示網路位與主機位) · IP 位址排序(混合 IPv4 / CIDR 排序去重) · VLSM 規劃計算器(依主機數分配變長子網路) · IPv6 子網路計算器(壓縮 / 展開與子網路劃分) · IP 協定號查詢(ICMP / TCP / UDP 等) · CIDR 位址空間視覺化(依區塊展示佔比) · 路由優先級對比(華為 / 思科等路由協定優先級) · 子網位元視覺化 · VLAN 隔離視覺化(同 VLAN / 跨 VLAN 通訊) · 封包標頭視覺化(乙太網路 / IP / TCP / UDP) · 遮罩數軸視覺化 · 路由路徑繪圖器(逐跳路徑與遮罩) · MTU 分片視覺化(分片偏移 / DF) · 連接埠速率雙工看板(速率 / 雙工 / 自協商相容) · 公網/私網 IP 判斷 · IPAM 位址規劃器(已用 / 空閒 / 衝突與下一可用子網路) · DHCP 位址池規劃器(閘道 / 位址池 / 排除範圍 / 可用數) · DNS 記錄校驗器(A / AAAA / CNAME / MX / TXT 等) · 網段重疊批次檢測器(多 CIDR 衝突檢測)
 
 ### 🌐 站長工具 *(19)*
 HTML 標籤去除 · 瀏覽器指紋 · CSR 申請文件(本機產生 RSA 私鑰 + PKCS#10 請求, 支援 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 檢查 · 關鍵詞密度 · 網頁TDK 資訊檢測 · DNS 查詢(僅桌面版) · Whois 查詢(僅桌面版) · MTR 查詢(僅桌面版: traceroute + ping, 逐跳丟包/RTT/抖動) · robots.txt 生成 · iptables 規則(日常情境一鍵產生: 開放連接埠 / 封鎖 IP / 封鎖網段 / 連接埠轉發; 也可解析現有規則或依表單產生指令, 支援 iptables-save) · tc 規則(HTB / TBF / netem 限速與弱網模擬, 入口限速走 ifb) · nginx 設定(靜態站點 / SPA / PHP / 反向代理, 含 TLS、gzip、靜態快取、限流、防盜連, 直接產生 vhost 設定檔) · 頻寬延遲積計算(頻寬 × RTT 算鏈路上在途資料量, 給出在途封包數與建議 TCP 視窗 2 × BDP, 超 65535 位元組時給 RFC 7323 視窗縮放係數與 tcp_rmem 建議值) · NVR 儲存計算(依位元率 × 每天小時數 × 保存天數 × 路數 + 冗餘百分比估算錄影容量, 給出總容量與所需硬碟數量 / 餘量, 內建 720P~4K 的 H.264 / H.265 位元率參考表, 點位元率即套用) · RAID 容量計算(RAID0/1/5/6/10/50/60 與 JBOD: 可容量 / 裸容量 / 使用率 / 校驗碟 / 容錯能力, 折算系統內 TiB, 含最少碟數、偶數碟與完整分組校驗, 同級對比表與級別對照表)
@@ -95,7 +98,7 @@ magic-tools
 │   │   ├── app-modules.ts    # 建置期用 import.meta.glob 靜態收集 (取代 webpack context 動態匯入)
 │   │   ├── app-i18n.ts       # 應用註冊表: appNameOf() 等取各工具/固定頁三語名稱
 │   │   ├── lang-packs.ts     # 彙總各工具 lang.ts 的預設語言包 (default 匯出)
-│   │   └── <工具>/           # 每工具一個目錄 (目前 165 個, 清單見下) — 兩步註冊
+│   │   └── <工具>/           # 每工具一個目錄 (目前 195 個, 清單見下) — 兩步註冊
 │   │       ├── define.tsx    # 註冊中繼資料: AppName(zh-CN 預設名) / Icon / Type(分組)
 │   │       ├── index.tsx     # 工具頁面元件 (預設匯出, 懶載入)
 │   │       ├── lang.ts       # 預設語言包 + 三語詞條 (zh 短語即 key, 值=[zh-TW, en]) + 本地取詞函式
@@ -114,7 +117,7 @@ magic-tools
 
 ### `src/App/` 現有工具清單
 
-[`src/App/`](src/App/) 下現有 **165** 個工具目錄, 每個目錄 = 一個工具, 由其中 `define.tsx` 宣告。**新增工具需兩步登記**：(1) 把目錄名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 陣列 (該陣列決定側邊欄/應用中心選單順序與路由; `import.meta.glob` 只負責發現頁面元件, 不決定選單); (2) 把其 `lang.ts` 預設匯出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名稱與介面文案才能隨語言切換。按下表 `Type` 分組列出 (與側邊欄/上方功能總覽一致), 括號內為目錄數。除下列公共檔案外, 個別工具另有私有檔案 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
+[`src/App/`](src/App/) 下現有 **195** 個工具目錄, 每個目錄 = 一個工具, 由其中 `define.tsx` 宣告。**新增工具需兩步登記**：(1) 把目錄名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 陣列 (該陣列決定側邊欄/應用中心選單順序與路由; `import.meta.glob` 只負責發現頁面元件, 不決定選單); (2) 把其 `lang.ts` 預設匯出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名稱與介面文案才能隨語言切換。按下表 `Type` 分組列出 (與側邊欄/上方功能總覽一致), 括號內為目錄數。除下列公共檔案外, 個別工具另有私有檔案 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
 
 **🔐 加解密 *(23)*** — `AESCrypto` · `BlowfishCrypto` · `CaesarCrypto` · `ChaCha20Crypto` · `CiscoType7` · `DESCrypto` · `HillCrypto` · `RC2Crypto` · `RC4Crypto` · `RC5Crypto` · `RC6Crypto` · `RSACrypto` · `RabbitCrypto` · `RailFenceCrypto` · `SM2Crypto` · `SM4Crypto` · `SM9Crypto` · `TEACrypto` · `TripleDESCrypto` · `VigenereCrypto` · `XTEACrypto` · `XXTEACrypto` · `ZucCrypto`
 
@@ -122,13 +125,15 @@ magic-tools
 
 **🔄 編解碼 *(13)*** — `BCDCodec` · `Base58Codec` · `Base64` · `BaseXCodec` · `BasicAuthCodec` · `GzipCodec` · `JWTDecoder` · `MorseCodec` · `Punycode` · `URL` · `UUencode` · `Unicode` · `XXencode`
 
-**⚖️ 類型轉換 *(20)*** — `AreaConvert` · `ByteConvert` · `ColorConvert` · `ConfigConvert` · `DistanceConvert` · `DownloadLinkConvert` · `GPSConvert` · `LatLngConvert` · `IPConvert` · `JSONLConvert` · `NumberConvert` · `PinyinConvert` · `RMBConvert` · `RomanNumeral` · `SpeedConvert` · `SubtitleConvert` · `TemperatureConvert` · `Time` · `TreePathConvert` · `VolumeConvert` · `WeightConvert`
+**⚖️ 類型轉換 *(21)*** — `AreaConvert` · `ByteConvert` · `ColorConvert` · `ConfigConvert` · `DistanceConvert` · `DownloadLinkConvert` · `GPSConvert` · `LatLngConvert` · `IPConvert` · `JSONLConvert` · `NumberConvert` · `PinyinConvert` · `RMBConvert` · `RomanNumeral` · `SpeedConvert` · `SubtitleConvert` · `TemperatureConvert` · `Time` · `TreePathConvert` · `VolumeConvert` · `WeightConvert`
 
 **🛠️ 格式化 *(12)*** — `CnEnSpacing` · `HtmlFormat` · `JSON5Formatter` · `JsFormatter` · `JsonFormatter` · `MarkdownEditor` · `MermaidEditor` · `MindMap` · `SQLFormatter` · `SvgFormat` · `VditorMarkdown` · `XmlFormatter`
 
 **🖼️ 圖片 *(19)*** — `AppIconGenerator` · `AsciiImageGenerator` · `Base64Image` · `CodeShot` · `GifGenerator` · `GifSplit` · `IcoGenerator` · `ImageColor` · `ImageColorPicker` · `ImageGrayscale` · `ImageNegative` · `ImageResize` · `ImageSharpen` · `ImageSplit` · `ImageToSvg` · `ImageWatermark` · `PixelArt` · `PlaceholderImage` · `ShieldBadgeGenerator`
 
 **🎲 產生器 *(15)*** — `BarcodeGenerator` · `BeadPatternGenerator` · `ChatGenerator` · `CopybookGenerator` · `CronRules` · `DotMatrixFont` · `FakeMeeting` · `GitignoreGenerator` · `HtpasswdGenerator` · `MockData` · `OTPGenerator` · `PasswordGenerator` · `QRCodeGenerator` · `SudokuGenerator` · `Whiteboard`
+
+**🌐 網路工具 *(30)*** — `IpSubnetCalc` · `SubnetTool` · `SubnetCheatSheet` · `WildcardMask` · `AclTool` · `MacTool` · `VlanCheck` · `VlanPlanner` · `RouteSum` · `MaskBatch` · `AsCheck` · `MaskBinary` · `IpSort` · `VlsmCalc` · `Ipv6Subnet` · `IpProtocol` · `CidrVisualizer` · `RoutePriority` · `SubnetBits` · `VlanVisualizer` · `PacketHeader` · `MaskNumberline` · `RouteDraw` · `MtuFragment` · `PortDuplex` · `IpCheck` · `Ipam` · `DhcpPool` · `DnsRecordCheck` · `CidrOverlap`
 
 **🌐 站長工具 *(19)*** — `BDPCalc` · `BrowserFingerprint` · `CSRGenerator` · `CookieAnalyzer` · `DnsQuery` · `HtmlStripText` · `IptablesRules` · `KeywordDensity` · `MtrQuery` · `NVRCalc` · `NginxConfig` · `RAIDCalc` · `RobotsTxtGenerator` · `SitemapCheck` · `TcRules` · `UrlExtract` · `UserAgentParser` · `WebTDKCheck` · `WhoisQuery`
 

@@ -1,5 +1,5 @@
 // 分类图标: 侧边栏(尤其折叠时)展示用
-import { SwapOutlined, CodeOutlined, LockOutlined, CalculatorOutlined, GlobalOutlined, EllipsisOutlined, FormatPainterOutlined, PictureOutlined, AppstoreAddOutlined, TrophyOutlined } from '@ant-design/icons';
+import { SwapOutlined, CodeOutlined, LockOutlined, CalculatorOutlined, GlobalOutlined, EllipsisOutlined, FormatPainterOutlined, PictureOutlined, AppstoreAddOutlined, TrophyOutlined, ClusterOutlined } from '@ant-design/icons';
 import { Badge } from 'antd';
 import type { ReactNode } from 'react';
 
@@ -169,6 +169,36 @@ const list = [
   'SpiderSolitaire',
   'SegaEmulator',
   'Snake',
+  'IpSubnetCalc',
+  'SubnetTool',
+  'SubnetCheatSheet',
+  'WildcardMask',
+  'AclTool',
+  'MacTool',
+  'VlanCheck',
+  'VlanPlanner',
+  'RouteSum',
+  'MaskBatch',
+  'AsCheck',
+  'MaskBinary',
+  'IpSort',
+  'VlsmCalc',
+  'Ipv6Subnet',
+  'IpProtocol',
+  'CidrVisualizer',
+  'RoutePriority',
+  'SubnetBits',
+  'VlanVisualizer',
+  'PacketHeader',
+  'MaskNumberline',
+  'RouteDraw',
+  'MtuFragment',
+  'PortDuplex',
+  'IpCheck',
+  'Ipam',
+  'DhcpPool',
+  'DnsRecordCheck',
+  'CidrOverlap',
 ];
 
 import { defineLoader } from './app-modules';
@@ -237,6 +267,7 @@ export const genMenuList = (appList :Array<AppItem>) => {
     'image': <PictureOutlined />,
     'generator': <AppstoreAddOutlined />,
     'game': <TrophyOutlined />,
+    'network': <ClusterOutlined />,
     'webmaster': <GlobalOutlined />,
     'misc': <EllipsisOutlined />,
   };

@@ -1,0 +1,36 @@
+import { createLangPack } from '../../lib/ui-lang';
+
+const { pack, u, uT } = createLangPack('DNS 記錄校驗器', 'DNS Record Validator', {
+  'DNS 记录校验器': ['DNS 記錄校驗器', 'DNS Record Validator'],
+  '校验 zone 记录格式，发现 CNAME 冲突与重复记录。': ['校驗 zone 記錄格式，發現 CNAME 衝突與重複記錄。', 'Validate zone record syntax and detect CNAME conflicts and duplicates.'],
+  'zone 记录（每行: 名称 [TTL] 类型 值）': ['zone 記錄（每行: 名稱 [TTL] 類型 值）', 'Zone records (per line: name [TTL] type value)'],
+  '行号': ['行號', 'Line'],
+  '名称': ['名稱', 'Name'],
+  'TTL': ['TTL', 'TTL'],
+  '类型': ['類型', 'Type'],
+  '值': ['值', 'Value'],
+  '状态': ['狀態', 'Status'],
+  '正常': ['正常', 'OK'],
+  '告警': ['告警', 'Warning'],
+  '错误': ['錯誤', 'Error'],
+  '共 {n} 条记录，正常 {ok}，告警 {warn}，错误 {err}': ['共 {n} 筆記錄，正常 {ok}，告警 {warn}，錯誤 {err}', '{n} records: {ok} OK, {warn} warnings, {err} errors'],
+  '问题清单': ['問題清單', 'Issues'],
+  '未发现问题': ['未發現問題', 'No issues found'],
+  '第 {line} 行': ['第 {line} 行', 'Line {line}'],
+  'CNAME 不能与其他记录共存': ['CNAME 不能與其他記錄共存', 'CNAME cannot coexist with other records'],
+  '同一名称存在多条 CNAME': ['同一名稱存在多條 CNAME', 'Multiple CNAME records for the same name'],
+  '记录重复': ['記錄重複', 'Duplicate record'],
+  'IPv4 地址非法': ['IPv4 位址非法', 'Invalid IPv4 address'],
+  'IPv6 地址非法': ['IPv6 位址非法', 'Invalid IPv6 address'],
+  '域名格式非法': ['域名格式非法', 'Invalid domain name'],
+  '目标域名格式非法': ['目標域名格式非法', 'Invalid target hostname'],
+  'TTL 非法': ['TTL 非法', 'Invalid TTL'],
+  'MX 优先级非法': ['MX 優先級非法', 'Invalid MX priority'],
+  'MX 记录格式非法': ['MX 記錄格式非法', 'Invalid MX record format'],
+  '记录值不能为空': ['記錄值不能為空', 'Record value cannot be empty'],
+  '不支持的记录类型': ['不支援的記錄類型', 'Unsupported record type'],
+  '记录格式非法': ['記錄格式非法', 'Invalid record format'],
+  '记录列表': ['記錄清單', 'Records'],
+});
+export default pack;
+export { u, uT };
