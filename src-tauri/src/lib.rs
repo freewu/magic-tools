@@ -8,7 +8,8 @@
 //! - `electron-updater` 自动更新         -> 见 README (需配置 tauri-plugin-updater 与签名)
 
 use tauri::{
-    menu::{CheckMenuItem, Menu, MenuItem, Submenu},
+    image::Image,
+    menu::{CheckMenuItem, IconMenuItem, Menu, Submenu},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     Emitter, Listener, Manager, WindowEvent,
 };
@@ -18,6 +19,22 @@ mod mtr_engine;
 mod mtr_probe;
 mod web_fetch;
 mod whois_query;
+
+/// 托盘菜单图标: 32x32 原始 RGBA 字节 (icons/tray/*.rgba), 不依赖运行期图片解码
+const TRAY_ICON_SIZE: u32 = 32;
+const TRAY_ICON_SHOW: &[u8] = include_bytes!("../icons/tray/show.rgba");
+const TRAY_ICON_SETTING: &[u8] = include_bytes!("../icons/tray/setting.rgba");
+const TRAY_ICON_HELP: &[u8] = include_bytes!("../icons/tray/help.rgba");
+const TRAY_ICON_APPSTORE: &[u8] = include_bytes!("../icons/tray/appstore.rgba");
+const TRAY_ICON_THEME: &[u8] = include_bytes!("../icons/tray/theme.rgba");
+const TRAY_ICON_LANGUAGE: &[u8] = include_bytes!("../icons/tray/language.rgba");
+const TRAY_ICON_ABOUT: &[u8] = include_bytes!("../icons/tray/about.rgba");
+const TRAY_ICON_QUIT: &[u8] = include_bytes!("../icons/tray/quit.rgba");
+
+/// 由内嵌 RGBA 字节构造托盘菜单图标
+fn tray_icon(bytes: &'static [u8]) -> Image<'static> {
+    Image::new(bytes, TRAY_ICON_SIZE, TRAY_ICON_SIZE)
+}
 
 /// 用系统默认浏览器打开项目主页
 fn open_github() {
@@ -121,11 +138,11 @@ impl TrayTexts {
 #[allow(clippy::too_many_arguments)]
 fn apply_tray_locale(
     locale: &str,
-    show_item: &MenuItem<tauri::Wry>,
-    setting_item: &MenuItem<tauri::Wry>,
-    help_item: &MenuItem<tauri::Wry>,
-    appstore_item: &MenuItem<tauri::Wry>,
-    quit_item: &MenuItem<tauri::Wry>,
+    show_item: &IconMenuItem<tauri::Wry>,
+    setting_item: &IconMenuItem<tauri::Wry>,
+    help_item: &IconMenuItem<tauri::Wry>,
+    appstore_item: &IconMenuItem<tauri::Wry>,
+    quit_item: &IconMenuItem<tauri::Wry>,
     theme_submenu: &Submenu<tauri::Wry>,
     light_item: &CheckMenuItem<tauri::Wry>,
     dark_item: &CheckMenuItem<tauri::Wry>,
@@ -181,38 +198,55 @@ pub fn run() {
             }
 
             // 托盘菜单: [展示窗口, 设置, 帮助, 应用列表, 显示模式▸, 语言▸, MagicTools V{version}, 退出]
-            let show_item =
-                MenuItem::with_id(app, "show", "展示窗口", true, None::<&str>)?;
-            let open_setting_item = MenuItem::with_id(
+            // 顶层菜单项与子菜单标题均带图标 (CheckMenuItem 系统原生勾选, 保持无图标样式)
+            let show_item = IconMenuItem::with_id(
+                app,
+                "show",
+                "展示窗口",
+                true,
+                Some(tray_icon(TRAY_ICON_SHOW)),
+                None::<&str>,
+            )?;
+            let open_setting_item = IconMenuItem::with_id(
                 app,
                 "open-setting",
                 "设置",
                 true,
+                Some(tray_icon(TRAY_ICON_SETTING)),
                 None::<&str>,
             )?;
-            let open_help_item = MenuItem::with_id(
+            let open_help_item = IconMenuItem::with_id(
                 app,
                 "open-help",
                 "帮助",
                 true,
+                Some(tray_icon(TRAY_ICON_HELP)),
                 None::<&str>,
             )?;
-            let open_appstore_item = MenuItem::with_id(
+            let open_appstore_item = IconMenuItem::with_id(
                 app,
                 "open-appstore",
                 "应用列表",
                 true,
+                Some(tray_icon(TRAY_ICON_APPSTORE)),
                 None::<&str>,
             )?;
-            let about_item = MenuItem::with_id(
+            let about_item = IconMenuItem::with_id(
                 app,
                 "about",
                 format!("MagicTools V{version}"),
                 true,
+                Some(tray_icon(TRAY_ICON_ABOUT)),
                 None::<&str>,
             )?;
-            let quit_item =
-                MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
+            let quit_item = IconMenuItem::with_id(
+                app,
+                "quit",
+                "退出",
+                true,
+                Some(tray_icon(TRAY_ICON_QUIT)),
+                None::<&str>,
+            )?;
 
             // 显示模式子菜单: 浅色 / 深色 / 系统跟随 (单选勾选, 默认系统跟随)
             let light_item = CheckMenuItem::with_id(
@@ -245,6 +279,7 @@ pub fn run() {
                 true,
                 &[&light_item, &dark_item, &system_item],
             )?;
+            theme_submenu.set_icon(Some(tray_icon(TRAY_ICON_THEME)))?;
 
             // 语言子菜单: 简体中文 / 繁體中文 / English (单选勾选, 默认简体中文)
             // 前端语言包位于每个应用目录 lang.ts (default 为该包回退语言)
@@ -278,6 +313,7 @@ pub fn run() {
                 true,
                 &[&zh_cn_item, &zh_tw_item, &en_item],
             )?;
+            locale_submenu.set_icon(Some(tray_icon(TRAY_ICON_LANGUAGE)))?;
 
             let menu = Menu::with_items(
                 app,
