@@ -94,6 +94,30 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2026-12-17 V2.29.0 Release", "2026-12-17 V2.29.0 Release", "2026-12-17 V2.29.0 Release"),
+    items: trio(
+      [
+        "新增应用: 新增「网络工具」分类及 30 个网络工具 (工具总数 165 → 195, 分类由 10 个增加到 11 个)",
+        "新增功能: 覆盖子网计算、VLSM 规划、CIDR 可视化与重叠检测、掩码转换与可视化、IP 排序、公网/私网判断; IPv6 子网计算; 路由汇总、AS 号校验、路由优先级与路径绘图; MAC / VLAN 校验规划与隔离可视化、端口速率双工看板; IP 协议号查询、MTU 分片与报文头部可视化; IPAM / DHCP 地址池 / DNS 记录校验等, 均为即时计算并支持三语说明与示例",
+        "体验改进: 30 个网络工具在应用中心显示 NEW 徽标, BDP / NVR / RAID 撤下 NEW; 设置中心新增「网络工具」分区; README 与官网同步为 11 大分类 / 195 个工具",
+        "问题修复: 修复老用户本地保存的旧版分类列表导致「网络工具」在应用中心与左侧菜单不显示, 存储格式升级并自动迁移, 保留原勾选状态且新分类默认展示",
+      ],
+      [
+        "新增應用: 新增「網路工具」分類及 30 個網路工具 (工具總數 165 → 195, 分類由 10 個增加到 11 個)",
+        "新增功能: 涵蓋子網計算、VLSM 規劃、CIDR 視覺化與重疊檢測、遮罩轉換與視覺化、IP 排序、公網/私網判斷; IPv6 子網計算; 路由彙總、AS 號校驗、路由優先級與路徑繪圖; MAC / VLAN 校驗規劃與隔離視覺化、連接埠速率雙工看板; IP 協定號查詢、MTU 分片與封包標頭視覺化; IPAM / DHCP 位址池 / DNS 記錄校驗等, 均為即時計算並支援三語說明與範例",
+        "體驗改進: 30 個網路工具在應用中心顯示 NEW 徽標, BDP / NVR / RAID 撤下 NEW; 設定中心新增「網路工具」分區; README 與官網同步為 11 大分類 / 195 個工具",
+        "問題修正: 修正老使用者本機儲存的舊版分類清單導致「網路工具」在應用中心與左側選單不顯示, 儲存格式升級並自動遷移, 保留原勾選狀態且新分類預設展示",
+      ],
+      [
+        "New apps: a new Network Tools category with 30 network tools (tools 165 → 195, categories 10 → 11)",
+        "New features: subnet calculators, VLSM planning, CIDR visualization and overlap detection, mask conversion and visualization, IP sorting and public/private IP checks; IPv6 subnetting; route summarization, AS validation, route priority and path drawing; MAC / VLAN validation, planning and isolation visualization plus a port speed / duplex board; IP protocol lookup, MTU fragmentation and packet header visualization; IPAM, DHCP pool planning and DNS record validation — all computed instantly with trilingual help and examples",
+        "Improvements: the 30 network tools show a NEW badge in the App Center while BDP / NVR / RAID drop theirs; Settings gained a Network Tools section; READMEs and the website now list 11 categories / 195 tools",
+        "Fixes: old local category lists no longer hide the new Network Tools category in the App Center and sidebar; storage was upgraded with automatic migration that keeps previous choices and shows new categories by default",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-12-12 V2.28.0 Release", "2026-12-12 V2.28.0 Release", "2026-12-12 V2.28.0 Release"),
     items: trio(
       [
