@@ -57,7 +57,7 @@ describe('设置中心 应用中心展示类型', () => {
 
     expect(getVisibleAppTypes()).toEqual(ALL_APP_TYPES.filter((k) => k !== 'game'));
     expect(JSON.parse(localStorage.getItem(VISIBLE_TYPES_STORAGE_KEY) as string))
-      .toEqual(ALL_APP_TYPES.filter((k) => k !== 'game'));
+      .toEqual({ v: 2, hidden: [ 'game' ] });
     expect(seen).toHaveLength(1);
     expect(seen[0]).not.toContain('game');
     expect((screen.getByRole('checkbox', { name: '游戏' }) as HTMLInputElement).checked).toBe(false);

@@ -31,12 +31,13 @@ describe('展示分类订阅 (useVisibleAppTypes)', () => {
       localStorage.setItem(VISIBLE_TYPES_STORAGE_KEY, JSON.stringify([ 'crypto' ]));
       window.dispatchEvent(new StorageEvent('storage', { key: VISIBLE_TYPES_STORAGE_KEY }));
     });
-    expect(result.current).toEqual([ 'crypto' ]);
+    // 旧数组数据迁移: crypto 保留 + 新分类 network 默认展示
+    expect(result.current).toEqual([ 'crypto', 'network' ]);
     // 与展示无关的键变化不影响
     act(() => {
       window.dispatchEvent(new StorageEvent('storage', { key: 'theme-mode' }));
     });
-    expect(result.current).toEqual([ 'crypto' ]);
+    expect(result.current).toEqual([ 'crypto', 'network' ]);
   });
 
   test('卸载后不再响应变更', () => {
