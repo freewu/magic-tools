@@ -1,0 +1,35 @@
+import { createLangPack } from '../../lib/ui-lang';
+
+const { pack, u, uT } = createLangPack('LVM 規劃計算器', 'LVM Planner', {
+  'LVM 规划计算器': ['LVM 規劃計算器', 'LVM planner'],
+  '按磁盘数量与 PE 大小规划 VG 容量，拆分 LV 并生成 pvcreate / vgcreate / lvcreate 命令': ['依磁碟數量與 PE 大小規劃 VG 容量，拆分 LV 並產生 pvcreate / vgcreate / lvcreate 指令', 'Plan VG capacity from disk count and PE size, split LVs and generate pvcreate / vgcreate / lvcreate commands'],
+  '卷组（VG）规划': ['卷組（VG）規劃', 'Volume group (VG) planning'],
+  '磁盘数量（块）': ['磁碟數量（顆）', 'Disk count'],
+  '单盘容量': ['單顆容量', 'Disk capacity'],
+  'PE 大小': ['PE 大小', 'PE size'],
+  'VG 预留（%）': ['VG 預留（%）', 'VG reserve (%)'],
+  '卷组名': ['卷組名', 'VG name'],
+  '文件系统开销（%）': ['檔案系統開銷（%）', 'Filesystem overhead (%)'],
+  '方案预设': ['方案預設', 'Presets'],
+  '通用服务器': ['通用伺服器', 'General server'],
+  '数据库服务器': ['資料庫伺服器', 'Database server'],
+  '只分一个根分区': ['只分一個根分區', 'Single root partition'],
+  '逻辑卷（LV）分配': ['邏輯卷（LV）分配', 'Logical volume (LV) allocation'],
+  '添加逻辑卷': ['新增邏輯卷', 'Add logical volume'],
+  '大小填 0 表示占满整个 VG；swap 分区不计入文件系统开销。': ['大小填 0 表示佔滿整個 VG；swap 分區不計入檔案系統開銷。', 'Size 0 fills the whole VG; swap partitions are excluded from filesystem overhead.'],
+  'VG 可用容量（PE 对齐后）': ['VG 可用容量（PE 對齊後）', 'Usable VG capacity (PE aligned)'],
+  'PV 裸容量': ['PV 裸容量', 'Raw PV capacity'],
+  'VG 预留': ['VG 預留', 'VG reserve'],
+  '共 {n} 个 PE（每个 {p} MB），元数据占用约 {m} MB': ['共 {n} 個 PE（每個 {p} MB），中繼資料佔用約 {m} MB', '{n} PEs of {p} MB each, metadata uses about {m} MB'],
+  '已分配 / 可分配': ['已分配 / 可分配', 'Allocated / allocatable'],
+  '剩余': ['剩餘', 'Remaining'],
+  '文件系统开销': ['檔案系統開銷', 'Filesystem overhead'],
+  '实际可写数据': ['實際可寫資料', 'Usable data'],
+  'VG 使用率': ['VG 使用率', 'VG usage'],
+  '创建命令': ['建立指令', 'Create commands'],
+  '复制命令': ['複製指令', 'Copy commands'],
+  '已复制': ['已複製', 'Copied'],
+  '设备名默认按 /dev/sdb 起顺序生成，实际请以 lsblk 输出为准；执行前确认磁盘上没有需要保留的数据。': ['裝置名稱預設由 /dev/sdb 起順序產生，實際請以 lsblk 輸出為準；執行前確認磁碟上沒有需要保留的資料。', 'Device names default to /dev/sdb onward; verify with lsblk before running and make sure the disks hold no data to keep.'],
+});
+export default pack;
+export { u, uT };

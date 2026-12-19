@@ -1,0 +1,38 @@
+import { createLangPack } from '../../lib/ui-lang';
+
+const { pack, u, uT } = createLangPack('磁碟水位預估', 'Disk Watermark Forecast', {
+  '磁盘水位预估': ['磁碟水位預估', 'Disk watermark forecast'],
+  '按当前使用量与日均增长，推算达到水位线与彻底写满的时间，并反推扩容容量。': ['依目前使用量與日均成長，推算達到水位線與徹底寫滿的時間，並反推擴充容量。', 'Forecast when a volume reaches its watermark and fills up, and size the expansion needed to stay below it.'],
+  '容量与增速': ['容量與增速', 'Capacity and growth'],
+  '总容量': ['總容量', 'Total capacity'],
+  '当前已用': ['目前已用', 'Currently used'],
+  '按百分比': ['按百分比', 'By percentage'],
+  '按容量': ['按容量', 'By capacity'],
+  '增长速率': ['成長速率', 'Growth rate'],
+  '水位阈值（%）': ['水位門檻（%）', 'Watermark threshold (%)'],
+  '基准日期（可选，用于推算具体日期）': ['基準日期（可選，用於推算具體日期）', 'Base date (optional, used to project actual dates)'],
+  '增长速率建议用「最近 7~30 天的实际增量 ÷ 天数」计算；如果业务有明显周期（如每月导出），取峰值周期更稳妥。': ['成長速率建議用「最近 7~30 天的實際增量 ÷ 天數」計算；如果業務有明顯週期（如每月匯出），取峰值週期更穩妥。', 'Estimate growth from recent 7–30 days actual increase ÷ days; for cyclical workloads, use the peak period.'],
+  '扩容预算': ['擴充預算', 'Expansion budget'],
+  '距 {p}% 水位线': ['距 {p}% 水位線', 'To {p}% watermark'],
+  '彻底写满': ['徹底寫滿', 'Completely full'],
+  '当前': ['目前', 'Current'],
+  '剩余': ['剩餘', 'Remaining'],
+  '阈值': ['門檻', 'Threshold'],
+  '日均增长': ['日均成長', 'Daily growth'],
+  '月增用量': ['月增用量', 'Monthly growth'],
+  '年增用量': ['年增用量', 'Yearly growth'],
+  '可用余量': ['可用餘量', 'Free space'],
+  '要撑住 {d} 天，日均增长上限': ['要撐住 {d} 天，日均成長上限', 'To last {d} days, daily growth must stay below'],
+  '，已超出预算': ['，已超出預算', ', over budget'],
+  '，仍在预算内': ['，仍在預算內', ', within budget'],
+  '按当前增速，{d} 天后建议总容量': ['按目前增速，{d} 天後建議總容量', 'At the current pace, recommended total capacity after {d} days'],
+  '需比现在多 {x}，才能在 {d} 天后仍低于 {p}%': ['需比現在多 {x}，才能在 {d} 天後仍低於 {p}%', 'Add {x} to stay below {p}% after {d} days'],
+  '采集与排查命令': ['採集與排查指令', 'Collection and troubleshooting commands'],
+  '复制': ['複製', 'Copy'],
+  '已复制': ['已複製', 'Copied'],
+  '月': ['個月', 'months'],
+  '天': ['天', 'days'],
+  '增长速度为零或未填写，无法推算时间。': ['成長速度為零或未填寫，無法推算時間。', 'Growth rate is zero or missing, cannot project time.'],
+});
+export default pack;
+export { u, uT };

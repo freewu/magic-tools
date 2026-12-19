@@ -199,6 +199,18 @@ const list = [
   'DhcpPool',
   'DnsRecordCheck',
   'CidrOverlap',
+  'ConfigGenerator',
+  'DiskWatermark',
+  'SSHKeyGen',
+  'SystemdGen',
+  'UmaskCalc',
+  'LVMCalc',
+  'SysctlGen',
+  'FstabGen',
+  'SshdGen',
+  'QuotaPlanner',
+  'LsblkParser',
+  'DmesgFilter',
 ];
 
 import { defineLoader } from './app-modules';

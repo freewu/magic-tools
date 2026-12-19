@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能开发工具箱 —— 12 大分类、195 个实用工具，桌面 + Web 双端。**
+**全能开发工具箱 —— 12 大分类、207 个实用工具，桌面 + Web 双端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -54,8 +54,8 @@ Base64图片 · ASCII 图片 · 代码截图 · ICO 生成 · App Icon 生成 ·
 ### 🌐 网络工具 *(30)*
 IP 子网计算器(网络/广播/掩码/可用范围与二进制) · 子网划分工具(按前缀或子网数拆分) · 子网速查表(prefix / mask / wildcard / 主机数) · 通配符掩码计算器 · ACL 规则助手(通配符匹配与 ACL 生成) · MAC 地址处理(格式转换与厂商前缀) · VLAN ID 校验(1-4094 与保留 ID) · VLAN 规划工具(按部门分配 ID / 名称 / 网段) · 路由汇总计算器(多网段合并为最短前缀) · 掩码批量转换(prefix / mask / wildcard / hex 批量互转) · AS 号校验(公网 / 私网 / 保留) · 掩码二进制可视化(逐位展示网络位与主机位) · IP 地址排序(混合 IPv4 / CIDR 排序去重) · VLSM 规划计算器(按主机数分配变长子网) · IPv6 子网计算器(压缩 / 展开与子网划分) · IP 协议号查询(ICMP / TCP / UDP 等) · CIDR 地址空间可视化(按块展示占比) · 路由优先级对比(华为 / 思科等路由协议优先级) · 子网比特可视化 · VLAN 隔离可视化(同 VLAN / 跨 VLAN 通信) · 报文头部可视化(以太网 / IP / TCP / UDP) · 掩码数轴可视化 · 路由路径绘图器(逐跳路径与掩码) · MTU 分片可视化(分片偏移 / DF) · 端口速率双工看板(速率 / 双工 / 自协商兼容) · 公网/私网 IP 判断 · IPAM 地址规划器(已用 / 空闲 / 冲突与下一可用子网) · DHCP 地址池规划器(网关 / 地址池 / 排除范围 / 可用数) · DNS 记录校验器(A / AAAA / CNAME / MX / TXT 等) · 网段重叠批量检测器(多 CIDR 冲突检测)
 
-### 🛠️ 运维工具 *(8)*
-Chmod 权限 · iptables 规则(日常场景一键生成: 开放端口 / 封禁 IP / 封禁网段 / 端口转发; 也可解析已有规则或按表单生成命令, 支持 iptables-save) · tc 规则(HTB / TBF / netem 限速与弱网模拟, 入口限速走 ifb) · 带宽时延积计算(带宽 × RTT 算链路上在途数据量, 给出在途包数与建议 TCP 窗口 2 × BDP, 超 65535 字节时给 RFC 7323 窗口缩放系数与 tcp_rmem 建议值) · NVR 存储计算(按码率 × 每天小时数 × 保存天数 × 路数 + 冗余百分比估算录像容量, 给出总容量与所需硬盘数量 / 余量, 内置 720P~4K 的 H.264 / H.265 码率参考表, 点码率即套用) · RAID 容量计算(RAID0/1/5/6/10/50/60 与 JBOD: 可用容量 / 裸容量 / 利用率 / 校验盘 / 容错能力, 折算系统内 TiB, 含最少盘数、偶数盘与完整分组校验, 同级对比表与级别对照表) · nginx 配置(静态站点 / SPA / PHP / 反向代理, 含 TLS、gzip、静态缓存、限流、防盗链, 直接生成 vhost 配置文件) · htpasswd 生成
+### 🛠️ 运维工具 *(20)*
+Chmod 权限 · iptables 规则(日常场景一键生成: 开放端口 / 封禁 IP / 封禁网段 / 端口转发; 也可解析已有规则或按表单生成命令, 支持 iptables-save) · tc 规则(HTB / TBF / netem 限速与弱网模拟, 入口限速走 ifb) · 带宽时延积计算(带宽 × RTT 算链路上在途数据量, 给出在途包数与建议 TCP 窗口 2 × BDP, 超 65535 字节时给 RFC 7323 窗口缩放系数与 tcp_rmem 建议值) · NVR 存储计算(按码率 × 每天小时数 × 保存天数 × 路数 + 冗余百分比估算录像容量, 给出总容量与所需硬盘数量 / 余量, 内置 720P~4K 的 H.264 / H.265 码率参考表, 点码率即套用) · RAID 容量计算(RAID0/1/5/6/10/50/60 与 JBOD: 可用容量 / 裸容量 / 利用率 / 校验盘 / 容错能力, 折算系统内 TiB, 含最少盘数、偶数盘与完整分组校验, 同级对比表与级别对照表) · nginx 配置(静态站点 / SPA / PHP / 反向代理, 含 TLS、gzip、静态缓存、限流、防盗链, 直接生成 vhost 配置文件) · htpasswd 生成 · 配置生成器(华为 / 华三 / 思科 等设备接口、VLAN、路由、ACL 与 NAT 模板一键生成) · 磁盘水位预估(按当前使用量与日均增长推算触线 / 写满时间并反推扩容容量) · SSH 密钥生成器(Ed25519 / RSA 2048-4096 / ECDSA P-256·P-384, 本地生成 OpenSSH 私钥、公钥与指纹) · Systemd Unit 生成器(service / timer / socket 模板与安装命令) · Umask 权限计算(八进制 / 符号权限与文件、目录结果及预设) · LVM 规划计算器(按磁盘与 PE 规划 VG / LV 并生成 pvcreate / vgcreate / lvcreate 命令) · Sysctl 参数生成(场景预设、sysctl.d 配置与 sysctl -w 命令) · Fstab 生成与校验(模板、语法与挂载点检查、备份及 mount -a 命令) · sshd_config 生成器(安全加固预设、配置片段与 sshd -t 校验命令) · 文件系统配额估算(ext4 / xfs 容量与 inode 双线估算、setquota / xfs_quota 命令) · lsblk 解析器(解析树形输出, 标出未格式化 / 未挂载设备并给出逐设备排查命令) · dmesg 关键字过滤(OOM / IO / 链路 / 调用栈等分组、级别筛选、去重与 grep 命令生成)
 
 ### 🌐 站长工具 *(13)*
 HTML 标签去除 · 浏览器指纹 · CSR 申请文件(本机生成 RSA 私钥 + PKCS#10 请求, 支持 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 检查 · 关键词密度 · 网页TDK信息检测 · DNS 查询(仅桌面版) · Whois 查询(仅桌面版) · MTR 查询(仅桌面版: traceroute + ping, 逐跳丢包/RTT/抖动) · robots.txt 生成
@@ -101,7 +101,7 @@ magic-tools
 │   │   ├── app-modules.ts    # 构建期用 import.meta.glob 静态收集 (替代 webpack context 动态导入)
 │   │   ├── app-i18n.ts       # 应用注册表: appNameOf() 等取各工具/固定页三语名称
 │   │   ├── lang-packs.ts     # 汇总各工具 lang.ts 的默认语言包 (default 导出)
-│   │   └── <工具>/           # 每工具一个目录 (当前 195 个, 清单见下) — 两步注册
+│   │   └── <工具>/           # 每工具一个目录 (当前 207 个, 清单见下) — 两步注册
 │   │       ├── define.tsx    # 注册元数据: AppName(zh-CN 默认名) / Icon / Type(分组)
 │   │       ├── index.tsx     # 工具页面组件 (默认导出, 懒加载)
 │   │       ├── lang.ts       # 默认语言包 + 三语词条 (zh 短语即 key, 值=[zh-TW, en]) + 本地取词函数
@@ -120,7 +120,7 @@ magic-tools
 
 ### `src/App/` 现有工具清单
 
-[`src/App/`](src/App/) 下现有 **195** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
+[`src/App/`](src/App/) 下现有 **207** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
 
 **🔐 加解密 *(23)*** — `AESCrypto` · `BlowfishCrypto` · `CaesarCrypto` · `ChaCha20Crypto` · `CiscoType7` · `DESCrypto` · `HillCrypto` · `RC2Crypto` · `RC4Crypto` · `RC5Crypto` · `RC6Crypto` · `RSACrypto` · `RabbitCrypto` · `RailFenceCrypto` · `SM2Crypto` · `SM4Crypto` · `SM9Crypto` · `TEACrypto` · `TripleDESCrypto` · `VigenereCrypto` · `XTEACrypto` · `XXTEACrypto` · `ZucCrypto`
 
@@ -138,7 +138,7 @@ magic-tools
 
 **🌐 网络工具 *(30)*** — `IpSubnetCalc` · `SubnetTool` · `SubnetCheatSheet` · `WildcardMask` · `AclTool` · `MacTool` · `VlanCheck` · `VlanPlanner` · `RouteSum` · `MaskBatch` · `AsCheck` · `MaskBinary` · `IpSort` · `VlsmCalc` · `Ipv6Subnet` · `IpProtocol` · `CidrVisualizer` · `RoutePriority` · `SubnetBits` · `VlanVisualizer` · `PacketHeader` · `MaskNumberline` · `RouteDraw` · `MtuFragment` · `PortDuplex` · `IpCheck` · `Ipam` · `DhcpPool` · `DnsRecordCheck` · `CidrOverlap`
 
-**🛠️ 运维工具 *(8)*** — `BDPCalc` · `Chmod` · `HtpasswdGenerator` · `IptablesRules` · `NVRCalc` · `NginxConfig` · `RAIDCalc` · `TcRules`
+**🛠️ 运维工具 *(20)*** — `BDPCalc` · `Chmod` · `ConfigGenerator` · `DiskWatermark` · `DmesgFilter` · `FstabGen` · `HtpasswdGenerator` · `IptablesRules` · `LsblkParser` · `LVMCalc` · `NVRCalc` · `NginxConfig` · `QuotaPlanner` · `RAIDCalc` · `SSHKeyGen` · `SshdGen` · `SysctlGen` · `SystemdGen` · `TcRules` · `UmaskCalc`
 
 **🌐 站长工具 *(13)*** — `BrowserFingerprint` · `CSRGenerator` · `CookieAnalyzer` · `DnsQuery` · `HtmlStripText` · `KeywordDensity` · `MtrQuery` · `RobotsTxtGenerator` · `SitemapCheck` · `UrlExtract` · `UserAgentParser` · `WebTDKCheck` · `WhoisQuery`
 

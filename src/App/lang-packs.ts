@@ -199,6 +199,18 @@ import Ipam from './Ipam/lang';
 import DhcpPool from './DhcpPool/lang';
 import DnsRecordCheck from './DnsRecordCheck/lang';
 import CidrOverlap from './CidrOverlap/lang';
+import ConfigGenerator from './ConfigGenerator/lang';
+import DiskWatermark from './DiskWatermark/lang';
+import SSHKeyGen from './SSHKeyGen/lang';
+import SystemdGen from './SystemdGen/lang';
+import UmaskCalc from './UmaskCalc/lang';
+import LVMCalc from './LVMCalc/lang';
+import SysctlGen from './SysctlGen/lang';
+import FstabGen from './FstabGen/lang';
+import SshdGen from './SshdGen/lang';
+import QuotaPlanner from './QuotaPlanner/lang';
+import LsblkParser from './LsblkParser/lang';
+import DmesgFilter from './DmesgFilter/lang';
 
 export const langPacks = {
   Hash: Hash,
@@ -400,4 +412,16 @@ export const langPacks = {
   DhcpPool,
   DnsRecordCheck,
   CidrOverlap,
+  ConfigGenerator,
+  DiskWatermark,
+  SSHKeyGen,
+  SystemdGen,
+  UmaskCalc,
+  LVMCalc,
+  SysctlGen,
+  FstabGen,
+  SshdGen,
+  QuotaPlanner,
+  LsblkParser,
+  DmesgFilter,
 };
