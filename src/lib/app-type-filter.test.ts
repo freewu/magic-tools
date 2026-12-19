@@ -49,9 +49,9 @@ describe('应用中心展示分类 (visible-app-types)', () => {
   });
 
   test('v1 旧数组数据自动迁移: 保留原勾选, 新分类默认展示', () => {
-    // 旧版本只有 10 个分类, 当时保存的可见列表不含 network
+    // 旧版本只有 10 个分类, 当时保存的可见列表不含 network / ops
     localStorage.setItem(VISIBLE_TYPES_STORAGE_KEY, JSON.stringify([ 'crypto', 'game' ]));
-    expect(getVisibleAppTypes()).toEqual([ 'crypto', 'game', 'network' ]);
+    expect(getVisibleAppTypes()).toEqual([ 'crypto', 'game', 'network', 'ops' ]);
     // 旧数据为「全部可见」时同样包含新分类
     localStorage.setItem(VISIBLE_TYPES_STORAGE_KEY, JSON.stringify(
       ALL_APP_TYPES.filter((k) => k !== 'network')

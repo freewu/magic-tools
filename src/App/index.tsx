@@ -1,5 +1,5 @@
 // 分类图标: 侧边栏(尤其折叠时)展示用
-import { SwapOutlined, CodeOutlined, LockOutlined, CalculatorOutlined, GlobalOutlined, EllipsisOutlined, FormatPainterOutlined, PictureOutlined, AppstoreAddOutlined, TrophyOutlined, ClusterOutlined } from '@ant-design/icons';
+import { SwapOutlined, CodeOutlined, LockOutlined, CalculatorOutlined, GlobalOutlined, EllipsisOutlined, FormatPainterOutlined, PictureOutlined, AppstoreAddOutlined, TrophyOutlined, ClusterOutlined, ToolOutlined } from '@ant-design/icons';
 import { Badge } from 'antd';
 import type { ReactNode } from 'react';
 
@@ -268,6 +268,7 @@ export const genMenuList = (appList :Array<AppItem>) => {
     'generator': <AppstoreAddOutlined />,
     'game': <TrophyOutlined />,
     'network': <ClusterOutlined />,
+    'ops': <ToolOutlined />,
     'webmaster': <GlobalOutlined />,
     'misc': <EllipsisOutlined />,
   };

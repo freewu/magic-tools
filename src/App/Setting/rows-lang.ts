@@ -801,6 +801,7 @@ const ROWS: Record<string, Row> = {
     'Beeps on eating and crashing are synthesised with Web Audio — no audio files are loaded',
   ],
   '网络工具均为即时计算, 暂无全局设置项': ['網路工具均為即時計算, 暫無全域設定項', 'Network tools compute on the fly — no global settings yet'],
+  '运维工具均为即时计算, 暂无全局设置项': ['運維工具均為即時計算, 暫無全域設定項', 'Ops tools compute on the fly — no global settings yet'],
 };
 
 /**

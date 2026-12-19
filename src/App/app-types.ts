@@ -14,6 +14,7 @@ export const APP_TYPES: Array<AppTypeDef> = [
   { key: 'generator', name: '生成器' },
   { key: 'game', name: '游戏' },
   { key: 'network', name: '网络工具' },
+  { key: 'ops', name: '运维工具' },
   { key: 'webmaster', name: '站长工具' },
   { key: 'misc', name: '其它' },
 ];

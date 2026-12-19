@@ -1,6 +1,6 @@
 const AppName = 'Chmod 权限';
 const Icon = 'Safety';
-const Type = 'misc';
+const Type = 'ops';
 
 export {
   AppName,

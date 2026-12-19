@@ -8,6 +8,7 @@ import { SettingImage } from "./setting-image"
 import { SettingGenerator } from "./setting-generator"
 import { SettingGame } from "./setting-game"
 import { SettingNetwork } from "./setting-network"
+import { SettingOps } from "./setting-ops"
 import { SettingWebmaster } from "./setting-webmaster"
 import { SettingMisc } from "./setting-misc"
 import { SettingFormatter } from "./setting-formatter"
@@ -62,6 +63,11 @@ export const itemList = [
     key : 'network',
     label : '网络工具',
     children: <SettingNetwork />
+  },
+  {
+    key : 'ops',
+    label : '运维工具',
+    children: <SettingOps />
   },
   {
     key : 'webmaster',

@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能開發工具箱 —— 11 大分類、195 個實用工具，桌面 + Web 雙端。**
+**全能開發工具箱 —— 12 大分類、195 個實用工具，桌面 + Web 雙端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -16,7 +16,7 @@
 
 ## ✨ 亮點
 
-- **100+ 常用開發工具**，依 11 大分類組織：編解碼、類型轉換、加解密、值計算、格式化、圖片、產生器、遊戲、網路工具、站長工具與實用工具。
+- **100+ 常用開發工具**，依 12 大分類組織：編解碼、類型轉換、加解密、值計算、格式化、圖片、產生器、遊戲、網路工具、運維工具、站長工具與實用工具。
 - **完整的密碼學套件** —— 對稱加密（AES / DES / 3DES / SM4 / ChaCha20 / Blowfish / Rabbit / RC2–RC6 / TEA / XTEA / XXTEA / 祖沖之 ZUC）、非對稱（RSA / SM2 國密）、古典密碼（凱撒 / 柵欄 / 維吉尼亞 / 希爾），以及 Cisco Type 7。
 - **雜湊與 MAC** —— MD5、SHA-1/2、SHA-3、Keccak、SM3、BCrypt、Scrypt、PBKDF2、HKDF、HMAC、CMAC、KMAC，以及 BCC / LRC / CRC 檢查碼。
 - **批次 QR Code / 條碼** —— 一次產生多筆並預覽，桌面版可一鍵選取資料夾匯出全部 PNG。
@@ -54,11 +54,14 @@ Base64 圖片 · ASCII 圖片 · 程式碼截圖 · ICO 生成 · App Icon 生�
 ### 🌐 網路工具 *(30)*
 IP 子網路計算器(網路 / 廣播 / 遮罩 / 可用範圍與二進位) · 子網路劃分工具(依前綴或子網路數拆分) · 子網路速查表(prefix / mask / wildcard / 主機數) · 萬用字元遮罩計算器 · ACL 規則助手(萬用字元比對與 ACL 產生) · MAC 位址處理(格式轉換與廠商前綴) · VLAN ID 校驗(1-4094 與保留 ID) · VLAN 規劃工具(依部門分配 ID / 名稱 / 網段) · 路由彙總計算器(多網段合併為最短前綴) · 遮罩批次轉換(prefix / mask / wildcard / hex 批次互轉) · AS 號校驗(公網 / 私網 / 保留) · 遮罩二進位視覺化(逐位展示網路位與主機位) · IP 位址排序(混合 IPv4 / CIDR 排序去重) · VLSM 規劃計算器(依主機數分配變長子網路) · IPv6 子網路計算器(壓縮 / 展開與子網路劃分) · IP 協定號查詢(ICMP / TCP / UDP 等) · CIDR 位址空間視覺化(依區塊展示佔比) · 路由優先級對比(華為 / 思科等路由協定優先級) · 子網位元視覺化 · VLAN 隔離視覺化(同 VLAN / 跨 VLAN 通訊) · 封包標頭視覺化(乙太網路 / IP / TCP / UDP) · 遮罩數軸視覺化 · 路由路徑繪圖器(逐跳路徑與遮罩) · MTU 分片視覺化(分片偏移 / DF) · 連接埠速率雙工看板(速率 / 雙工 / 自協商相容) · 公網/私網 IP 判斷 · IPAM 位址規劃器(已用 / 空閒 / 衝突與下一可用子網路) · DHCP 位址池規劃器(閘道 / 位址池 / 排除範圍 / 可用數) · DNS 記錄校驗器(A / AAAA / CNAME / MX / TXT 等) · 網段重疊批次檢測器(多 CIDR 衝突檢測)
 
-### 🌐 站長工具 *(19)*
-HTML 標籤去除 · 瀏覽器指紋 · CSR 申請文件(本機產生 RSA 私鑰 + PKCS#10 請求, 支援 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 檢查 · 關鍵詞密度 · 網頁TDK 資訊檢測 · DNS 查詢(僅桌面版) · Whois 查詢(僅桌面版) · MTR 查詢(僅桌面版: traceroute + ping, 逐跳丟包/RTT/抖動) · robots.txt 生成 · iptables 規則(日常情境一鍵產生: 開放連接埠 / 封鎖 IP / 封鎖網段 / 連接埠轉發; 也可解析現有規則或依表單產生指令, 支援 iptables-save) · tc 規則(HTB / TBF / netem 限速與弱網模擬, 入口限速走 ifb) · nginx 設定(靜態站點 / SPA / PHP / 反向代理, 含 TLS、gzip、靜態快取、限流、防盜連, 直接產生 vhost 設定檔) · 頻寬延遲積計算(頻寬 × RTT 算鏈路上在途資料量, 給出在途封包數與建議 TCP 視窗 2 × BDP, 超 65535 位元組時給 RFC 7323 視窗縮放係數與 tcp_rmem 建議值) · NVR 儲存計算(依位元率 × 每天小時數 × 保存天數 × 路數 + 冗餘百分比估算錄影容量, 給出總容量與所需硬碟數量 / 餘量, 內建 720P~4K 的 H.264 / H.265 位元率參考表, 點位元率即套用) · RAID 容量計算(RAID0/1/5/6/10/50/60 與 JBOD: 可容量 / 裸容量 / 使用率 / 校驗碟 / 容錯能力, 折算系統內 TiB, 含最少碟數、偶數碟與完整分組校驗, 同級對比表與級別對照表)
+### 🛠️ 運維工具 *(6)*
+Chmod 權限 · iptables 規則(日常情境一鍵產生: 開放連接埠 / 封鎖 IP / 封鎖網段 / 連接埠轉發; 也可解析現有規則或依表單產生指令, 支援 iptables-save) · tc 規則(HTB / TBF / netem 限速與弱網模擬, 入口限速走 ifb) · 頻寬延遲積計算(頻寬 × RTT 算鏈路上在途資料量, 給出在途封包數與建議 TCP 視窗 2 × BDP, 超 65535 位元組時給 RFC 7323 視窗縮放係數與 tcp_rmem 建議值) · NVR 儲存計算(依位元率 × 每天小時數 × 保存天數 × 路數 + 冗餘百分比估算錄影容量, 給出總容量與所需硬碟數量 / 餘量, 內建 720P~4K 的 H.264 / H.265 位元率參考表, 點位元率即套用) · RAID 容量計算(RAID0/1/5/6/10/50/60 與 JBOD: 可容量 / 裸容量 / 使用率 / 校驗碟 / 容錯能力, 折算系統內 TiB, 含最少碟數、偶數碟與完整分組校驗, 同級對比表與級別對照表)
 
-### 🧩 其他 *(19)*
-CSS 配色 · 行數統計 · 正則表達式 · 檔案比較 · 格子紙(可列印方格 / 點陣 / 橫線紙, A3·A4·B5·B6) · 鍵盤按鍵資訊 · Chmod 權限 · ASCII 文字 · CIDR 計算器 · WebSocket 偵錯 · 提詞器(調速/淡入淡出/逐行高亮/閱讀基準線可開關、自訂顏色並上下調整位置/全螢幕, 開始前可先倒計時, 空格 開始·暫停·取消倒計時, 預設值可在設定裡改/頁面一鍵儲存) · BOM 檢查(偵測 / 移除 / 新增 UTF-8·UTF-16·UTF-32 BOM, 編碼推測與文字預覽) · 節拍器(20~300 BPM, 拍號與拍內細分, 3 種音色 + 音量, 開始前預排拍倒計時, 全螢幕閃爍圓點, 連擊測速) · 螢幕錄製(瀏覽器專享: 擷取螢幕/視窗/分頁, 可選系統聲音與麥克風, 影格率·位元率·解析度可選, 一鍵儲存 WebM/MP4) · 二維碼解析(上傳/拖曳/貼上二維碼圖片, 用 jsQR 讀出內容: 網址·WiFi 配網·名片·郵件·電話·簡訊·座標·動態密碼, 結構化欄位顯示, 預覽圖上框出二維碼位置, 反色策略可調, 本機歷史記錄) · 敏感詞檢測(Aho–Corasick 掃描, 通用/小紅書/微信公眾號三套詞庫: 危險等級、命中位置與替換建議, 一鍵打碼與報告匯出, 寬鬆匹配可揪出「微 信」這類繞過寫法) · 番茄鐘(專注/短休/長休循環, 5 種內建合成提示音或指定自己的音訊檔, 提示音可設重複次數, 彈窗通知桌面端用系統彈窗, 時鐘背景與專注/休息數字配色可調, 背景可換成自己的圖片, 全螢幕支援空格/Enter 開始·暫停) · Zip 壓縮(拖曳檔案或資料夾並保留目錄層級, 壓縮等級 0~9, 自訂壓縮檔名, 重名自動加序號, 顯示壓縮前後體積) · Zip 解壓(項目清單依大小/時間顯示, 全選/反選, 文字與圖片線上預覽, 依壓縮檔內層級解壓到指定目錄, 單一項目也可直接下載, 中文檔名編碼 auto/UTF-8/GBK/Big5)
+### 🌐 站長工具 *(14)*
+HTML 標籤去除 · 瀏覽器指紋 · CSR 申請文件(本機產生 RSA 私鑰 + PKCS#10 請求, 支援 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 檢查 · 關鍵詞密度 · 網頁TDK 資訊檢測 · DNS 查詢(僅桌面版) · Whois 查詢(僅桌面版) · MTR 查詢(僅桌面版: traceroute + ping, 逐跳丟包/RTT/抖動) · robots.txt 生成 · nginx 設定(靜態站點 / SPA / PHP / 反向代理, 含 TLS、gzip、靜態快取、限流、防盜連, 直接產生 vhost 設定檔)
+
+### 🧩 其他 *(18)*
+CSS 配色 · 行數統計 · 正則表達式 · 檔案比較 · 格子紙(可列印方格 / 點陣 / 橫線紙, A3·A4·B5·B6) · 鍵盤按鍵資訊 · ASCII 文字 · CIDR 計算器 · WebSocket 偵錯 · 提詞器(調速/淡入淡出/逐行高亮/閱讀基準線可開關、自訂顏色並上下調整位置/全螢幕, 開始前可先倒計時, 空格 開始·暫停·取消倒計時, 預設值可在設定裡改/頁面一鍵儲存) · BOM 檢查(偵測 / 移除 / 新增 UTF-8·UTF-16·UTF-32 BOM, 編碼推測與文字預覽) · 節拍器(20~300 BPM, 拍號與拍內細分, 3 種音色 + 音量, 開始前預排拍倒計時, 全螢幕閃爍圓點, 連擊測速) · 螢幕錄製(瀏覽器專享: 擷取螢幕/視窗/分頁, 可選系統聲音與麥克風, 影格率·位元率·解析度可選, 一鍵儲存 WebM/MP4) · 二維碼解析(上傳/拖曳/貼上二維碼圖片, 用 jsQR 讀出內容: 網址·WiFi 配網·名片·郵件·電話·簡訊·座標·動態密碼, 結構化欄位顯示, 預覽圖上框出二維碼位置, 反色策略可調, 本機歷史記錄) · 敏感詞檢測(Aho–Corasick 掃描, 通用/小紅書/微信公眾號三套詞庫: 危險等級、命中位置與替換建議, 一鍵打碼與報告匯出, 寬鬆匹配可揪出「微 信」這類繞過寫法) · 番茄鐘(專注/短休/長休循環, 5 種內建合成提示音或指定自己的音訊檔, 提示音可設重複次數, 彈窗通知桌面端用系統彈窗, 時鐘背景與專注/休息數字配色可調, 背景可換成自己的圖片, 全螢幕支援空格/Enter 開始·暫停) · Zip 壓縮(拖曳檔案或資料夾並保留目錄層級, 壓縮等級 0~9, 自訂壓縮檔名, 重名自動加序號, 顯示壓縮前後體積) · Zip 解壓(項目清單依大小/時間顯示, 全選/反選, 文字與圖片線上預覽, 依壓縮檔內層級解壓到指定目錄, 單一項目也可直接下載, 中文檔名編碼 auto/UTF-8/GBK/Big5)
 
 > 另有內建頁面：**應用中心**(支援按應用名稱 / 分類名稱搜尋 + 分類篩選)、**我的收藏**(常用工具集中收藏, 懸浮入口可拖到任意位置)、**說明與更新日誌**、**設定**。
 
@@ -135,11 +138,13 @@ magic-tools
 
 **🌐 網路工具 *(30)*** — `IpSubnetCalc` · `SubnetTool` · `SubnetCheatSheet` · `WildcardMask` · `AclTool` · `MacTool` · `VlanCheck` · `VlanPlanner` · `RouteSum` · `MaskBatch` · `AsCheck` · `MaskBinary` · `IpSort` · `VlsmCalc` · `Ipv6Subnet` · `IpProtocol` · `CidrVisualizer` · `RoutePriority` · `SubnetBits` · `VlanVisualizer` · `PacketHeader` · `MaskNumberline` · `RouteDraw` · `MtuFragment` · `PortDuplex` · `IpCheck` · `Ipam` · `DhcpPool` · `DnsRecordCheck` · `CidrOverlap`
 
-**🌐 站長工具 *(19)*** — `BDPCalc` · `BrowserFingerprint` · `CSRGenerator` · `CookieAnalyzer` · `DnsQuery` · `HtmlStripText` · `IptablesRules` · `KeywordDensity` · `MtrQuery` · `NVRCalc` · `NginxConfig` · `RAIDCalc` · `RobotsTxtGenerator` · `SitemapCheck` · `TcRules` · `UrlExtract` · `UserAgentParser` · `WebTDKCheck` · `WhoisQuery`
+**🛠️ 運維工具 *(6)*** — `BDPCalc` · `Chmod` · `IptablesRules` · `NVRCalc` · `RAIDCalc` · `TcRules`
+
+**🌐 站長工具 *(14)*** — `BrowserFingerprint` · `CSRGenerator` · `CookieAnalyzer` · `DnsQuery` · `HtmlStripText` · `KeywordDensity` · `MtrQuery` · `NginxConfig` · `RobotsTxtGenerator` · `SitemapCheck` · `UrlExtract` · `UserAgentParser` · `WebTDKCheck` · `WhoisQuery`
 
 **🎮 遊戲 *(9)*** — `Game2048` · `Tetris` · `Minesweeper` · `NesEmulator` · `GameBoy` · `FreeCell` · `SpiderSolitaire` · `SegaEmulator` · `Snake`
 
-**🧩 其他 *(18)*** — `AsciiTextArt` · `BOMCheck` · `CIDRCalc` · `Chmod` · `Color` · `FileDiff` · `GridPaper` · `KeyboardKeyInfo` · `LineCount` · `Metronome` · `Pomodoro` · `QrDecode` · `RegexTester` · `ScreenRecorder` · `SensitiveWord` · `Teleprompter` · `WebSocketDebug` · `ZipCompress` · `ZipExtract`
+**🧩 其他 *(18)*** — `AsciiTextArt` · `BOMCheck` · `CIDRCalc` · `Color` · `FileDiff` · `GridPaper` · `KeyboardKeyInfo` · `LineCount` · `Metronome` · `Pomodoro` · `QrDecode` · `RegexTester` · `ScreenRecorder` · `SensitiveWord` · `Teleprompter` · `WebSocketDebug` · `ZipCompress` · `ZipExtract`
 
 > 內建頁面 `AppStore`(應用中心) / `Favorites`(我的收藏) / `Help` / `Setting` 也位於 `src/App/` 下 (註冊 `Type = 'misc'`), 但屬固定頁面而非工具。
 

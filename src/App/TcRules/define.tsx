@@ -1,6 +1,6 @@
 const AppName = 'tc 规则';
 const Icon = 'Control';
-const Type = 'webmaster';
+const Type = 'ops';
 
 export {
   AppName,
