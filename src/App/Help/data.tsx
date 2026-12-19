@@ -94,6 +94,27 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2026-12-19 V2.30.0 Release", "2026-12-19 V2.30.0 Release", "2026-12-19 V2.30.0 Release"),
+    items: trio(
+      [
+        "新增应用: 新增「运维工具」分类 (第 12 个分类, 位于网络工具与站长工具之间) 并新增 12 个运维工具 (工具总数 195 → 207, 「运维工具」共 20 个), Chmod / iptables / tc / nginx 配置 / htpasswd / BDP / NVR / RAID 共 8 个工具一并迁入 (站长工具 19 → 14, 实用小工具 19 → 18)",
+        "新增功能: 配置生成器 / Sysctl 参数生成 / Systemd Unit 生成器 / Fstab 生成与校验 / sshd_config 生成器; LVM 规划计算器 / 文件系统配额估算 / 磁盘水位预估; SSH 密钥生成器 (Ed25519 / RSA / ECDSA, 本地生成 OpenSSH 私钥、公钥与指纹) / Umask 与文件权限计算器; lsblk 解析器 / dmesg 关键字过滤, 均为即时计算并附三语说明与可复制命令",
+        "体验改进: 12 个新运维工具在应用中心显示 NEW 徽标, 30 个网络工具撤下 NEW; 设置中心新增「运维工具」分区; 桌面端系统托盘菜单项与子菜单配上图标; README 与官网同步为 12 大分类 / 207 个工具",
+      ],
+      [
+        "新增應用: 新增「運維工具」分類 (第 12 個分類, 位於網路工具與站長工具之間) 並新增 12 個運維工具 (工具總數 195 → 207, 「運維工具」共 20 個), Chmod / iptables / tc / nginx 設定 / htpasswd / BDP / NVR / RAID 共 8 個工具一併遷入 (站長工具 19 → 14, 實用小工具 19 → 18)",
+        "新增功能: 設定產生器 / Sysctl 參數產生 / Systemd Unit 產生器 / Fstab 產生與校驗 / sshd_config 產生器; LVM 規劃計算器 / 檔案系統配額估算 / 磁碟水位預估; SSH 金鑰產生器 (Ed25519 / RSA / ECDSA, 本機產生 OpenSSH 私鑰、公鑰與指紋) / Umask 與檔案權限計算器; lsblk 解析器 / dmesg 關鍵字過濾, 均為即時計算並附三語說明與可複製指令",
+        "體驗改進: 12 個新運維工具在應用中心顯示 NEW 徽標, 30 個網路工具撤下 NEW; 設定中心新增「運維工具」分區; 桌面端系統匣選單項目與子選單配上圖示; README 與官網同步為 12 大分類 / 207 個工具",
+      ],
+      [
+        "New apps: a new Ops Tools category (the 12th category, between Network Tools and Webmaster Tools) with 12 new ops tools (tools 195 → 207, 20 ops tools in total); Chmod / iptables / tc / nginx config / htpasswd / BDP / NVR / RAID (8 tools) were moved into it (Webmaster Tools 19 → 14, Utilities 19 → 18)",
+        "New features: network device config generator, sysctl parameter generator, systemd unit generator, fstab generator & validator, sshd_config generator; LVM planner, filesystem quota planner, disk watermark forecaster; SSH key generator (Ed25519 / RSA / ECDSA, locally generated OpenSSH private key, public key and fingerprint) and umask & permission calculator; lsblk parser and dmesg keyword filter — all computed instantly with trilingual help and copyable commands",
+        "Improvements: the 12 new ops tools show a NEW badge in the App Center while the 30 network tools drop theirs; Settings gained an Ops Tools section; the desktop tray menu items and submenus now carry icons; READMEs and the website now list 12 categories / 207 tools",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-12-17 V2.29.0 Release", "2026-12-17 V2.29.0 Release", "2026-12-17 V2.29.0 Release"),
     items: trio(
       [
