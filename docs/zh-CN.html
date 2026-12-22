@@ -6,9 +6,11 @@
 <title>Magic Tools — 全能开发工具箱</title>
 <meta name="description" content="全能开发工具箱，内置 12 大分类、207 个实用工具：加解密、哈希校验、编解码、类型转换、格式化、图片、生成器、网络工具、运维工具、站长工具、游戏与实用小工具。既可安装为 桌面应用（Windows / macOS / Linux），也可在浏览器中直接使用。">
 <link rel="icon" type="image/png" href="logo.png">
+<script>try{var t=localStorage.getItem('docs-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
-:root{--bg:#f6f8fb;--fg:#1f2937;--muted:#64748b;--card:#ffffff;--line:#e2e8f0;--brand:#1677ff;--brand2:#722ed1;--chip:#eef2ff;}
-@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#e5e7eb;--muted:#94a3b8;--card:#1e293b;--line:#334155;--chip:#312e81;}}
+:root{color-scheme:light;--bg:#f6f8fb;--fg:#1f2937;--muted:#64748b;--card:#ffffff;--line:#e2e8f0;--brand:#1677ff;--brand2:#722ed1;--chip:#eef2ff;}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f172a;--fg:#e5e7eb;--muted:#94a3b8;--card:#1e293b;--line:#334155;--chip:#312e81;}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f172a;--fg:#e5e7eb;--muted:#94a3b8;--card:#1e293b;--line:#334155;--chip:#312e81;}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;}
 a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
@@ -20,6 +22,14 @@ header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 86
 .lang{display:flex;align-items:center;gap:6px}
 .langselect{font:inherit;font-size:13px;padding:5px 28px 5px 10px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:var(--card);cursor:pointer;outline:none}
 .langselect:hover{border-color:var(--brand)}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer;line-height:1}
+.theme-btn:hover{border-color:var(--brand);color:var(--brand)}
+.theme-btn svg{width:17px;height:17px}
+/* 浅色时显示月亮 (点击切深色), 深色时显示太阳 */
+.theme-btn .ic-sun{display:none}
+html[data-theme="dark"] .theme-btn .ic-sun{display:block}
+html[data-theme="dark"] .theme-btn .ic-moon{display:none}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .theme-btn .ic-sun{display:block}html:not([data-theme="light"]) .theme-btn .ic-moon{display:none}}
 .hero{text-align:center;padding:72px 20px 44px}
 .hero .logo{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 40px rgba(22,119,255,.28)}
 .hero h1{margin:22px 0 6px;font-size:42px;letter-spacing:.5px}
@@ -52,6 +62,12 @@ h2{font-size:26px;text-align:center;margin:0 0 6px}
 .online{border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center;background:var(--card)}
 .online h3{margin:0 0 4px}
 .online p{margin:0 0 16px;color:var(--muted)}
+.shots{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 18px 50px rgba(15,23,42,.14)}
+.shot{display:block;width:100%;height:auto}
+.shot-dark{display:none}
+html[data-theme="dark"] .shot-light{display:none}
+html[data-theme="dark"] .shot-dark{display:block}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .shot-light{display:none}html:not([data-theme="light"]) .shot-dark{display:block}}
 .privacy{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 .foot-links{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:10px}
@@ -63,7 +79,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;co
 <body>
 <header><div class="hbar">
   <div class="brand"><img src="logo.png" alt="Magic Tools 图标"><span>Magic Tools</span></div>
-  <nav class="lang"><select class="langselect" aria-label="语言 / Language" onchange="if(this.value)location.href=this.value"><option value="index.html">English</option><option value="zh-CN.html" selected>简体中文</option><option value="zh-TW.html">繁體中文</option></select></nav>
+  <nav class="lang"><button id="themeToggle" class="theme-btn" type="button" aria-label="切换浅色 / 深色模式" title="切换浅色 / 深色模式"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><select class="langselect" aria-label="语言 / Language" onchange="if(this.value)location.href=this.value"><option value="index.html">English</option><option value="zh-CN.html" selected>简体中文</option><option value="zh-TW.html">繁體中文</option></select></nav>
 </div></header>
 
 <div class="hero">
@@ -83,6 +99,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;co
 <div class="hl"><div class="ic">🖥️</div><h3>桌面 + Web 双端</h3><p>Tauri 2 原生桌面应用支持 Windows / macOS / Linux，另有功能一致的纯前端 Web 版。</p></div>
 <div class="hl"><div class="ic">🧰</div><h3>一站式工具箱</h3><p>编码 / 哈希 / 加密 / 转换 / 格式化 / 生成，日常开发高频操作一网打尽。</p></div>
 <div class="hl"><div class="ic">🌙</div><h3>舒适的界面</h3><p>Ant Design 5 界面，自动浅色 / 深色模式，支持批量导出等工作流。</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>界面预览</h2>
+  <p class="sub">应用中心的浅色与深色界面——预览图会随右上角的浅色 / 深色切换而变化。</p>
+  <div class="shots">
+    <img class="shot shot-light" src="images/appstore-light.png" alt="Magic Tools 应用中心（浅色模式）" loading="lazy" width="2559" height="1527">
+    <img class="shot shot-dark" src="images/appstore-dark.png" alt="Magic Tools 应用中心（深色模式）" loading="lazy" width="2559" height="1527">
+  </div>
 </div></section>
 
 <section><div class="wrap">
@@ -135,5 +160,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;co
   <div style="margin-top:4px;font-size:12.5px">© 2023–2025 Bluefrog · <a href="zh-CN.html">简体中文</a>
   · <a href="index.html">English</a>· <a href="zh-TW.html">繁體中文</a></div>
 </div></footer>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('themeToggle');
+  if(!btn)return;
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(mq.matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('docs-theme',next);}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
