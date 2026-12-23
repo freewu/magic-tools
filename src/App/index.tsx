@@ -212,6 +212,7 @@ const list = [
   'LsblkParser',
   'DmesgFilter',
   'BitrateCalc',
+  'MediaInfo',
 ];
 
 import { defineLoader } from './app-modules';
