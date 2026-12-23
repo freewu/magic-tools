@@ -1,0 +1,12 @@
+const AppName = '字幕时间轴偏移';
+const Icon = 'FieldTime';
+const Type = 'misc';
+// 新版本新增的应用: 应用中心展示 NEW 徽标 (下个版本新增应用时记得改回 false / 移除)
+const IsNew = true;
+
+export {
+  AppName,
+  Icon,
+  Type,
+  IsNew,
+}

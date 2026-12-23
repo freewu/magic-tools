@@ -213,6 +213,7 @@ const list = [
   'DmesgFilter',
   'BitrateCalc',
   'MediaInfo',
+  'SubtitleShift',
 ];
 
 import { defineLoader } from './app-modules';
