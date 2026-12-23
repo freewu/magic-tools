@@ -94,6 +94,24 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2026-12-23 V2.31.0 Release", "2026-12-23 V2.31.0 Release", "2026-12-23 V2.31.0 Release"),
+    items: trio(
+      [
+        "新增应用: 「其它」分类新增 4 个工具 (工具总数 207 → 211, 「其它」18 → 22): 码率体积计算 (码率与体积双向换算、5 个常见档位、封装开销与 GiB 折合)、媒体轨道信息 (本地解析 MP4 / MOV / MKV / WebM 索引, 输出容器概览与逐轨道编码 / 分辨率 / 帧率 / 码率 / HDR / 语言, 可复制文本)、字幕时间轴偏移 (SRT / VTT / ASS / SSA 整体加减偏移量, ±0.5 / ±1 / ±5 秒快捷按钮, 起点截到 0 并报告删除条数, 保持原格式与 BOM, 预览与下载)、大模型显存 (从 magic-tools-lite 移植: 推理 / 训练显存估算, 10 个模型预设, 权重与 KV 精度、上下文、并发、TP 多卡切分, 单卡档位适配与 80 GB 卡最大并发)",
+        "体验改进: 4 个新工具在应用中心显示 NEW 徽标, 12 个运维工具撤下 NEW; 官网三页新增浅色 / 深色显示模式切换; README 与官网同步为 12 大分类 / 211 个工具",
+      ],
+      [
+        "新增應用: 「其它」分類新增 4 個工具 (工具總數 207 → 211, 「其它」18 → 22): 碼率體積計算 (碼率與體積雙向換算、5 個常見檔位、封裝開銷與 GiB 折合)、媒體軌道資訊 (本機解析 MP4 / MOV / MKV / WebM 索引, 輸出容器概覽與逐軌道編碼 / 解析度 / 影格率 / 碼率 / HDR / 語言, 可複製文字)、字幕時間軸偏移 (SRT / VTT / ASS / SSA 整體加減偏移量, ±0.5 / ±1 / ±5 秒快捷按鈕, 起點截到 0 並回報刪除條數, 保持原格式與 BOM, 預覽與下載)、大模型顯存 (從 magic-tools-lite 移植: 推理 / 訓練顯存估算, 10 個模型預設, 權重與 KV 精度、上下文、並發、TP 多卡切分, 單卡檔位適配與 80 GB 卡最大並發)",
+        "體驗改進: 4 個新工具在應用中心顯示 NEW 徽標, 12 個運維工具撤下 NEW; 官網三頁新增淺色 / 深色顯示模式切換; README 與官網同步為 12 大分類 / 211 個工具",
+      ],
+      [
+        "New apps: 4 new Utilities tools (tools 207 → 211, Utilities 18 → 22): bitrate & size calculator (two-way bitrate/size conversion with 5 presets, container overhead and GiB equivalent), media track info (parses MP4 / MOV / MKV / WebM indexes locally, showing container overview plus per-track codec / resolution / fps / bitrate / HDR / language, copyable as text), subtitle timeline shift (add or subtract an offset from SRT / VTT / ASS / SSA, ±0.5 / ±1 / ±5 s quick buttons, clamps negative starts to 0 and reports dropped cues, keeps format and BOM, preview + download) and LLM VRAM calculator (ported from magic-tools-lite: inference / training VRAM estimation with 10 model presets, weight & KV precision, context, batch, TP multi-GPU split, per-card tier fit and max concurrency on an 80 GB card)",
+        "Improvements: the 4 new tools show a NEW badge in the App Center while the 12 ops tools drop theirs; the website gained a light / dark mode switch; READMEs and the website now list 12 categories / 211 tools",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-12-19 V2.30.0 Release", "2026-12-19 V2.30.0 Release", "2026-12-19 V2.30.0 Release"),
     items: trio(
       [
