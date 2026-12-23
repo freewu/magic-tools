@@ -214,6 +214,7 @@ const list = [
   'BitrateCalc',
   'MediaInfo',
   'SubtitleShift',
+  'LlmVram',
 ];
 
 import { defineLoader } from './app-modules';

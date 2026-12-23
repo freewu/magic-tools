@@ -133,6 +133,7 @@ import NVRCalc from './NVRCalc/lang';
 import BitrateCalc from './BitrateCalc/lang';
 import MediaInfo from './MediaInfo/lang';
 import SubtitleShift from './SubtitleShift/lang';
+import LlmVram from './LlmVram/lang';
 import RAIDCalc from './RAIDCalc/lang';
 import RobotsTxtGenerator from './RobotsTxtGenerator/lang';
 import CSRGenerator from './CSRGenerator/lang';
@@ -349,6 +350,7 @@ export const langPacks = {
   BitrateCalc: BitrateCalc,
   MediaInfo: MediaInfo,
   SubtitleShift: SubtitleShift,
+  LlmVram: LlmVram,
   RAIDCalc: RAIDCalc,
   RobotsTxtGenerator: RobotsTxtGenerator,
   CSRGenerator: CSRGenerator,
