@@ -211,6 +211,7 @@ const list = [
   'QuotaPlanner',
   'LsblkParser',
   'DmesgFilter',
+  'BitrateCalc',
 ];
 
 import { defineLoader } from './app-modules';
