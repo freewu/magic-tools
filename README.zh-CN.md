@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能开发工具箱 —— 12 大分类、211 个实用工具，桌面 + Web 双端。**
+**全能开发工具箱 —— 12 大分类、212 个实用工具，桌面 + Web 双端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -60,8 +60,8 @@ Chmod 权限 · iptables 规则(日常场景一键生成: 开放端口 / 封禁 
 ### 🌐 站长工具 *(13)*
 HTML 标签去除 · 浏览器指纹 · CSR 申请文件(本机生成 RSA 私钥 + PKCS#10 请求, 支持 SAN) · URL 提取 · Cookie 分析 · UA 解析器 · Sitemap 检查 · 关键词密度 · 网页TDK信息检测 · DNS 查询(仅桌面版) · Whois 查询(仅桌面版) · MTR 查询(仅桌面版: traceroute + ping, 逐跳丢包/RTT/抖动) · robots.txt 生成
 
-### 🧩 其它 *(22)*
-CSS 配色 · 行数统计 · 正则表达式 · 文件比较 · 格子纸(可打印方格 / 点阵 / 横线纸, A3·A4·B5·B6) · 键盘按键信息 · ASCII 文字 · CIDR 计算器 · WebSocket 调试 · 提词器(调速/淡入淡出/逐行高亮/阅读基准线可开关、自定义颜色并上下调整位置/全屏, 开始前可先倒计时, 空格 开始·暂停·取消倒计时, 默认值可在设置里改/页面一键保存) · BOM 检查(检测 / 去除 / 添加 UTF-8·UTF-16·UTF-32 BOM, 编码推测与文本预览) · 节拍器(20~300 BPM, 拍号与拍内细分, 3 种音色 + 音量, 开始前预排拍倒计时, 全屏闪烁圆点, 连击测速) · 屏幕录制(浏览器专享: 采集屏幕/窗口/标签页, 可选系统声音与麦克风, 帧率·码率·分辨率可选, 一键保存 WebM/MP4) · 二维码解析(上传/拖拽/粘贴二维码图片, 用 jsQR 读出内容: 网址·WiFi 配网·名片·邮件·电话·短信·坐标·动态口令, 结构化字段展示, 预览图上框出二维码位置, 反色策略可调, 本地历史记录) · 敏感词检测(Aho–Corasick 扫描, 通用/小红书/微信公众号三套词库: 危险等级、命中位置与替换建议, 一键打码与报告导出, 宽松匹配可揪出「微 信」这类绕过写法) · 番茄时钟(专注/短休/长休循环, 5 种内置合成提示音或指定自己的音频文件, 提示音可设重复次数, 弹窗通知桌面端用系统弹窗, 时钟背景与专注/休息数字配色可调, 背景可换成自己的图片, 全屏支持空格/回车 开始·暂停) · Zip 压缩(拖拽文件或文件夹并保留目录层级, 压缩级别 0~9, 自定义包名, 重名自动加序号, 显示压缩前后体积) · Zip 解压(条目列表按大小/时间展示, 全选/反选, 文本与图片在线预览, 按包内层级解压到指定目录, 单个条目也可直接下载, 中文文件名编码 auto/UTF-8/GBK/Big5) · 码率体积计算(按视频/音频码率、时长与封装开销估算文件体积, 或按目标体积反推可用视频码率; 内置 5 个常用档位与参考表, 体积自动在 GB/TB 间切换并给出 GiB 折合值, 附公式与常见问题) · 媒体轨道信息(读取视频文件的容器索引, 列出各条轨道: 类型、编码、分辨率、帧率、码率与语言; 支持 MP4/MOV/MKV/WebM, 识别 BT.2020·PQ·HLG 并标注 HDR, 可复制文本信息, 只在本机读取不上传) · 字幕时间轴偏移(给整条字幕时间轴加减同一个偏移量, 支持 SRT / VTT / ASS / SSA, ±0.5 / ±1 / ±5 秒快捷按钮, 起点负数截到 0 并报告删除条数, 保持原格式与 BOM, 可预览与下载, 全程浏览器本地处理) · 大模型显存(推理与训练显存估算, 内置 10 个模型预设, 权重与 KV Cache 精度、上下文长度、并发、TP 多卡切分, 单卡档位适配与 80 GB 卡最大并发, 附公式与经验提示, 本地记住上次输入)
+### 🧩 其它 *(23)*
+CSS 配色 · 行数统计 · 正则表达式 · 文件比较 · 格子纸(可打印方格 / 点阵 / 横线纸, A3·A4·B5·B6) · 键盘按键信息 · ASCII 文字 · CIDR 计算器 · WebSocket 调试 · 提词器(调速/淡入淡出/逐行高亮/阅读基准线可开关、自定义颜色并上下调整位置/全屏, 开始前可先倒计时, 空格 开始·暂停·取消倒计时, 默认值可在设置里改/页面一键保存) · BOM 检查(检测 / 去除 / 添加 UTF-8·UTF-16·UTF-32 BOM, 编码推测与文本预览) · 节拍器(20~300 BPM, 拍号与拍内细分, 3 种音色 + 音量, 开始前预排拍倒计时, 全屏闪烁圆点, 连击测速) · 屏幕录制(浏览器专享: 采集屏幕/窗口/标签页, 可选系统声音与麦克风, 帧率·码率·分辨率可选, 一键保存 WebM/MP4) · 二维码解析(上传/拖拽/粘贴二维码图片, 用 jsQR 读出内容: 网址·WiFi 配网·名片·邮件·电话·短信·坐标·动态口令, 结构化字段展示, 预览图上框出二维码位置, 反色策略可调, 本地历史记录) · 敏感词检测(Aho–Corasick 扫描, 通用/小红书/微信公众号三套词库: 危险等级、命中位置与替换建议, 一键打码与报告导出, 宽松匹配可揪出「微 信」这类绕过写法) · 番茄时钟(专注/短休/长休循环, 5 种内置合成提示音或指定自己的音频文件, 提示音可设重复次数, 弹窗通知桌面端用系统弹窗, 时钟背景与专注/休息数字配色可调, 背景可换成自己的图片, 全屏支持空格/回车 开始·暂停) · Zip 压缩(拖拽文件或文件夹并保留目录层级, 压缩级别 0~9, 自定义包名, 重名自动加序号, 显示压缩前后体积) · Zip 解压(条目列表按大小/时间展示, 全选/反选, 文本与图片在线预览, 按包内层级解压到指定目录, 单个条目也可直接下载, 中文文件名编码 auto/UTF-8/GBK/Big5) · 码率体积计算(按视频/音频码率、时长与封装开销估算文件体积, 或按目标体积反推可用视频码率; 内置 5 个常用档位与参考表, 体积自动在 GB/TB 间切换并给出 GiB 折合值, 附公式与常见问题) · 媒体轨道信息(读取视频文件的容器索引, 列出各条轨道: 类型、编码、分辨率、帧率、码率与语言; 支持 MP4/MOV/MKV/WebM, 识别 BT.2020·PQ·HLG 并标注 HDR, 可复制文本信息, 只在本机读取不上传) · 字幕时间轴偏移(给整条字幕时间轴加减同一个偏移量, 支持 SRT / VTT / ASS / SSA, ±0.5 / ±1 / ±5 秒快捷按钮, 起点负数截到 0 并报告删除条数, 保持原格式与 BOM, 可预览与下载, 全程浏览器本地处理) · 大模型显存(推理与训练显存估算, 内置 10 个模型预设, 权重与 KV Cache 精度、上下文长度、并发、TP 多卡切分, 单卡档位适配与 80 GB 卡最大并发, 附公式与经验提示, 本地记住上次输入) · 景深计算器(7 种画幅与对应弥散圆、33 个焦距、11 档光圈、对焦距离支持快捷档位, 输出超焦距 / 近景深点 / 远景深点 / 总景深范围, 画幅表可点击切换, 附公式与说明)
 
 > 另有内置页面：**应用中心**(支持按应用名 / 分类名搜索 + 分类筛选)、**我的收藏**(常用工具集中收藏, 悬浮入口可拖到任意位置)、**帮助与更新日志**、**设置**。
 
@@ -101,7 +101,7 @@ magic-tools
 │   │   ├── app-modules.ts    # 构建期用 import.meta.glob 静态收集 (替代 webpack context 动态导入)
 │   │   ├── app-i18n.ts       # 应用注册表: appNameOf() 等取各工具/固定页三语名称
 │   │   ├── lang-packs.ts     # 汇总各工具 lang.ts 的默认语言包 (default 导出)
-│   │   └── <工具>/           # 每工具一个目录 (当前 211 个, 清单见下) — 两步注册
+│   │   └── <工具>/           # 每工具一个目录 (当前 212 个, 清单见下) — 两步注册
 │   │       ├── define.tsx    # 注册元数据: AppName(zh-CN 默认名) / Icon / Type(分组)
 │   │       ├── index.tsx     # 工具页面组件 (默认导出, 懒加载)
 │   │       ├── lang.ts       # 默认语言包 + 三语词条 (zh 短语即 key, 值=[zh-TW, en]) + 本地取词函数
@@ -120,7 +120,7 @@ magic-tools
 
 ### `src/App/` 现有工具清单
 
-[`src/App/`](src/App/) 下现有 **211** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
+[`src/App/`](src/App/) 下现有 **212** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
 
 **🔐 加解密 *(23)*** — `AESCrypto` · `BlowfishCrypto` · `CaesarCrypto` · `ChaCha20Crypto` · `CiscoType7` · `DESCrypto` · `HillCrypto` · `RC2Crypto` · `RC4Crypto` · `RC5Crypto` · `RC6Crypto` · `RSACrypto` · `RabbitCrypto` · `RailFenceCrypto` · `SM2Crypto` · `SM4Crypto` · `SM9Crypto` · `TEACrypto` · `TripleDESCrypto` · `VigenereCrypto` · `XTEACrypto` · `XXTEACrypto` · `ZucCrypto`
 
@@ -144,7 +144,7 @@ magic-tools
 
 **🎮 游戏 *(9)*** — `Game2048` · `Tetris` · `Minesweeper` · `NesEmulator` · `GameBoy` · `FreeCell` · `SpiderSolitaire` · `SegaEmulator` · `Snake`
 
-**🧩 其它 *(22)*** — `AsciiTextArt` · `BOMCheck` · `BitrateCalc` · `CIDRCalc` · `Color` · `FileDiff` · `GridPaper` · `KeyboardKeyInfo` · `LineCount` · `LlmVram` · `MediaInfo` · `Metronome` · `Pomodoro` · `QrDecode` · `RegexTester` · `ScreenRecorder` · `SensitiveWord` · `SubtitleShift` · `Teleprompter` · `WebSocketDebug` · `ZipCompress` · `ZipExtract`
+**🧩 其它 *(23)*** — `AsciiTextArt` · `BOMCheck` · `BitrateCalc` · `CIDRCalc` · `Color` · `DofCalc` · `FileDiff` · `GridPaper` · `KeyboardKeyInfo` · `LineCount` · `LlmVram` · `MediaInfo` · `Metronome` · `Pomodoro` · `QrDecode` · `RegexTester` · `ScreenRecorder` · `SensitiveWord` · `SubtitleShift` · `Teleprompter` · `WebSocketDebug` · `ZipCompress` · `ZipExtract`
 
 > 内置页面 `AppStore`(应用中心) / `Favorites`(我的收藏) / `Help` / `Setting` 也位于 `src/App/` 下 (注册 `Type = 'misc'`), 但属固定页面而非工具。
 

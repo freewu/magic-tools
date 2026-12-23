@@ -215,6 +215,7 @@ const list = [
   'MediaInfo',
   'SubtitleShift',
   'LlmVram',
+  'DofCalc',
 ];
 
 import { defineLoader } from './app-modules';
