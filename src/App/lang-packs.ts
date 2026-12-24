@@ -174,6 +174,7 @@ import FreeCell from './FreeCell/lang';
 import SpiderSolitaire from './SpiderSolitaire/lang';
 import SegaEmulator from './SegaEmulator/lang';
 import Snake from './Snake/lang';
+import Sudoku from './Sudoku/lang';
 import IpSubnetCalc from './IpSubnetCalc/lang';
 import SubnetTool from './SubnetTool/lang';
 import SubnetCheatSheet from './SubnetCheatSheet/lang';
@@ -392,6 +393,7 @@ export const langPacks = {
   SpiderSolitaire,
   SegaEmulator,
   Snake,
+  Sudoku,
   IpSubnetCalc,
   SubnetTool,
   SubnetCheatSheet,

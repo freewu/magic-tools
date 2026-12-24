@@ -169,6 +169,7 @@ const list = [
   'SpiderSolitaire',
   'SegaEmulator',
   'Snake',
+  'Sudoku',
   'IpSubnetCalc',
   'SubnetTool',
   'SubnetCheatSheet',

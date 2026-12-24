@@ -8,6 +8,7 @@ import { FreeCellSetting } from "../FreeCell/setting";
 import { SpiderSolitaireSetting } from "../SpiderSolitaire/setting";
 import { SegaEmulatorSetting } from "../SegaEmulator/setting";
 import { SnakeSetting } from "../Snake/setting";
+import { SudokuSetting } from "../Sudoku/setting";
 
 export const SettingGame = () => {
 
@@ -22,6 +23,7 @@ export const SettingGame = () => {
       <SpiderSolitaireSetting />
       <SegaEmulatorSetting />
       <SnakeSetting />
+      <SudokuSetting />
     </Form>
   )
 }
