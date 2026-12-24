@@ -1,4 +1,4 @@
-// 数独: 经典 9×9 数独游戏, 支持四档难度 / 候选标记 / 提示 / 撤销 / 最佳用时 / 全屏
+// 数独: 支持 4×4 / 6×6 / 9×9 棋盘, 四档难度 / 候选标记 / 提示 / 撤销 / 最佳用时 / 全屏
 // 说明: 规则与计算逻辑全在 lib.ts (纯函数), 本文件只做渲染与键盘 / 定时 / 全屏等副作用
 import {
   Alert, Button, Card, Divider, Segmented, Space, Tag, Tooltip, Typography, message, theme,
@@ -10,8 +10,8 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { AppContext } from '../../hook/app-context';
 import { useLocale } from '../../hook/locale-context';
 import {
-  BOX, CELL_SIZE_CSS, CELL_SIZE_CSS_FULL, DIFFICULTIES, DIFFICULTY_LABEL, SIZE, SUDOKU_CSS, UNDO_LIMIT,
-  type Difficulty,
+  BOX_SHAPE, CELL_SIZE_CSS, CELL_SIZE_CSS_FULL, DIFFICULTIES, DIFFICULTY_LABEL, GRID_SIZES, SIZE_LABEL,
+  SUDOKU_CSS, UNDO_LIMIT, type Difficulty, type GridSize,
 } from './data';
 import {
   clearCellNotes, conflictSet, countValue, createState, emptyCount, eraseCell, fillCell, formatBest, formatTime,
@@ -48,14 +48,14 @@ const Sudoku: React.FC = () => {
   const [ opts ] = useState(() => getDefaultOptions());
   const [ state, setState ] = useState<GameState>(() => {
     const saved = loadState();
-    return saved ?? createState(generatePuzzle(opts.difficulty));
+    return saved ?? createState(generatePuzzle(opts.difficulty, opts.size));
   });
   const [ history, setHistory ] = useState<GameState[]>([]);
   const [ selected, setSelected ] = useState<[number, number] | null>(null);
   const [ notesMode, setNotesMode ] = useState(false);
   const [ full, setFull ] = useState(false);
   const [ hintAt, setHintAt ] = useState<number | null>(null);
-  const [ best, setBest ] = useState<number | null>(() => getBestTime(state.difficulty));
+  const [ best, setBest ] = useState<number | null>(() => getBestTime(state.difficulty, state.size));
   const [ newRecord, setNewRecord ] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -77,15 +77,15 @@ const Sudoku: React.FC = () => {
     return () => window.clearInterval(id);
   }, [ active, state.solved ]);
 
-  // 通关: 记录最佳用时 (仅本局首次)
+  // 通关: 记录最佳用时 (仅本局首次, 按棋盘规格 + 难度分别记录)
   useEffect(() => {
     if (!state.solved || recordedRef.current) return;
     recordedRef.current = true;
     const sec = Math.max(1, state.elapsed);
-    const isNew = setBestTime(state.difficulty, sec);
+    const isNew = setBestTime(state.difficulty, sec, state.size);
     setNewRecord(isNew);
-    setBest(getBestTime(state.difficulty));
-  }, [ state.solved, state.elapsed, state.difficulty ]);
+    setBest(getBestTime(state.difficulty, state.size));
+  }, [ state.solved, state.elapsed, state.difficulty, state.size ]);
 
   useEffect(() => () => {
     if (hintTimer.current !== null) window.clearTimeout(hintTimer.current);
@@ -104,16 +104,16 @@ const Sudoku: React.FC = () => {
     setHistory((h) => [ ...h.slice(-(UNDO_LIMIT - 1)), snapshot ]);
   }, []);
 
-  /** 开新一局 (切换难度 / 点新游戏) */
-  const startNew = useCallback((difficulty: Difficulty) => {
+  /** 开新一局 (切换规格 / 难度 / 点新游戏) */
+  const startNew = useCallback((difficulty: Difficulty, size: GridSize) => {
     recordedRef.current = false;
     setNewRecord(false);
-    setState(createState(generatePuzzle(difficulty)));
+    setState(createState(generatePuzzle(difficulty, size)));
     setHistory([]);
     setSelected(null);
     setNotesMode(false);
     setHintAt(null);
-    setBest(getBestTime(difficulty));
+    setBest(getBestTime(difficulty, size));
   }, []);
 
   // ---- 全屏 ----
@@ -192,7 +192,7 @@ const Sudoku: React.FC = () => {
     pushHistory(state);
     setState(res.state);
     setSelected(res.cell);
-    flashHint(res.cell[0] * SIZE + res.cell[1]);
+    flashHint(res.cell[0] * state.size + res.cell[1]);
   }, [ state, pushHistory, flashHint, locale ]);
 
   const undo = useCallback(() => {
@@ -208,11 +208,11 @@ const Sudoku: React.FC = () => {
   const moveSelection = useCallback((dr: number, dc: number) => {
     setSelected((prev) => {
       if (!prev) return [ 0, 0 ];
-      const r = Math.min(SIZE - 1, Math.max(0, prev[0] + dr));
-      const c = Math.min(SIZE - 1, Math.max(0, prev[1] + dc));
+      const r = Math.min(state.size - 1, Math.max(0, prev[0] + dr));
+      const c = Math.min(state.size - 1, Math.max(0, prev[1] + dc));
       return [ r, c ];
     });
-  }, []);
+  }, [ state.size ]);
 
   // 键盘: 数字 / 方向 / 擦除 / 候选 / 提示 / 撤销 / Esc 退出全屏
   useEffect(() => {
@@ -231,8 +231,10 @@ const Sudoku: React.FC = () => {
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key >= '1' && e.key <= '9') {
+        const v = Number(e.key);
+        if (v > state.size) return;
         e.preventDefault();
-        enterValue(Number(e.key));
+        enterValue(v);
         return;
       }
       if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
@@ -266,15 +268,17 @@ const Sudoku: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [ active, full, exitFull, enterValue, eraseSelected, doHint, undo, moveSelection ]);
+  }, [ active, full, exitFull, enterValue, eraseSelected, doHint, undo, moveSelection, state.size ]);
 
   // ---- 派生数据 ----
+  const size = state.size;
+  const box = BOX_SHAPE[size];
   const conflicts = useMemo(() => conflictSet(state.grid), [ state.grid ]);
   const peerSet = useMemo(() => {
     if (!selected) return new Set<number>();
-    return new Set(peerIndices(selected[0], selected[1]));
-  }, [ selected ]);
-  const selectedIdx = selected ? selected[0] * SIZE + selected[1] : -1;
+    return new Set(peerIndices(selected[0], selected[1], size));
+  }, [ selected, size ]);
+  const selectedIdx = selected ? selected[0] * size + selected[1] : -1;
   const selectedVal = selected ? state.grid[selected[0]][selected[1]] : 0;
   const solvedTime = Math.max(1, state.elapsed);
 
@@ -296,17 +300,17 @@ const Sudoku: React.FC = () => {
 
   const boardNode = (
     <div className="sd-scroll">
-      <div className="sd-board" data-testid="sd-board">
+      <div className="sd-board" data-testid="sd-board" style={ { '--sd-cols': size } as React.CSSProperties }>
         { state.grid.map((row, r) => row.map((value, c) => {
-          const idx = r * SIZE + c;
+          const idx = r * size + c;
           const given = state.puzzle[r][c] !== 0;
           const mask = state.notes[r][c];
           const cls = [ 'sd-cell' ];
           if (given) cls.push('sd-given');
-          if (c === SIZE - 1) cls.push('sd-edge-r');
-          else if ((c + 1) % BOX === 0) cls.push('sd-rbox');
-          if (r === SIZE - 1) cls.push('sd-edge-b');
-          else if ((r + 1) % BOX === 0) cls.push('sd-bbox');
+          if (c === size - 1) cls.push('sd-edge-r');
+          else if ((c + 1) % box.cols === 0) cls.push('sd-rbox');
+          if (r === size - 1) cls.push('sd-edge-b');
+          else if ((r + 1) % box.rows === 0) cls.push('sd-bbox');
           if (idx === selectedIdx) cls.push('sd-selected');
           else {
             if (opts.highlightPeers && peerSet.has(idx)) cls.push('sd-peer');
@@ -320,8 +324,14 @@ const Sudoku: React.FC = () => {
             content = String(value);
           } else if (mask !== 0) {
             content = (
-              <span className="sd-notes">
-                { Array.from({ length: SIZE }, (_, i) => {
+              <span
+                className="sd-notes"
+                style={ {
+                  gridTemplateColumns: `repeat(${size === 4 ? 2 : 3}, 1fr)`,
+                  gridTemplateRows: `repeat(${size === 9 ? 3 : 2}, 1fr)`,
+                } }
+              >
+                { Array.from({ length: size }, (_, i) => {
                   const d = i + 1;
                   const has = (mask & (1 << i)) !== 0;
                   return (
@@ -359,8 +369,8 @@ const Sudoku: React.FC = () => {
 
   const padNode = (
     <div className="sd-pad" data-testid="sd-pad">
-      { Array.from({ length: SIZE }, (_, i) => i + 1).map((v) => {
-        const done = countValue(state.grid, v) >= SIZE;
+      { Array.from({ length: size }, (_, i) => i + 1).map((v) => {
+        const done = countValue(state.grid, v) >= size;
         const cls = [ 'sd-pad-btn' ];
         if (done) cls.push('sd-pad-done');
         if (selectedVal === v) cls.push('sd-pad-hit');
@@ -394,26 +404,37 @@ const Sudoku: React.FC = () => {
       showIcon
       message={ t('恭喜完成!') }
       description={ newRecord
-        ? tT('用时 {t}, 刷新了「{d}」难度的最佳纪录', {
-          t: formatTime(solvedTime), d: t(DIFFICULTY_LABEL[state.difficulty]),
+        ? tT('用时 {t}, 刷新了「{d}」的最佳纪录', {
+          t: formatTime(solvedTime),
+          d: `${SIZE_LABEL[state.size]} ${t(DIFFICULTY_LABEL[state.difficulty])}`,
         })
-        : tT('用时 {t}, 本难度最佳 {b}', {
+        : tT('用时 {t}, 目前最佳 {b}', {
           t: formatTime(solvedTime), b: formatBest(best),
         }) }
       action={
-        <Button size="small" type="primary" onClick={ () => startNew(state.difficulty) }>
+        <Button size="small" type="primary" onClick={ () => startNew(state.difficulty, state.size) }>
           { t('再来一局') }
         </Button>
       }
     />
   ) : null;
 
+  const sizeSegment = (
+    <Segmented
+      data-testid="sd-size"
+      size="small"
+      value={ state.size }
+      onChange={ (v) => startNew(state.difficulty, v as GridSize) }
+      options={ GRID_SIZES.map((s) => ({ value: s, label: SIZE_LABEL[s] })) }
+    />
+  );
+
   const difficultySegment = (
     <Segmented
       data-testid="sd-difficulty"
       size="small"
       value={ state.difficulty }
-      onChange={ (v) => startNew(v as Difficulty) }
+      onChange={ (v) => startNew(v as Difficulty, state.size) }
       options={ DIFFICULTIES.map((d) => ({ value: d, label: t(DIFFICULTY_LABEL[d]) })) }
     />
   );
@@ -429,7 +450,7 @@ const Sudoku: React.FC = () => {
   const footerHints = (
     <Space direction="vertical" size={ 2 } style={ { textAlign: 'center' } }>
       <Text type="secondary" style={ { fontSize: 12 } }>
-        { t('方向键移动选中格 · 1-9 填数 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销') }
+        { t('方向键移动选中格 · 数字键填数 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销') }
       </Text>
       <Text type="secondary" style={ { fontSize: 12 } }>
         { t('同行 / 同列 / 同宫的重复数字会标红提示') }
@@ -446,12 +467,13 @@ const Sudoku: React.FC = () => {
           ref={ stageRef }
           className="sd-stage sd-full"
           data-testid="sd-full"
-          style={ { '--sd-bg': token.colorBgContainer, '--sd-cell': CELL_SIZE_CSS_FULL } as React.CSSProperties }
+          style={ { '--sd-bg': token.colorBgContainer, '--sd-cell': CELL_SIZE_CSS_FULL[state.size] } as React.CSSProperties }
         >
           <div className="sd-bar">
             { statsNode }
+            { sizeSegment }
             { difficultySegment }
-            <Button size="small" type="primary" icon={ <ReloadOutlined /> } onClick={ () => startNew(state.difficulty) }>
+            <Button size="small" type="primary" icon={ <ReloadOutlined /> } onClick={ () => startNew(state.difficulty, state.size) }>
               { t('新游戏') }
             </Button>
             <Button size="small" icon={ <FullscreenExitOutlined /> } onClick={ exitFull }>
@@ -470,7 +492,7 @@ const Sudoku: React.FC = () => {
   }
 
   return (
-    <div className="sd-stage" style={ { '--sd-cell': CELL_SIZE_CSS } as React.CSSProperties }>
+    <div className="sd-stage" style={ { '--sd-cell': CELL_SIZE_CSS[state.size] } as React.CSSProperties }>
       <style>{ SUDOKU_CSS }</style>
       <Space direction="vertical" size={ 16 } style={ { width: '100%' } }>
         <Card
@@ -478,7 +500,7 @@ const Sudoku: React.FC = () => {
           title={ t('数独') }
           extra={
             <Space size={ 8 } wrap>
-              <Button size="small" type="primary" icon={ <ReloadOutlined /> } onClick={ () => startNew(state.difficulty) }>
+              <Button size="small" type="primary" icon={ <ReloadOutlined /> } onClick={ () => startNew(state.difficulty, state.size) }>
                 { t('新游戏') }
               </Button>
               <Button size="small" icon={ <FullscreenOutlined /> } onClick={ () => setFull(true) }>
@@ -492,6 +514,8 @@ const Sudoku: React.FC = () => {
               { statsNode }
             </Space>
             <Space size={ 8 } wrap align="center" style={ { justifyContent: 'center' } }>
+              <Text type="secondary" style={ { fontSize: 12 } }>{ t('棋盘规格') }</Text>
+              { sizeSegment }
               <Text type="secondary" style={ { fontSize: 12 } }>{ t('难度') }</Text>
               { difficultySegment }
               { notesMode ? <Tag color="blue">{ t('候选模式') }</Tag> : null }

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import Sudoku from './index';
-import { BEST_STORAGE_KEY, SIZE, STATE_STORAGE_KEY } from './data';
+import { BEST_STORAGE_KEY, DEFAULT_SIZE, STATE_STORAGE_KEY } from './data';
 
 // app-context 依赖 App/index.tsx 的顶层 await + import.meta.glob (jest commonjs 不支持), 故打桩
 jest.mock('../../hook/app-context', () => ({
@@ -33,7 +33,21 @@ const SOLUTION: number[][] = [
   [ 3, 4, 5, 2, 8, 6, 1, 7, 9 ],
 ];
 
-const zeroNotes = () => Array.from({ length: SIZE }, () => new Array<number>(SIZE).fill(0));
+// 4×4 数独夹具 (唯一解)
+const PUZZLE4: number[][] = [
+  [ 1, 0, 3, 0 ],
+  [ 0, 4, 0, 2 ],
+  [ 0, 1, 0, 3 ],
+  [ 4, 0, 2, 0 ],
+];
+const SOLUTION4: number[][] = [
+  [ 1, 2, 3, 4 ],
+  [ 3, 4, 1, 2 ],
+  [ 2, 1, 4, 3 ],
+  [ 4, 3, 2, 1 ],
+];
+
+const zeroNotes = (n: number = DEFAULT_SIZE) => Array.from({ length: n }, () => new Array<number>(n).fill(0));
 
 /** 预置对局存档 (省去随机出题) */
 const seed = (
@@ -71,7 +85,7 @@ describe('数独页面', () => {
     seed();
     const { container } = render(<Sudoku />);
     expect(screen.getByTestId('sd-board')).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-cell]')).toHaveLength(SIZE * SIZE);
+    expect(container.querySelectorAll('[data-cell]')).toHaveLength(DEFAULT_SIZE * DEFAULT_SIZE);
     // 题面数字保留, 空格为 0
     expect(cell(container, 0)).toHaveTextContent('5');
     expect(cell(container, 0)).toHaveAttribute('data-given', '1');
@@ -154,8 +168,8 @@ describe('数独页面', () => {
     expect(filled.length).toBeGreaterThan(30);
     for (const el of filled) {
       const idx = Number(el.getAttribute('data-cell'));
-      const r = Math.floor(idx / SIZE);
-      const c = idx % SIZE;
+      const r = Math.floor(idx / DEFAULT_SIZE);
+      const c = idx % DEFAULT_SIZE;
       expect(Number(el.getAttribute('data-value'))).toBe(SOLUTION[r][c]);
     }
   });
@@ -163,7 +177,7 @@ describe('数独页面', () => {
   test('完成最后空格后通关并记录最佳用时', () => {
     const grid = PUZZLE.map((row) => row.slice());
     // 除 (0,2) 外全部填成正确解
-    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+    for (let r = 0; r < DEFAULT_SIZE; r++) for (let c = 0; c < DEFAULT_SIZE; c++) {
       if (r === 0 && c === 2) grid[r][c] = 0;
       else grid[r][c] = SOLUTION[r][c];
     }
@@ -195,6 +209,67 @@ describe('数独页面', () => {
     const { container } = render(<Sudoku />);
     expect(cell(container, 2)).toHaveTextContent('4');
     expect(screen.getByTestId('sd-stat-time')).toHaveTextContent('用时01:05');
+  });
+
+  test('切换棋盘规格 4×4 / 6×6 并保存规格', () => {
+    seed();
+    const { container } = render(<Sudoku />);
+    fireEvent.click(within(screen.getByTestId('sd-size')).getByText('4×4'));
+    let saved = JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) ?? '{}');
+    expect(saved.size).toBe(4);
+    expect(saved.puzzle).toHaveLength(4);
+    expect(container.querySelectorAll('[data-cell]')).toHaveLength(16);
+    expect(container.querySelectorAll('[data-digit]')).toHaveLength(4);
+    // 4×4 = 2×2 宫边线
+    expect(cell(container, 1).className).toContain('sd-rbox');
+    expect(cell(container, 5).className).toContain('sd-bbox');
+    expect(cell(container, 0).className).not.toContain('sd-rbox');
+    expect(cell(container, 3).className).toContain('sd-edge-r');
+    // 4×4 下超出规格的数字键被忽略, 规格内数字正常填入
+    const firstEmpty = container.querySelector('[data-cell][data-value="0"]') as HTMLElement;
+    fireEvent.click(firstEmpty);
+    press('5');
+    expect(firstEmpty).toHaveAttribute('data-value', '0');
+    press('1');
+    expect(firstEmpty).toHaveAttribute('data-value', '1');
+    // 切到 6×6
+    fireEvent.click(within(screen.getByTestId('sd-size')).getByText('6×6'));
+    saved = JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) ?? '{}');
+    expect(saved.size).toBe(6);
+    expect(saved.puzzle).toHaveLength(6);
+    expect(container.querySelectorAll('[data-cell]')).toHaveLength(36);
+    expect(container.querySelectorAll('[data-digit]')).toHaveLength(6);
+    // 6×6 = 2 行 3 列宫: 第 3 列右边框, 第 2 行下边框
+    expect(cell(container, 2).className).toContain('sd-rbox');
+    expect(cell(container, 1).className).not.toContain('sd-rbox');
+    expect(cell(container, 6).className).toContain('sd-bbox');
+    expect(cell(container, 0).className).not.toContain('sd-bbox');
+    expect(screen.getByTestId('sd-stat-empty')).not.toHaveTextContent('剩余空格0');
+  });
+
+  test('恢复 4×4 存档, 通关时按 4×4 记录最佳用时', () => {
+    const grid = SOLUTION4.map((row) => row.slice());
+    grid[0][1] = 0;
+    localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify({
+      size: 4,
+      puzzle: PUZZLE4,
+      solution: SOLUTION4,
+      grid,
+      notes: zeroNotes(4),
+      difficulty: 'easy',
+      elapsed: 0,
+      solved: false,
+    }));
+    const { container } = render(<Sudoku />);
+    expect(container.querySelectorAll('[data-cell]')).toHaveLength(16);
+    expect(container.querySelectorAll('[data-digit]')).toHaveLength(4);
+    expect(cell(container, 1)).toHaveAttribute('data-value', '0');
+    fireEvent.click(cell(container, 1));
+    press('2');
+    expect(screen.getByText('恭喜完成!')).toBeInTheDocument();
+    expect(screen.getByTestId('sd-stat-best')).toHaveTextContent('00:01');
+    expect(JSON.parse(localStorage.getItem(BEST_STORAGE_KEY) ?? '{}')).toEqual({ '4-easy': 1 });
+    expect(screen.getByText(/4×4 简单/)).toBeInTheDocument();
   });
 
   test('全屏进入与退出', () => {

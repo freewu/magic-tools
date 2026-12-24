@@ -16,6 +16,7 @@ const rows: Record<string, [string, string]> = {
   '全屏': ['全螢幕', 'Fullscreen'],
   '退出全屏': ['退出全螢幕', 'Exit fullscreen'],
   '难度': ['難度', 'Difficulty'],
+  '棋盘规格': ['棋盤規格', 'Board size'],
   // 难度名
   '简单': ['簡單', 'Easy'],
   '中等': ['中等', 'Medium'],
@@ -44,22 +45,22 @@ const rows: Record<string, [string, string]> = {
     '恭喜完成數獨! 點「再來一局」或「新遊戲」繼續',
     'Sudoku solved! Press “Play again” or “New game” to keep going',
   ],
-  '用时 {t}, 刷新了「{d}」难度的最佳纪录': [
-    '用時 {t}, 刷新了「{d}」難度的最佳紀錄',
+  '用时 {t}, 刷新了「{d}」的最佳纪录': [
+    '用時 {t}, 刷新了「{d}」的最佳紀錄',
     'Time {t} — a new best for “{d}”',
   ],
-  '用时 {t}, 本难度最佳 {b}': [
-    '用時 {t}, 本難度最佳 {b}',
-    'Time {t} — best for this difficulty is {b}',
+  '用时 {t}, 目前最佳 {b}': [
+    '用時 {t}, 目前最佳 {b}',
+    'Time {t} — current best {b}',
   ],
   // 操作提示
-  '点击格子后输入数字, 或直接按键盘 1-9 填入; N 切换候选标记': [
-    '點擊格子後輸入數字, 或直接按鍵盤 1-9 填入; N 切換候選標記',
-    'Pick a cell and type a digit, or press 1–9 on the keyboard; N toggles notes',
+  '点击格子后输入数字, 或直接按键盘数字键填入; N 切换候选标记': [
+    '點擊格子後輸入數字, 或直接按鍵盤數字鍵填入; N 切換候選標記',
+    'Pick a cell and type a digit, or use the number keys; N toggles notes',
   ],
-  '方向键移动选中格 · 1-9 填数 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销': [
-    '方向鍵移動選中格 · 1-9 填數 · Backspace / 0 擦除 · N 候選 · H 提示 · U / Ctrl+Z 復原',
-    'Arrows move the selection · 1–9 fill · Backspace / 0 erase · N notes · H hint · U / Ctrl+Z undo',
+  '方向键移动选中格 · 数字键填数 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销': [
+    '方向鍵移動選中格 · 數字鍵填數 · Backspace / 0 擦除 · N 候選 · H 提示 · U / Ctrl+Z 復原',
+    'Arrows move the selection · number keys fill · Backspace / 0 erase · N notes · H hint · U / Ctrl+Z undo',
   ],
   '同行 / 同列 / 同宫的重复数字会标红提示': [
     '同行 / 同列 / 同宮的重複數字會標紅提示',
@@ -75,6 +76,7 @@ const rows: Record<string, [string, string]> = {
   ],
   'Esc 退出全屏': ['Esc 退出全螢幕', 'Esc exits fullscreen'],
   // 设置中心
+  '默认棋盘规格': ['預設棋盤規格', 'Default board size'],
   '默认难度': ['預設難度', 'Default difficulty'],
   '高亮相同数字': ['高亮相同數字', 'Highlight same digit'],
   '高亮关联格': ['高亮關聯格', 'Highlight peers'],
@@ -91,9 +93,9 @@ const rows: Record<string, [string, string]> = {
     'Highlight the row, column and box peers of the selected cell',
   ],
   '清空最佳纪录': ['清空最佳紀錄', 'Clear best times'],
-  '最佳用时按难度分别记录, 清空后无法恢复': [
-    '最佳用時按難度分別記錄, 清空後無法恢復',
-    'Best times are tracked per difficulty and cannot be restored once cleared',
+  '最佳用时按棋盘规格与难度分别记录, 清空后无法恢复': [
+    '最佳用時按棋盤規格與難度分別記錄, 清空後無法恢復',
+    'Best times are tracked per board size and difficulty and cannot be restored once cleared',
   ],
 };
 

@@ -718,6 +718,11 @@ const ROWS: Record<string, Row> = {
   ],
   // ---- 数独 (Sudoku) ----
   '数独': ['數獨', 'Sudoku'],
+  '默认棋盘规格': ['預設棋盤規格', 'Default board size'],
+  '打开「数独」时使用的棋盘规格, 默认 ${d}': [
+    '開啟「數獨」時使用的棋盤規格, 預設 ${d}',
+    'Board size used when opening Sudoku (default ${d})',
+  ],
   '高亮相同数字': ['高亮相同數字', 'Highlight same digit'],
   '高亮关联格': ['高亮關聯格', 'Highlight peers'],
   '选中格子后, 棋盘上相同数字的格子一起高亮': [
