@@ -28,6 +28,7 @@ const list = [
   'SudokuGenerator',
   'CopybookGenerator',
   'CertificateGenerator',
+  'SchulteGrid',
   'ChatGenerator',
   'CronRules',
   'GitignoreGenerator',

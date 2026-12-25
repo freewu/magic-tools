@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能开发工具箱 —— 12 大分类、214 个实用工具，桌面 + Web 双端。**
+**全能开发工具箱 —— 12 大分类、215 个实用工具，桌面 + Web 双端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -45,8 +45,8 @@ Markdown 编辑器 · 即时渲染 Markdown 编辑器(Vditor: 即时渲染/分�
 ### 🖼️ 图片 *(19)*
 Base64图片 · ASCII 图片 · 代码截图 · ICO 生成 · App Icon 生成 · 图片主题色(合并相近色 + 占比) · 图片分割(2/3/4/6/9 份) · 图片调整(按比例/按像素缩放 + 旋转 90°·180°·270°, PNG·JPEG·WebP) · 图片水印(文字/logo, 九宫格·平铺 + 旋转·透明度) · 占位图片 · Shield Badge 生成 · 图片负片(可调强度反相) · 图片黑白化(灰度/二值, 支持大津法自动阈值) · 图片锐化(USM 半径/强度/阈值) · 图片取色(放大镜 + HEX/RGB/HSL, 历史色) · 图片转 SVG(位图描线为矢量, VTracer 彩色分层/黑白二值, 13 项参数 + 7 组预设) · 像素图(图片转像素风: 快捷配置「人像照片 / 游戏素材 / 抽象创作」, 像素块平均 + 灰度 + 调色板量化 + 4×4 Bayer 抖动; 自适应 16~256 色与经典主机色板 NES·PICO-8·Game Boy·C64·CGA·ZX·SMS·MD·SFC) · GIF 拆解(载入 .gif 后逐帧查看: 动画预览支持播放/暂停与倍速, 帧列表可全选/反选, 导出选中帧为逐帧 PNG (桌面版按「GIF 文件名/帧序号」写入文件夹), 也可拼成精灵图 (行列数与间隔可调)) · GIF 生成(把多张图片按添加顺序合成动画帧, 可用上移/下移/反转调整顺序; 画布宽高尺寸模式, 帧延时可一键应用到全部帧, 循环次数 (0 为无限循环), 最大颜色数, 抖动, 背景透明; 用 modern-gif 在本地编码, 生成后先预览确认再保存, 图片不会上传)
 
-### 🎲 生成器 *(15)*
-二维码生成(批量, logo/标签) · 条形码生成(CODE128/EAN/UPC/CODE39/ITF/MSI/Pharmacode) · 密码生成(强度分析) · OTP 密码生成器(TOTP/HOTP, 二维码导出) · 数据生成(JSON/CSV/SQL) · 点阵字生成器 · 数独生成器(4/6/9 宫格, 唯一解, A4 打印) · 字帖生成器(米字格/田字格/回宫格/作文格, A4 打印) · Cron 规则生成(解析 + 下次运行时间) · .gitignore 生成(60+ 现成模板: 语言/框架与工具/编辑器/操作系统, 技术栈一键组合, 自定义追加, 跨模板自动去重) · 白板(Excalidraw 无限画布: 图形/箭头/文字/手绘, 本地自动保存, 导出 PNG/SVG/画布文件 —— 不联网、无协作) · 聊天生成器(9 种平台风格: 微信/QQ/Slack/Telegram/Discord/WhatsApp/LINE/钉钉/飞书, 手机或桌面窗口预览, 文字/图片/语音/时间分隔四类消息, 微信另支持红包/转账卡片, 可设置聊天标题、昵称、头像、免打扰与手机状态栏, 导出 PNG) · 拼豆图纸 (上传图片生成拼豆图纸: 6 种品牌色卡 (MARD / COCO / Artkal / Artkal Mini / Perler / Hama)、图纸豆数、用色数限制、CIEDE2000 感知匹配、抖动、自动去背景、亮度/对比度/饱和度、画笔/橡皮/换色/魔棒与撤销重做、熨烫用的镜像预览、总豆数/成品尺寸/拼豆板统计, 导出可打印 PNG 与色号/用量 CSV) · 假装开会 (三套会议软件界面 —— 腾讯会议 / Zoom / Microsoft Teams：假参会者头像与名牌、随机高亮的发言者、走动的计时器、会逐条到来的聊天消息、参会者列表、假共享屏幕幻灯片、沉浸全屏 (Esc 退出)、自己的画面可用摄像头或上传照片代替、可合成背景人声营造“办公室很忙”氛围) · 奖状生成器(12 套内置矢量底图模板: 横向 / 竖向各 6 套, 证书标题 / 获奖者 / 荣誉名称 / 事迹描述 / 颁发单位 / 日期可自定义, 点击预览文字可直接编辑并与表单双向同步, 可上传自定义底图、印章图片或自动生成红色圆形文字印章, 导出高清 PNG 或 A4 打印)
+### 🎲 生成器 *(16)*
+二维码生成(批量, logo/标签) · 条形码生成(CODE128/EAN/UPC/CODE39/ITF/MSI/Pharmacode) · 密码生成(强度分析) · OTP 密码生成器(TOTP/HOTP, 二维码导出) · 数据生成(JSON/CSV/SQL) · 点阵字生成器 · 数独生成器(4/6/9 宫格, 唯一解, A4 打印) · 字帖生成器(米字格/田字格/回宫格/作文格, A4 打印) · Cron 规则生成(解析 + 下次运行时间) · .gitignore 生成(60+ 现成模板: 语言/框架与工具/编辑器/操作系统, 技术栈一键组合, 自定义追加, 跨模板自动去重) · 白板(Excalidraw 无限画布: 图形/箭头/文字/手绘, 本地自动保存, 导出 PNG/SVG/画布文件 —— 不联网、无协作) · 聊天生成器(9 种平台风格: 微信/QQ/Slack/Telegram/Discord/WhatsApp/LINE/钉钉/飞书, 手机或桌面窗口预览, 文字/图片/语音/时间分隔四类消息, 微信另支持红包/转账卡片, 可设置聊天标题、昵称、头像、免打扰与手机状态栏, 导出 PNG) · 拼豆图纸 (上传图片生成拼豆图纸: 6 种品牌色卡 (MARD / COCO / Artkal / Artkal Mini / Perler / Hama)、图纸豆数、用色数限制、CIEDE2000 感知匹配、抖动、自动去背景、亮度/对比度/饱和度、画笔/橡皮/换色/魔棒与撤销重做、熨烫用的镜像预览、总豆数/成品尺寸/拼豆板统计, 导出可打印 PNG 与色号/用量 CSV) · 假装开会 (三套会议软件界面 —— 腾讯会议 / Zoom / Microsoft Teams：假参会者头像与名牌、随机高亮的发言者、走动的计时器、会逐条到来的聊天消息、参会者列表、假共享屏幕幻灯片、沉浸全屏 (Esc 退出)、自己的画面可用摄像头或上传照片代替、可合成背景人声营造“办公室很忙”氛围) · 奖状生成器(12 套内置矢量底图模板: 横向 / 竖向各 6 套, 证书标题 / 获奖者 / 荣誉名称 / 事迹描述 / 颁发单位 / 日期可自定义, 点击预览文字可直接编辑并与表单双向同步, 可上传自定义底图、印章图片或自动生成红色圆形文字印章, 导出高清 PNG 或 A4 打印) · 舒尔特方格 (3×3–7×7 数字 / 字母随机方格, 在线计时训练、错误计数与按组合保存的最佳成绩, 隐藏已点击 / 中央注视点辅助, 支持打印每页 1 / 2 / 4 张独立随机 A4 练习纸)
 
 ### 🎮 游戏 *(10)*
 2048(4×4 / 5×5 / 6×6 棋盘上合并数字, 方向键 / WASD / 滑动操作, 可撤销最近 20 步, 最高分按棋盘分别记录, 达到目标后还能继续挑战, 桌面版与 Web 版都能玩) · 俄罗斯方块(10×20 经典下落方块: 方向键 / WASD 移动, X·Z 双向旋转, 空格硬降, C 暂存, 7-bag 随机器 + 3 个方块预览, 幽灵方块落点提示, 贴墙自动微调; 软降 / 硬降计分, 一次消 1~4 行按等级翻倍计分 (每消 10 行升级, 等级越高下落越快), 记录最高分, 支持全屏) · 扫雷(经典排雷: 初级 9×9/10 雷、中级 16×16/40 雷、高级 30×16/99 雷, 也可自定义宽高与雷数, 首点及 3×3 邻域必定无雷, 右键 旗 → 问号 → 空 循环标记, 双击 / 中键一键连开, 触屏长按插旗, 每种棋盘分别记录最快通关用时, 三档格子大小, 计时与全屏) · NES 模拟器(用 jsnes 核心在本地跑 .nes 游戏: 拖入或选择文件即可开始, 显示卡带 Mapper / PRG / CHR / 制式 / 镜像 / 电池存档, 虚拟十字键, 支持 USB / 蓝牙手柄, 键位可逐个重绑, F5 / F8 快速存读档 + .nesstate 存档导入导出, PNG 截屏, 0.5×~2× 倍速与音量调节, 暂停 / 重置 / 全屏, 全屏时画面底部浮出虚拟按键 (可关 / 可调透明度, 按下有动效)) · Sega 模拟器(用 Genesis Plus GX 的 WebAssembly 核心 + EmulatorJS 4.2.3 在本地跑 Mega Drive / Genesis、Master System、Game Gear 游戏: 选择或拖入 .md / .bin / .gen / .smd / .sms / .gg 文件 (也支持 .zip / .7z 压缩包自动解压), 按扩展名自动判定机型, 显示机型 / 文件大小 / 核心版本, 默认音量与自动全屏可设, 支持即时存档与按 ROM 名记忆电池存档, 键盘键位可逐个重绑 (点一下按键再按新键, 存本机, 运行中即时生效), 画面上的半透明虚拟按键 (透明度可调, 按键按下有动效), 手柄支持, 全屏, 完全离线运行) · 贪吃蛇(经典 20×20 贪吃蛇: 四档速度与四档尺寸, 记分与设置都在棋盘上方, 可开穿墙与 12 格固定障碍, 限时 9 秒的金苹果 30 分, 方向键 / WASD 转向 (带转向队列), 手机滑动棋盘或点屏幕方向盘, 音效用 Web Audio 现场合成, 最高分存本地, 支持全屏, 桌面版与 Web 版都能玩) · 数独(4×4 / 6×6 / 9×9 数独: 四档难度, 题目本机随机生成且保证唯一解, 支持候选标记、提示、撤销与重复数字标红, 按规格与难度记录最佳用时, 计时与自动存档, 键盘 + 鼠标 / 触屏操作, 全屏)
@@ -101,13 +101,13 @@ magic-tools
 │   │   ├── app-modules.ts    # 构建期用 import.meta.glob 静态收集 (替代 webpack context 动态导入)
 │   │   ├── app-i18n.ts       # 应用注册表: appNameOf() 等取各工具/固定页三语名称
 │   │   ├── lang-packs.ts     # 汇总各工具 lang.ts 的默认语言包 (default 导出)
-│   │   └── <工具>/           # 每工具一个目录 (当前 214 个, 清单见下) — 两步注册
+│   │   └── <工具>/           # 每工具一个目录 (当前 215 个, 清单见下) — 两步注册
 │   │       ├── define.tsx    # 注册元数据: AppName(zh-CN 默认名) / Icon / Type(分组)
 │   │       ├── index.tsx     # 工具页面组件 (默认导出, 懒加载)
 │   │       ├── lang.ts       # 默认语言包 + 三语词条 (zh 短语即 key, 值=[zh-TW, en]) + 本地取词函数
 │   │       ├── lib.ts        # 纯函数逻辑, 页面与单测共用 (绝大多数工具)
-│   │       ├── lib.test.ts   # jest 单测 (164 个工具; 开发时用 `npm test -- src/App/<工具>` 只跑该工具)
-│   │       ├── data.ts       # 选项/常量表与类型 (90 个工具)
+│   │       ├── lib.test.ts   # jest 单测 (165 个工具; 开发时用 `npm test -- src/App/<工具>` 只跑该工具)
+│   │       ├── data.ts       # 选项/常量表与类型 (91 个工具)
 │   │       ├── setting.tsx   # 设置中心内本工具的设置面板 (88 个工具)
 │   │       └── intro.tsx     # About/说明 三语内容 (70 个工具)
 │   ├── layout/           # 主框架: 侧边栏/内容区
@@ -120,7 +120,7 @@ magic-tools
 
 ### `src/App/` 现有工具清单
 
-[`src/App/`](src/App/) 下现有 **214** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
+[`src/App/`](src/App/) 下现有 **215** 个工具目录, 每个目录 = 一个工具, 由其中 `define.tsx` 声明。**新增工具需两步登记**：(1) 把目录名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 数组 (该数组决定侧边栏/应用中心菜单顺序与路由; `import.meta.glob` 只负责发现页面组件, 不决定菜单); (2) 把其 `lang.ts` 默认导出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名称与界面文案才能随语言切换。按下表 `Type` 分组列出 (与侧边栏/上方功能总览一致), 括号内为目录数。除下列公共文件外, 个别工具另有私有文件 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
 
 **🔐 加解密 *(23)*** — `AESCrypto` · `BlowfishCrypto` · `CaesarCrypto` · `ChaCha20Crypto` · `CiscoType7` · `DESCrypto` · `HillCrypto` · `RC2Crypto` · `RC4Crypto` · `RC5Crypto` · `RC6Crypto` · `RSACrypto` · `RabbitCrypto` · `RailFenceCrypto` · `SM2Crypto` · `SM4Crypto` · `SM9Crypto` · `TEACrypto` · `TripleDESCrypto` · `VigenereCrypto` · `XTEACrypto` · `XXTEACrypto` · `ZucCrypto`
 
@@ -134,7 +134,7 @@ magic-tools
 
 **🖼️ 图片 *(19)*** — `AppIconGenerator` · `AsciiImageGenerator` · `Base64Image` · `CodeShot` · `GifGenerator` · `GifSplit` · `IcoGenerator` · `ImageColor` · `ImageColorPicker` · `ImageGrayscale` · `ImageNegative` · `ImageResize` · `ImageSharpen` · `ImageSplit` · `ImageToSvg` · `ImageWatermark` · `PixelArt` · `PlaceholderImage` · `ShieldBadgeGenerator`
 
-**🎲 生成器 *(15)*** — `BarcodeGenerator` · `BeadPatternGenerator` · `CertificateGenerator` · `ChatGenerator` · `CopybookGenerator` · `CronRules` · `DotMatrixFont` · `FakeMeeting` · `GitignoreGenerator` · `MockData` · `OTPGenerator` · `PasswordGenerator` · `QRCodeGenerator` · `SudokuGenerator` · `Whiteboard`
+**🎲 生成器 *(16)*** — `BarcodeGenerator` · `BeadPatternGenerator` · `CertificateGenerator` · `ChatGenerator` · `CopybookGenerator` · `CronRules` · `DotMatrixFont` · `FakeMeeting` · `GitignoreGenerator` · `MockData` · `OTPGenerator` · `PasswordGenerator` · `QRCodeGenerator` · `SchulteGrid` · `SudokuGenerator` · `Whiteboard`
 
 **🌐 网络工具 *(30)*** — `IpSubnetCalc` · `SubnetTool` · `SubnetCheatSheet` · `WildcardMask` · `AclTool` · `MacTool` · `VlanCheck` · `VlanPlanner` · `RouteSum` · `MaskBatch` · `AsCheck` · `MaskBinary` · `IpSort` · `VlsmCalc` · `Ipv6Subnet` · `IpProtocol` · `CidrVisualizer` · `RoutePriority` · `SubnetBits` · `VlanVisualizer` · `PacketHeader` · `MaskNumberline` · `RouteDraw` · `MtuFragment` · `PortDuplex` · `IpCheck` · `Ipam` · `DhcpPool` · `DnsRecordCheck` · `CidrOverlap`
 

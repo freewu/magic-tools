@@ -147,6 +147,7 @@ import WebSocketDebug from './WebSocketDebug/lang';
 import SudokuGenerator from './SudokuGenerator/lang';
 import CopybookGenerator from './CopybookGenerator/lang';
 import CertificateGenerator from './CertificateGenerator/lang';
+import SchulteGrid from './SchulteGrid/lang';
 import ChatGenerator from './ChatGenerator/lang';
 import JSONLConvert from './JSONLConvert/lang';
 import Teleprompter from './Teleprompter/lang';
@@ -367,6 +368,7 @@ export const langPacks = {
   SudokuGenerator,
   CopybookGenerator,
   CertificateGenerator,
+  SchulteGrid,
   ChatGenerator,
   JSONLConvert,
   Teleprompter,
