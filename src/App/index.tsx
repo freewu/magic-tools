@@ -27,6 +27,7 @@ const list = [
   'DotMatrixFont',
   'SudokuGenerator',
   'CopybookGenerator',
+  'CertificateGenerator',
   'ChatGenerator',
   'CronRules',
   'GitignoreGenerator',

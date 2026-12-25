@@ -2,7 +2,7 @@
 
 # 🧰 Magic Tools
 
-**全能開發工具箱 —— 12 大分類、213 個實用工具，桌面 + Web 雙端。**
+**全能開發工具箱 —— 12 大分類、214 個實用工具，桌面 + Web 雙端。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
@@ -45,8 +45,8 @@ Markdown 編輯器 · 即時渲染 Markdown 編輯器(Vditor: 即時渲染/分�
 ### 🖼️ 圖片 *(19)*
 Base64 圖片 · ASCII 圖片 · 程式碼截圖 · ICO 生成 · App Icon 生成 · 圖片主題色(合併相近色 + 佔比) · 圖片分割(2/3/4/6/9 份) · 圖片調整(依比例/依像素縮放 + 旋轉 90°·180°·270°, PNG·JPEG·WebP) · 圖片浮水印(文字/logo, 九宮格·平鋪 + 旋轉·透明度) · 佔位圖片 · Shield Badge 生成 · 圖片負片(可調強度反相) · 圖片黑白化(灰階/二值, 支援大津法自動閾值) · 圖片銳化(USM 半徑/強度/閾值) · 圖片取色(放大鏡 + HEX/RGB/HSL, 歷史色) · 圖片轉 SVG(點陣圖描線成向量, VTracer 彩色分層/黑白二值, 13 項參數 + 7 組預設) · 像素圖(圖片轉像素風: 快捷設定「人像照片 / 遊戲素材 / 抽象創作」, 像素塊平均 + 灰階 + 調色板量化 + 4×4 Bayer 抖動; 自適應 16~256 色與經典主機色板 NES·PICO-8·Game Boy·C64·CGA·ZX·SMS·MD·SFC) · GIF 拆解(載入 .gif 後逐格檢視: 動畫預覽支援播放/暫停與倍速, 影格清單可全選/反選, 匯出選中格為逐格 PNG (桌面版依「GIF 檔名/影格序號」寫入資料夾), 也可拼成精靈圖 (行列數與間隔可調)) · GIF 生成(把多張圖片依加入順序合成動畫影格, 可上移/下移/反轉調整順序; 畫布寬高尺寸模式, 影格延時可一鍵套用到全部影格, 循環次數 (0 為無限循環), 最大顏色數, 抖動, 背景透明; 用 modern-gif 在本機編碼, 產生後先預覽確認再儲存, 圖片不會上傳)
 
-### 🎲 產生器 *(14)*
-二維碼生成(批次, logo/標籤) · 條碼生成(CODE128/EAN/UPC/CODE39/ITF/MSI/Pharmacode) · 密碼生成(強度分析) · OTP 密碼產生器(TOTP/HOTP, 二維碼匯出) · 資料產生(JSON/CSV/SQL) · 點陣字產生器 · 數獨產生器(4/6/9 宮格, 唯一解, A4 列印) · 字帖產生器(米字格/田字格/回宮格/作文格, A4 列印) · Cron 規則產生(解析 + 下次執行時間) · .gitignore 產生(60+ 現成範本: 語言/框架與工具/編輯器/作業系統, 技術棧一鍵組合, 自訂追加, 跨範本自動去重) · 白板(Excalidraw 無限畫布: 圖形/箭頭/文字/手繪, 本機自動儲存, 匯出 PNG/SVG/畫布檔案 —— 不連網、無協作) · 聊天產生器(9 種平台風格: 微信/QQ/Slack/Telegram/Discord/WhatsApp/LINE/釘釘/飛書, 手機或桌面視窗預覽, 文字/圖片/語音/時間分隔四類訊息, 微信另支援紅包/轉帳卡片, 可設定聊天標題、暱稱、頭像、勿擾與手機狀態列, 匯出 PNG) · 拼豆圖紙 (上傳圖片產生拼豆圖紙: 6 種品牌色卡 (MARD / COCO / Artkal / Artkal Mini / Perler / Hama)、圖紙豆數、用色數限制、CIEDE2000 感知匹配、抖動、自動去背景、亮度/對比度/飽和度、畫筆/橡皮/換色/魔棒與復原重做、熨燙用的鏡像預覽、總豆數/成品尺寸/拼豆板統計, 匯出可列印 PNG 與色號/用量 CSV) · 假裝開會 (三套會議軟體介面 —— 騰訊會議 / Zoom / Microsoft Teams：假參與者頭像與名牌、隨機高亮的發言者、走動的計時器、會逐條到來的聊天訊息、參與者清單、假分享螢幕投影片、沉浸全螢幕 (Esc 離開)、自己的畫面可用攝影機或上傳照片代替、可合成背景人聲營造「辦公室很忙」氛圍)
+### 🎲 產生器 *(15)*
+二維碼生成(批次, logo/標籤) · 條碼生成(CODE128/EAN/UPC/CODE39/ITF/MSI/Pharmacode) · 密碼生成(強度分析) · OTP 密碼產生器(TOTP/HOTP, 二維碼匯出) · 資料產生(JSON/CSV/SQL) · 點陣字產生器 · 數獨產生器(4/6/9 宮格, 唯一解, A4 列印) · 字帖產生器(米字格/田字格/回宮格/作文格, A4 列印) · Cron 規則產生(解析 + 下次執行時間) · .gitignore 產生(60+ 現成範本: 語言/框架與工具/編輯器/作業系統, 技術棧一鍵組合, 自訂追加, 跨範本自動去重) · 白板(Excalidraw 無限畫布: 圖形/箭頭/文字/手繪, 本機自動儲存, 匯出 PNG/SVG/畫布檔案 —— 不連網、無協作) · 聊天產生器(9 種平台風格: 微信/QQ/Slack/Telegram/Discord/WhatsApp/LINE/釘釘/飛書, 手機或桌面視窗預覽, 文字/圖片/語音/時間分隔四類訊息, 微信另支援紅包/轉帳卡片, 可設定聊天標題、暱稱、頭像、勿擾與手機狀態列, 匯出 PNG) · 拼豆圖紙 (上傳圖片產生拼豆圖紙: 6 種品牌色卡 (MARD / COCO / Artkal / Artkal Mini / Perler / Hama)、圖紙豆數、用色數限制、CIEDE2000 感知匹配、抖動、自動去背景、亮度/對比度/飽和度、畫筆/橡皮/換色/魔棒與復原重做、熨燙用的鏡像預覽、總豆數/成品尺寸/拼豆板統計, 匯出可列印 PNG 與色號/用量 CSV) · 假裝開會 (三套會議軟體介面 —— 騰訊會議 / Zoom / Microsoft Teams：假參與者頭像與名牌、隨機高亮的發言者、走動的計時器、會逐條到來的聊天訊息、參與者清單、假分享螢幕投影片、沉浸全螢幕 (Esc 離開)、自己的畫面可用攝影機或上傳照片代替、可合成背景人聲營造「辦公室很忙」氛圍) · 獎狀產生器(12 套內建向量底圖範本: 橫向 / 直向各 6 套, 證書標題 / 得獎者 / 榮譽名稱 / 事蹟描述 / 頒發單位 / 日期可自訂, 點擊預覽文字可直接編輯並與表單雙向同步, 可上傳印章圖片或自動產生紅色圓形文字印章, 匯出高畫質 PNG 或 A4 列印)
 
 ### 🎮 遊戲 *(10)*
 2048(4×4 / 5×5 / 6×6 棋盤上合併數字, 方向鍵 / WASD / 滑動操作, 可復原最近 20 步, 最高分依棋盤分別記錄, 達到目標後還能繼續挑戰, 桌面版與 Web 版都能玩) · 俄羅斯方塊(10×20 經典下落方塊: 方向鍵 / WASD 移動, X·Z 雙向旋轉, 空白鍵硬降, C 暫存, 7-bag 隨機器 + 3 個方塊預覽, 幽靈方塊落點提示, 貼牆自動微調; 軟降 / 硬降計分, 一次消 1~4 行依等級翻倍計分 (每消 10 行升級, 等級越高下落越快), 記錄最高分, 支援全螢幕) · 掃雷(經典排雷: 初級 9×9/10 雷、中級 16×16/40 雷、高級 30×16/99 雷, 也可自訂寬高與雷數, 首點及 3×3 鄰域必定無雷, 右鍵 旗 → 問號 → 空 循環標記, 雙擊 / 中鍵一鍵連開, 觸屏長按插旗, 每種棋盤分別記錄最快通關用時, 三檔格子大小, 計時與全螢幕) · NES 模擬器(用 jsnes 核心在本機跑 .nes 遊戲: 拖入或選擇檔案即可開始, 顯示卡帶 Mapper / PRG / CHR / 制式 / 鏡像 / 電池存檔, 虛擬十字鍵, 支援 USB / 藍牙手把, 鍵位可逐個重綁, F5 / F8 快速存讀檔 + .nesstate 存檔匯入匯出, PNG 截圖, 0.5×~2× 倍速與音量調節, 暫停 / 重置 / 全螢幕, 全螢幕時畫面底部浮出虛擬按鍵 (可關 / 可調透明度, 按下有動效)) · Sega 模擬器(用 Genesis Plus GX 的 WebAssembly 核心 + EmulatorJS 4.2.3 在本機跑 Mega Drive / Genesis、Master System、Game Gear 遊戲: 選擇或拖入 .md / .bin / .gen / .smd / .sms / .gg 檔案 (也支援 .zip / .7z 壓縮檔自動解壓), 依副檔名自動判定機型, 顯示機型 / 檔案大小 / 核心版本, 預設音量與自動全螢幕可設, 支援即時存檔與依 ROM 名記住電池存檔, 鍵盤鍵位可逐個重綁 (點一下按鍵再按新鍵, 存本機, 執行中即時生效), 畫面上的半透明虛擬按鍵 (透明度可調, 按鍵按下有動效), 手把支援, 全螢幕, 完全離線執行) · 貪吃蛇(經典 20×20 貪吃蛇: 四段速度與四段尺寸, 記分與設定都在棋盤上方, 可開穿牆與 12 格固定障礙, 限時 9 秒的金蘋果 30 分, 方向鍵 / WASD 轉向 (帶轉向佇列), 手機滑動棋盤或點螢幕方向盤, 音效用 Web Audio 現場合成, 最高分存本機, 支援全螢幕, 桌面版與 Web 版都能玩) · 數獨(4×4 / 6×6 / 9×9 數獨: 四檔難度, 題目本機隨機產生且保證唯一解, 支援候選標記、提示、復原與重複數字標紅, 依規格與難度記錄最佳用時, 計時與自動存檔, 鍵盤 + 滑鼠 / 觸控操作, 全螢幕)
@@ -101,13 +101,13 @@ magic-tools
 │   │   ├── app-modules.ts    # 建置期用 import.meta.glob 靜態收集 (取代 webpack context 動態匯入)
 │   │   ├── app-i18n.ts       # 應用註冊表: appNameOf() 等取各工具/固定頁三語名稱
 │   │   ├── lang-packs.ts     # 彙總各工具 lang.ts 的預設語言包 (default 匯出)
-│   │   └── <工具>/           # 每工具一個目錄 (目前 213 個, 清單見下) — 兩步註冊
+│   │   └── <工具>/           # 每工具一個目錄 (目前 214 個, 清單見下) — 兩步註冊
 │   │       ├── define.tsx    # 註冊中繼資料: AppName(zh-CN 預設名) / Icon / Type(分組)
 │   │       ├── index.tsx     # 工具頁面元件 (預設匯出, 懶載入)
 │   │       ├── lang.ts       # 預設語言包 + 三語詞條 (zh 短語即 key, 值=[zh-TW, en]) + 本地取詞函式
 │   │       ├── lib.ts        # 純函式邏輯, 頁面與單測共用 (絕大多數工具)
-│   │       ├── lib.test.ts   # jest 單測 (163 個工具; 開發時用 `npm test -- src/App/<工具>` 只跑該工具)
-│   │       ├── data.ts       # 選項/常數表與型別 (89 個工具)
+│   │       ├── lib.test.ts   # jest 單測 (164 個工具; 開發時用 `npm test -- src/App/<工具>` 只跑該工具)
+│   │       ├── data.ts       # 選項/常數表與型別 (90 個工具)
 │   │       ├── setting.tsx   # 設定中心內本工具的設定面板 (88 個工具)
 │   │       └── intro.tsx     # About/說明 三語內容 (70 個工具)
 │   ├── layout/           # 主框架: 側邊欄/內容區
@@ -120,7 +120,7 @@ magic-tools
 
 ### `src/App/` 現有工具清單
 
-[`src/App/`](src/App/) 下現有 **213** 個工具目錄, 每個目錄 = 一個工具, 由其中 `define.tsx` 宣告。**新增工具需兩步登記**：(1) 把目錄名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 陣列 (該陣列決定側邊欄/應用中心選單順序與路由; `import.meta.glob` 只負責發現頁面元件, 不決定選單); (2) 把其 `lang.ts` 預設匯出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名稱與介面文案才能隨語言切換。按下表 `Type` 分組列出 (與側邊欄/上方功能總覽一致), 括號內為目錄數。除下列公共檔案外, 個別工具另有私有檔案 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
+[`src/App/`](src/App/) 下現有 **214** 個工具目錄, 每個目錄 = 一個工具, 由其中 `define.tsx` 宣告。**新增工具需兩步登記**：(1) 把目錄名追加到 [`src/App/index.tsx`](src/App/index.tsx) 的 `list` 陣列 (該陣列決定側邊欄/應用中心選單順序與路由; `import.meta.glob` 只負責發現頁面元件, 不決定選單); (2) 把其 `lang.ts` 預設匯出加入 [`src/App/lang-packs.ts`](src/App/lang-packs.ts), 名稱與介面文案才能隨語言切換。按下表 `Type` 分組列出 (與側邊欄/上方功能總覽一致), 括號內為目錄數。除下列公共檔案外, 個別工具另有私有檔案 (如 `AESCrypto/gcm.ts`、`Hash/sm3.ts`+`keccak.ts`、`CronRules/parse.tsx`、`Setting/setting-*.tsx` 等):
 
 **🔐 加解密 *(23)*** — `AESCrypto` · `BlowfishCrypto` · `CaesarCrypto` · `ChaCha20Crypto` · `CiscoType7` · `DESCrypto` · `HillCrypto` · `RC2Crypto` · `RC4Crypto` · `RC5Crypto` · `RC6Crypto` · `RSACrypto` · `RabbitCrypto` · `RailFenceCrypto` · `SM2Crypto` · `SM4Crypto` · `SM9Crypto` · `TEACrypto` · `TripleDESCrypto` · `VigenereCrypto` · `XTEACrypto` · `XXTEACrypto` · `ZucCrypto`
 
@@ -134,7 +134,7 @@ magic-tools
 
 **🖼️ 圖片 *(19)*** — `AppIconGenerator` · `AsciiImageGenerator` · `Base64Image` · `CodeShot` · `GifGenerator` · `GifSplit` · `IcoGenerator` · `ImageColor` · `ImageColorPicker` · `ImageGrayscale` · `ImageNegative` · `ImageResize` · `ImageSharpen` · `ImageSplit` · `ImageToSvg` · `ImageWatermark` · `PixelArt` · `PlaceholderImage` · `ShieldBadgeGenerator`
 
-**🎲 產生器 *(14)*** — `BarcodeGenerator` · `BeadPatternGenerator` · `ChatGenerator` · `CopybookGenerator` · `CronRules` · `DotMatrixFont` · `FakeMeeting` · `GitignoreGenerator` · `MockData` · `OTPGenerator` · `PasswordGenerator` · `QRCodeGenerator` · `SudokuGenerator` · `Whiteboard`
+**🎲 產生器 *(15)*** — `BarcodeGenerator` · `BeadPatternGenerator` · `CertificateGenerator` · `ChatGenerator` · `CopybookGenerator` · `CronRules` · `DotMatrixFont` · `FakeMeeting` · `GitignoreGenerator` · `MockData` · `OTPGenerator` · `PasswordGenerator` · `QRCodeGenerator` · `SudokuGenerator` · `Whiteboard`
 
 **🌐 網路工具 *(30)*** — `IpSubnetCalc` · `SubnetTool` · `SubnetCheatSheet` · `WildcardMask` · `AclTool` · `MacTool` · `VlanCheck` · `VlanPlanner` · `RouteSum` · `MaskBatch` · `AsCheck` · `MaskBinary` · `IpSort` · `VlsmCalc` · `Ipv6Subnet` · `IpProtocol` · `CidrVisualizer` · `RoutePriority` · `SubnetBits` · `VlanVisualizer` · `PacketHeader` · `MaskNumberline` · `RouteDraw` · `MtuFragment` · `PortDuplex` · `IpCheck` · `Ipam` · `DhcpPool` · `DnsRecordCheck` · `CidrOverlap`
 
