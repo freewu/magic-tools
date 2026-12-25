@@ -60,12 +60,15 @@ const CertificateGenerator = () => {
 
   const [doc, setDoc] = useState<CertDoc>(() => defaultCertDoc());
   const [templateId, setTemplateId] = useState<string>(DEFAULT_TEMPLATE_ID);
+  const [customBackground, setCustomBackground] = useState('');
+  const [useCustomBackground, setUseCustomBackground] = useState(false);
   const [editing, setEditing] = useState<CertField | null>(null);
   const [exporting, setExporting] = useState(false);
   const [printing, setPrinting] = useState(false);
 
   const shotRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const bgInputRef = useRef<HTMLInputElement>(null);
 
   const template = useMemo<CertTemplate>(
     () => templateById(templateId) ?? TEMPLATES[0],
@@ -73,6 +76,7 @@ const CertificateGenerator = () => {
   );
   const templates = useMemo(() => templatesByOrientation(template.orientation), [template.orientation]);
   const size = CERT_SIZES[template.orientation];
+  const selectedCustom = useCustomBackground && customBackground !== '';
 
   const patch = (p: Partial<CertDoc>) => setDoc((prev) => ({ ...prev, ...p }));
 
@@ -82,11 +86,9 @@ const CertificateGenerator = () => {
     setEditing(null);
   };
 
-  const onPickSeal = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
+  const readImageFile = (file: File | undefined, onDone: (dataUrl: string) => void) => {
     if (!file) return;
-    if (!file.type.startsWith('image/') && !/\.(png|jpe?g|webp|gif)$/i.test(file.name)) {
+    if (!file.type.startsWith('image/') && !/\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name)) {
       message.error(t('仅支持图片文件'));
       return;
     }
@@ -102,10 +104,26 @@ const CertificateGenerator = () => {
         message.error(tt('图片过大 (超过 {size} MB), 请压缩后重试', { size: Math.round(IMAGE_MAX_BYTES / 1024 / 1024) }));
         return;
       }
-      patch({ sealImage: result });
+      onDone(result);
     };
     reader.onerror = () => message.error(t('读取图片失败'));
     reader.readAsDataURL(file);
+  };
+
+  const onPickSeal = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    readImageFile(file, (dataUrl) => patch({ sealImage: dataUrl }));
+  };
+
+  const onPickBackground = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    readImageFile(file, (dataUrl) => {
+      setCustomBackground(dataUrl);
+      setUseCustomBackground(true);
+      setEditing(null);
+    });
   };
 
   const doExport = async () => {
@@ -175,11 +193,11 @@ html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust
               ]}
             />
             <div style={{ margin: '8px 0', color: token.colorTextSecondary, fontSize: 12 }}>
-              {tt('当前：{name}', { name: t(template.name) })}
+              {tt('当前：{name}', { name: selectedCustom ? t('自定义底图') : t(template.name) })}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
               {templates.map((tpl) => {
-                const selected = tpl.id === template.id;
+                const selected = !selectedCustom && tpl.id === template.id;
                 const ts = CERT_SIZES[tpl.orientation];
                 return (
                   <button
@@ -189,7 +207,7 @@ html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust
                     aria-label={t(tpl.name)}
                     title={t(tpl.name)}
                     aria-pressed={selected}
-                    onClick={() => { setTemplateId(tpl.id); setEditing(null); }}
+                    onClick={() => { setTemplateId(tpl.id); setUseCustomBackground(false); setEditing(null); }}
                     style={{
                       display: 'flex', flexDirection: 'column', gap: 4, padding: 4,
                       border: `1px solid ${selected ? token.colorPrimary : token.colorBorderSecondary}`,
@@ -212,6 +230,69 @@ html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust
                   </button>
                 );
               })}
+            </div>
+
+            <div style={{ marginTop: 10, paddingTop: 10, borderTop: `1px dashed ${token.colorBorderSecondary}` }}>
+              <div style={labelStyle}>{t('自定义底图')}</div>
+              <input
+                ref={bgInputRef}
+                data-testid="input-bg-image"
+                type="file"
+                accept="image/png,image/jpeg,image/*"
+                style={{ display: 'none' }}
+                onChange={onPickBackground}
+              />
+              {customBackground ? (
+                <button
+                  type="button"
+                  data-testid="cert-template-custom"
+                  aria-label={t('自定义底图')}
+                  title={t('自定义底图')}
+                  aria-pressed={selectedCustom}
+                  onClick={() => { setUseCustomBackground(true); setEditing(null); }}
+                  style={{
+                    width: 'calc((100% - 16px) / 3)', display: 'flex', flexDirection: 'column', gap: 4, padding: 4,
+                    border: `1px solid ${selectedCustom ? token.colorPrimary : token.colorBorderSecondary}`,
+                    borderRadius: 6, cursor: 'pointer',
+                    background: selectedCustom ? token.colorPrimaryBg : token.colorBgContainer,
+                  }}
+                >
+                  <div style={{
+                    position: 'relative', width: '100%', aspectRatio: `${size.w} / ${size.h}`,
+                    overflow: 'hidden', borderRadius: 4, border: '1px solid rgba(0,0,0,0.06)',
+                  }}>
+                    <img
+                      src={customBackground}
+                      alt={t('自定义底图')}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  </div>
+                  <span style={{
+                    fontSize: 11, lineHeight: 1.3, textAlign: 'center', whiteSpace: 'nowrap',
+                    color: selectedCustom ? token.colorPrimary : token.colorTextSecondary,
+                  }}>
+                    {t('自定义底图')}
+                  </span>
+                </button>
+              ) : null}
+              <Space wrap size={8} style={{ marginTop: customBackground ? 8 : 0 }}>
+                <Button size="small" icon={<UploadOutlined />} onClick={() => bgInputRef.current?.click()}>
+                  {customBackground ? t('更换底图') : t('上传底图')}
+                </Button>
+                {customBackground ? (
+                  <Button
+                    size="small"
+                    danger
+                    icon={<DeleteOutlined />}
+                    onClick={() => { setCustomBackground(''); setUseCustomBackground(false); setEditing(null); }}
+                  >
+                    {t('清除')}
+                  </Button>
+                ) : null}
+              </Space>
+              <div style={{ marginTop: 6, fontSize: 12, color: token.colorTextTertiary, lineHeight: 1.5 }}>
+                {t('支持 PNG/JPG，建议使用与当前画布比例一致的图片')}
+              </div>
             </div>
           </Card>
 
@@ -347,6 +428,7 @@ html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust
                 ref={shotRef}
                 doc={doc}
                 template={template}
+                backgroundImage={selectedCustom ? customBackground : undefined}
                 editing={editing}
                 onEditingChange={setEditing}
                 onFieldChange={(field, value) => setDoc((prev) => ({ ...prev, [field]: value }))}
@@ -367,7 +449,7 @@ html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 16 }}>
         <Card size="small" title={t('工具介绍')} style={{ flex: '1 1 420px', minWidth: 0 }}>
           <div style={{ fontSize: 13, lineHeight: 1.8, color: token.colorTextSecondary }}>
-            {t('奖状证书生成器提供多种精美的奖状与证书底图模板，支持横向和竖向版式；可自定义标题、获奖者、荣誉名称、事迹描述、颁发单位与日期，支持上传印章图片或自动生成红色圆形文字印章，一键导出高清 PNG 或直接打印。')}
+            {t('奖状证书生成器提供多种精美的奖状与证书底图模板，支持横向和竖向版式；可自定义标题、获奖者、荣誉名称、事迹描述、颁发单位与日期，支持上传自定义底图、上传印章图片或自动生成红色圆形文字印章，一键导出高清 PNG 或直接打印。')}
           </div>
         </Card>
         <Card size="small" title={t('使用说明')} style={{ flex: '1 1 420px', minWidth: 0 }}>

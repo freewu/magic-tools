@@ -162,6 +162,31 @@ describe('奖状生成器 页面', () => {
     expect(sealText).toContain('学');
   });
 
+  test('支持上传自定义底图, 可切回内置模板并清除', async () => {
+    render(<CertificateGenerator />);
+    const input = screen.getByTestId('input-bg-image') as HTMLInputElement;
+    const file = new File(['fake-bg'], 'bg.png', { type: 'image/png' });
+    Object.defineProperty(input, 'files', { value: [file], configurable: true });
+    fireEvent.change(input);
+    await waitFor(() => expect(screen.getByTestId('cert-template-custom')).toBeInTheDocument());
+    await waitFor(() => expect(preview().dataset.template).toBe('custom'));
+    expect(screen.getByTestId('cert-bg-image')).toBeInTheDocument();
+    expect(screen.getByText('当前：自定义底图')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('cert-template-heng-2'));
+    expect(preview().dataset.template).toBe('heng-2');
+    expect(screen.queryByTestId('cert-bg-image')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('cert-template-custom'));
+    expect(preview().dataset.template).toBe('custom');
+    expect(screen.getByTestId('cert-bg-image')).toBeInTheDocument();
+
+    clickButton('清除');
+    expect(screen.queryByTestId('cert-template-custom')).toBeNull();
+    expect(screen.queryByTestId('cert-bg-image')).toBeNull();
+    expect(preview().dataset.template).toBe('heng-2');
+  });
+
   test('上传印章按钮触发文件选择', () => {
     render(<CertificateGenerator />);
     const fileInput = inputOf('input-seal-image');

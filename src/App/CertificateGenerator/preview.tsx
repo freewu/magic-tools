@@ -400,6 +400,8 @@ const EditableText = ({
 export interface CertPreviewProps {
   doc: CertDoc;
   template: CertTemplate;
+  /** 自定义底图 data URL; 传入后覆盖内置模板底图 */
+  backgroundImage?: string;
   editing: CertField | null;
   onEditingChange: (field: CertField | null) => void;
   onFieldChange: (field: CertField, value: string) => void;
@@ -407,7 +409,7 @@ export interface CertPreviewProps {
 
 /** 奖状预览 (设计稿尺寸; 外层负责等比缩放) */
 export const CertPreview = forwardRef<HTMLDivElement, CertPreviewProps>(({
-  doc, template, editing, onEditingChange, onFieldChange,
+  doc, template, backgroundImage, editing, onEditingChange, onFieldChange,
 }, ref) => {
   const { locale } = useLocale();
   const p = PALETTES[template.theme];
@@ -456,7 +458,7 @@ export const CertPreview = forwardRef<HTMLDivElement, CertPreviewProps>(({
     <div
       ref={ref}
       data-testid="cert-preview"
-      data-template={template.id}
+      data-template={backgroundImage ? 'custom' : template.id}
       data-orientation={orientation}
       onClick={() => onEditingChange(null)}
       style={{
@@ -471,7 +473,19 @@ export const CertPreview = forwardRef<HTMLDivElement, CertPreviewProps>(({
         userSelect: 'none',
       }}
     >
-      <ThemeDecor template={template} />
+      {backgroundImage ? (
+        <img
+          src={backgroundImage}
+          alt=""
+          data-testid="cert-bg-image"
+          style={{
+            position: 'absolute', inset: 0, width: '100%', height: '100%',
+            objectFit: 'cover', display: 'block', pointerEvents: 'none', userSelect: 'none',
+          }}
+        />
+      ) : (
+        <ThemeDecor template={template} />
+      )}
       <div
         style={{
           position: 'absolute',
