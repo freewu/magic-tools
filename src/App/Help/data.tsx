@@ -94,6 +94,24 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2026-12-25 V2.32.0 Release", "2026-12-25 V2.32.0 Release", "2026-12-25 V2.32.0 Release"),
+    items: trio(
+      [
+        "新增应用: 工具总数 211 → 215, 新增 4 个应用 —— 「其它」分类新增 景深计算器 (7 种画幅与对应弥散圆、33 个焦距、11 档光圈、对焦距离快捷档位, 输出超焦距 / 近景深点 / 远景深点 / 总景深范围, 画幅表可点击切换, 附公式与说明), 「游戏」分类新增 数独 (4×4 / 6×6 / 9×9 棋盘、四档难度, 题目本机随机生成且保证唯一解, 候选标记 / 提示 / 撤销 / 重复数字标红, 按规格与难度记录最佳用时, 计时与自动存档, 键盘 + 鼠标 / 触屏操作与全屏), 「生成器」分类新增 奖状生成器 (12 套内置矢量底图模板横竖各 6 套, 证书标题 / 获奖者 / 荣誉名称 / 事迹描述 / 颁发单位 / 日期可自定义, 点击预览文字直接编辑并与表单双向同步, 支持上传自定义底图、印章图片或自动生成红色圆形文字印章, 导出高清 PNG 或 A4 打印) 与 舒尔特方格 (3×3–7×7 数字 / 字母随机方格, 正序 / 倒序保留当前排列, 在线计时训练、错误计数与按组合保存最佳成绩, 隐藏已点击 / 中央注视点辅助, 打印每页 1 / 2 / 4 张独立随机 A4 练习纸)",
+        "体验改进: 4 个新应用在应用中心显示 NEW 徽标, 上个版本新增的 4 个「其它」工具撤下 NEW; 设置中心「游戏」分区新增数独默认设置面板; README 与官网同步为 12 大分类 / 215 个工具",
+      ],
+      [
+        "新增應用: 工具總數 211 → 215, 新增 4 個應用 —— 「其它」分類新增 景深計算器 (7 種畫幅與對應彌散圓、33 個焦距、11 檔光圈、對焦距離快捷檔位, 輸出超焦距 / 近景深點 / 遠景深點 / 總景深範圍, 畫幅表可點擊切換, 附公式與說明), 「遊戲」分類新增 數獨 (4×4 / 6×6 / 9×9 棋盤、四檔難度, 題目本機隨機產生且保證唯一解, 候選標記 / 提示 / 撤銷 / 重複數字標紅, 按規格與難度記錄最佳用時, 計時與自動存檔, 鍵盤 + 滑鼠 / 觸控操作與全螢幕), 「產生器」分類新增 獎狀產生器 (12 套內建向量底圖範本橫豎各 6 套, 證書標題 / 獲獎者 / 榮譽名稱 / 事蹟描述 / 頒發單位 / 日期可自訂, 點擊預覽文字直接編輯並與表單雙向同步, 支援上傳自訂底圖、印章圖片或自動產生紅色圓形文字印章, 匯出高清 PNG 或 A4 列印) 與 舒爾特方格 (3×3–7×7 數字 / 字母隨機方格, 正序 / 倒序保留目前排列, 線上計時訓練、錯誤計數與按組合儲存最佳成績, 隱藏已點擊 / 中央注視點輔助, 列印每頁 1 / 2 / 4 張獨立隨機 A4 練習紙)",
+        "體驗改進: 4 個新應用在應用中心顯示 NEW 徽標, 上個版本新增的 4 個「其它」工具撤下 NEW; 設定中心「遊戲」分區新增數獨預設設定面板; README 與官網同步為 12 大分類 / 215 個工具",
+      ],
+      [
+        "New apps: tools 211 → 215, adding four tools — Depth of Field Calculator in Utilities (seven sensor formats with matching circles of confusion, 33 focal lengths, 11 apertures and focus-distance presets, reporting hyperfocal distance, near / far limits and total depth of field, with a clickable format table), Sudoku in Games (4×4 / 6×6 / 9×9 boards, four difficulties, locally generated puzzles with guaranteed unique solutions, candidates, hints, undo and conflict highlighting, best times per size and difficulty, timer and auto-save, keyboard plus mouse / touch and fullscreen), Certificate Generator in Generators (12 built-in vector background templates, six each landscape and portrait, customisable title / recipient / honour / citation / issuer / date, click-to-edit text on the preview synced with the form, custom background and seal uploads or an auto-generated red circular text seal, HD PNG export or A4 printing) and Schulte Grid in Generators (3×3–7×7 shuffled number / letter grids, ascending / descending order keeping the layout, timed training with error count and best scores per size / content / order, hide-clicked and centre fixation-dot aids, printable A4 sheets with 1 / 2 / 4 independent random grids per page)",
+        "Improvements: the four new apps show a NEW badge in the App Center while the four Utilities tools added in the previous release drop theirs; Settings gained a Sudoku defaults panel under Games; READMEs and the website now list 12 categories / 215 tools",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-12-23 V2.31.0 Release", "2026-12-23 V2.31.0 Release", "2026-12-23 V2.31.0 Release"),
     items: trio(
       [
