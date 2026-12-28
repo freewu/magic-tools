@@ -6,7 +6,7 @@ const zh = `<h2>这个工具做什么</h2>
 
 <h2>操作</h2>
 <ul>
-<li><p><b>鼠标 / 触屏</b>: 点击格子选中, 再点下方数字按钮填入 (按钮数量随棋盘规格变化); 点「擦除」清空本格 (有候选标记时清空候选)</p></li>
+<li><p><b>鼠标 / 触屏</b>: 点击格子选中, 再点下方数字按钮填入 (按钮数量随棋盘规格变化); 点「擦除」清空本格 (有候选标记时清空候选); 在已填入数字的格子上<b>右击</b>可快速清除所填数字 (题面数字不可清除)</p></li>
 <li><p><b>键盘</b>: 方向键移动选中格, <b>数字键</b>填入数字 (超出当前规格的数字忽略), <b>Backspace / Delete / 0</b> 擦除, <b>N</b> 切换候选 (笔记) 模式, <b>H</b> 提示, <b>U</b> 或 <b>Ctrl+Z</b> 撤销上一步</p></li>
 <li><p><b>候选标记</b>: 打开「候选」模式后填入的数字会记成小号候选数, 用来记录推理过程中的可能性; 正式填入数字时, 本格候选清空并自动从同行 / 同列 / 同宫的候选中移除该数字</p></li>
 <li><p><b>提示</b>: 从空格中随机挑一格填入正确数字, 卡住时可用来破局</p></li>
@@ -42,7 +42,7 @@ const tw = `<h2>這個工具做什麼</h2>
 
 <h2>操作</h2>
 <ul>
-<li><p><b>滑鼠 / 觸屏</b>: 點擊格子選中, 再點下方數字按鈕填入 (按鈕數量隨棋盤規格變化); 點「擦除」清空本格 (有候選標記時清空候選)</p></li>
+<li><p><b>滑鼠 / 觸屏</b>: 點擊格子選中, 再點下方數字按鈕填入 (按鈕數量隨棋盤規格變化); 點「擦除」清空本格 (有候選標記時清空候選); 在已填入數字的格子上<b>右擊</b>可快速清除所填數字 (題面數字不可清除)</p></li>
 <li><p><b>鍵盤</b>: 方向鍵移動選中格, <b>數字鍵</b>填入數字 (超出目前規格的數字忽略), <b>Backspace / Delete / 0</b> 擦除, <b>N</b> 切換候選 (筆記) 模式, <b>H</b> 提示, <b>U</b> 或 <b>Ctrl+Z</b> 復原上一步</p></li>
 <li><p><b>候選標記</b>: 開啟「候選」模式後填入的數字會記成小號候選數, 用來記錄推理過程中的可能性; 正式填入數字時, 本格候選清空並自動從同行 / 同列 / 同宮的候選中移除該數字</p></li>
 <li><p><b>提示</b>: 從空格中隨機挑一格填入正確數字, 卡住時可用來破局</p></li>
@@ -78,7 +78,7 @@ const en = `<h2>What this tool does</h2>
 
 <h2>Controls</h2>
 <ul>
-<li><p><b>Mouse / touch</b>: click a cell to select it, then tap a digit button (the number of buttons follows the board size); “Erase” clears the cell (or its notes if any)</p></li>
+<li><p><b>Mouse / touch</b>: click a cell to select it, then tap a digit button (the number of buttons follows the board size); “Erase” clears the cell (or its notes if any); <b>right-click</b> a filled cell to clear your entry (given clues cannot be cleared)</p></li>
 <li><p><b>Keyboard</b>: arrow keys move the selection, <b>number keys</b> enter a digit (digits beyond the current size are ignored), <b>Backspace / Delete / 0</b> erases, <b>N</b> toggles notes mode, <b>H</b> gives a hint, <b>U</b> or <b>Ctrl+Z</b> undoes the last step</p></li>
 <li><p><b>Notes</b>: in notes mode digits become small pencil marks to record candidates; entering a real digit clears that cell's notes and removes the digit from the notes of its row, column and box peers</p></li>
 <li><p><b>Hint</b>: fills a random empty cell with the correct digit — handy when you are stuck</p></li>

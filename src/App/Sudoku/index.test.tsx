@@ -129,6 +129,28 @@ describe('数独页面', () => {
     expect(cell(container, 2).className).not.toContain('sd-selected');
   });
 
+  test('右击已填数字清除所填数字, 题面数字不受影响, 可撤销', () => {
+    seed();
+    const { container } = render(<Sudoku />);
+    fireEvent.click(cell(container, 2));
+    fireEvent.click(pad(container, 4));
+    expect(cell(container, 2)).toHaveTextContent('4');
+    expect(screen.getByTestId('sd-stat-empty')).toHaveTextContent('剩余空格50');
+    // 右击玩家填入的数字: 清除该数字并阻止浏览器右键菜单
+    const notCancelled = fireEvent.contextMenu(cell(container, 2));
+    expect(notCancelled).toBe(false);
+    expect(cell(container, 2)).toHaveTextContent('');
+    expect(cell(container, 2)).toHaveAttribute('data-value', '0');
+    expect(screen.getByTestId('sd-stat-empty')).toHaveTextContent('剩余空格51');
+    // 右击题面数字: 不清除
+    fireEvent.contextMenu(cell(container, 0));
+    expect(cell(container, 0)).toHaveTextContent('5');
+    expect(cell(container, 0)).toHaveAttribute('data-given', '1');
+    // 清空操作可撤销
+    fireEvent.click(screen.getByRole('button', { name: /撤\s*销/ }));
+    expect(cell(container, 2)).toHaveTextContent('4');
+  });
+
   test('候选模式: 填入候选数字, 正式填入后清空本格候选并移除关联候选', () => {
     seed();
     const { container } = render(<Sudoku />);

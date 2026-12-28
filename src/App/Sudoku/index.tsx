@@ -170,9 +170,8 @@ const Sudoku: React.FC = () => {
     setState(next);
   }, [ selected, state, notesMode, pushHistory ]);
 
-  const eraseSelected = useCallback(() => {
-    if (!selected || state.solved) return;
-    const [ r, c ] = selected;
+  const eraseAt = useCallback((r: number, c: number) => {
+    if (state.solved) return;
     if (isGiven(state, r, c)) return;
     let next = state;
     if (state.grid[r][c] !== 0) next = eraseCell(state, r, c);
@@ -180,7 +179,12 @@ const Sudoku: React.FC = () => {
     if (next === state) return;
     pushHistory(state);
     setState(next);
-  }, [ selected, state, pushHistory ]);
+  }, [ state, pushHistory ]);
+
+  const eraseSelected = useCallback(() => {
+    if (!selected) return;
+    eraseAt(selected[0], selected[1]);
+  }, [ selected, eraseAt ]);
 
   const doHint = useCallback(() => {
     if (state.solved) return;
@@ -358,6 +362,12 @@ const Sudoku: React.FC = () => {
               data-notes={ mask }
               data-conflict={ conflicts.has(idx) ? 1 : 0 }
               onClick={ () => setSelected([ r, c ]) }
+              onContextMenu={ (e) => {
+                e.preventDefault();
+                if (state.solved) return;
+                setSelected([ r, c ]);
+                if (!given && state.grid[r][c] !== 0) eraseAt(r, c);
+              } }
             >
               { content }
             </button>
@@ -450,7 +460,7 @@ const Sudoku: React.FC = () => {
   const footerHints = (
     <Space direction="vertical" size={ 2 } style={ { textAlign: 'center' } }>
       <Text type="secondary" style={ { fontSize: 12 } }>
-        { t('方向键移动选中格 · 数字键填数 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销') }
+        { t('方向键移动选中格 · 数字键填数 · 右击已填数字清除 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销') }
       </Text>
       <Text type="secondary" style={ { fontSize: 12 } }>
         { t('同行 / 同列 / 同宫的重复数字会标红提示') }

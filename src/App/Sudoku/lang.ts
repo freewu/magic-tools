@@ -58,9 +58,9 @@ const rows: Record<string, [string, string]> = {
     '點擊格子後輸入數字, 或直接按鍵盤數字鍵填入; N 切換候選標記',
     'Pick a cell and type a digit, or use the number keys; N toggles notes',
   ],
-  '方向键移动选中格 · 数字键填数 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销': [
-    '方向鍵移動選中格 · 數字鍵填數 · Backspace / 0 擦除 · N 候選 · H 提示 · U / Ctrl+Z 復原',
-    'Arrows move the selection · number keys fill · Backspace / 0 erase · N notes · H hint · U / Ctrl+Z undo',
+  '方向键移动选中格 · 数字键填数 · 右击已填数字清除 · Backspace / 0 擦除 · N 候选 · H 提示 · U / Ctrl+Z 撤销': [
+    '方向鍵移動選中格 · 數字鍵填數 · 右擊已填數字清除 · Backspace / 0 擦除 · N 候選 · H 提示 · U / Ctrl+Z 復原',
+    'Arrows move the selection · number keys fill · right-click a filled digit to clear · Backspace / 0 erase · N notes · H hint · U / Ctrl+Z undo',
   ],
   '同行 / 同列 / 同宫的重复数字会标红提示': [
     '同行 / 同列 / 同宮的重複數字會標紅提示',
