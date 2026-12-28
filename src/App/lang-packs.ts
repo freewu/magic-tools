@@ -219,6 +219,13 @@ import SshdGen from './SshdGen/lang';
 import QuotaPlanner from './QuotaPlanner/lang';
 import LsblkParser from './LsblkParser/lang';
 import DmesgFilter from './DmesgFilter/lang';
+import BackupWindowCalc from './BackupWindowCalc/lang';
+import DiskIopsCalc from './DiskIopsCalc/lang';
+import Fail2banGenerator from './Fail2banGenerator/lang';
+import FirewallGenerator from './FirewallGenerator/lang';
+import K8sResourceCalc from './K8sResourceCalc/lang';
+import LogCapacityCalc from './LogCapacityCalc/lang';
+import SudoersGenerator from './SudoersGenerator/lang';
 
 export const langPacks = {
   Hash: Hash,
@@ -440,4 +447,11 @@ export const langPacks = {
   QuotaPlanner,
   LsblkParser,
   DmesgFilter,
+  BackupWindowCalc,
+  DiskIopsCalc,
+  Fail2banGenerator,
+  FirewallGenerator,
+  K8sResourceCalc,
+  LogCapacityCalc,
+  SudoersGenerator,
 };

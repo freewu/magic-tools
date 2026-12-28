@@ -219,6 +219,13 @@ const list = [
   'SubtitleShift',
   'LlmVram',
   'DofCalc',
+  'BackupWindowCalc',
+  'DiskIopsCalc',
+  'Fail2banGenerator',
+  'FirewallGenerator',
+  'K8sResourceCalc',
+  'LogCapacityCalc',
+  'SudoersGenerator',
 ];
 
 import { defineLoader } from './app-modules';
