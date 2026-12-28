@@ -94,6 +94,24 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2026-12-28 V2.33.0 Release", "2026-12-28 V2.33.0 Release", "2026-12-28 V2.33.0 Release"),
+    items: trio(
+      [
+        "新增应用: 工具总数 215 → 222, 「运维工具」分类新增 7 个工具 (20 → 27) —— 备份窗口与 RPO/RTO 计算 (BackupWindowCalc, 按数据量、压缩去重、带宽、备份方式与周期估算耗时, 输出实际 RPO / RTO、恢复链、窗口占用、最低带宽与保留容量, 附 3-2-1 自查), 磁盘 IOPS 计算 (DiskIopsCalc, HDD / SAS / SATA SSD / NVMe 基线, RAID 读写并行度与写惩罚, 混合随机 IOPS、顺序带宽与重建时间), fail2ban 配置生成 (Fail2banGenerator, sshd / Nginx 预设、封禁策略与累进封禁、ignoreip 白名单、风险检查与校验 / 部署 / 解封命令), 防火墙规则生成 (FirewallGenerator, iptables / nftables 双后端、默认策略、SSH 限速、端口 / 范围 / 来源 / 协议规则、ICMP 与丢弃日志及持久化命令), K8s 节点与 Pod 资源规划 (K8sResourceCalc, 节点规格与预留、DaemonSet、Pod Requests / Limits / 副本数、单节点可调度 Pod、最少与建议节点数、利用率与风险建议、Deployment YAML), 日志容量与保留估算 (LogCapacityCalc, 每日日志量、节点、压缩、副本、开销、分片与保留天数, 集群容量与节点数, Elasticsearch ILM / logrotate / Loki 配置与风险检查), sudoers 配置生成 (SudoersGenerator, 用户或组、生效主机、Runas、命令白名单或 ALL、NOPASSWD / NOEXEC / SETENV / LOG_INPUT 选项、风险检查与 visudo 校验 / 部署命令)",
+        "体验改进: 7 个新工具在应用中心显示 NEW 徽标, 上个版本新增的 4 个应用 (景深计算器 / 数独 / 奖状生成器 / 舒尔特方格) 撤下 NEW; README 与官网同步为 12 大分类 / 222 个工具",
+      ],
+      [
+        "新增應用: 工具總數 215 → 222, 「運維工具」分類新增 7 個工具 (20 → 27) —— 備份視窗與 RPO/RTO 計算 (BackupWindowCalc, 依資料量、壓縮去重、頻寬、備份方式與週期估算耗時, 輸出實際 RPO / RTO、復原鏈、視窗佔用、最低頻寬與保留容量, 附 3-2-1 自查), 磁碟 IOPS 計算 (DiskIopsCalc, HDD / SAS / SATA SSD / NVMe 基線, RAID 讀寫並行度與寫懲罰, 混合隨機 IOPS、順序頻寬與重建時間), fail2ban 設定產生 (Fail2banGenerator, sshd / Nginx 預設、封鎖策略與累進封鎖、ignoreip 白名單、風險檢查與校驗 / 部署 / 解封指令), 防火牆規則產生 (FirewallGenerator, iptables / nftables 雙後端、預設策略、SSH 限速、連接埠 / 範圍 / 來源 / 協定規則、ICMP 與丟棄日誌及持久化指令), K8s 節點與 Pod 資源規劃 (K8sResourceCalc, 節點規格與預留、DaemonSet、Pod Requests / Limits / 副本數、單節點可排程 Pod、最少與建議節點數、使用率與風險建議、Deployment YAML), 日誌容量與保留估算 (LogCapacityCalc, 每日日誌量、節點、壓縮、副本、開銷、分片與保留天數, 叢集容量與節點數, Elasticsearch ILM / logrotate / Loki 設定與風險檢查), sudoers 設定產生 (SudoersGenerator, 使用者或群組、生效主機、Runas、指令白名單或 ALL、NOPASSWD / NOEXEC / SETENV / LOG_INPUT 選項、風險檢查與 visudo 校驗 / 部署指令)",
+        "體驗改進: 7 個新工具在應用中心顯示 NEW 徽標, 上個版本新增的 4 個應用 (景深計算器 / 數獨 / 獎狀產生器 / 舒爾特方格) 撤下 NEW; README 與官網同步為 12 大分類 / 222 個工具",
+      ],
+      [
+        "New apps: tools 215 → 222, adding seven Ops Tools (20 → 27) — backup window & RPO/RTO calculator (BackupWindowCalc: estimates full / incremental / differential durations from data size, compression and dedup, bandwidth, backup method and schedule, reporting actual RPO / RTO, restore chain, window usage, minimum bandwidth and retention capacity, plus a 3-2-1 checklist), disk IOPS calculator (DiskIopsCalc: HDD / SAS / SATA SSD / NVMe baselines, RAID read / write parallelism and write penalty, mixed random IOPS, sequential throughput and rebuild time), fail2ban config generator (Fail2banGenerator: sshd / Nginx jail presets, ban policy and progressive bans, ignoreip whitelist, risk checks and validate / deploy / unban commands), firewall rule generator (FirewallGenerator: iptables and nftables scripts, default policy, SSH rate limiting, port / range / source / protocol rules, ICMP and drop logging plus persistence commands), Kubernetes resource planner (K8sResourceCalc: node specs and reserves, DaemonSets, Pod requests / limits / replicas, schedulable Pods per node, minimum and recommended node counts, utilisation and risk suggestions, Deployment YAML), log capacity & retention estimator (LogCapacityCalc: daily volume, nodes, compression, replicas, overhead, shard size and retention; cluster capacity, node count, Elasticsearch ILM / logrotate / Loki configs and risk checks) and sudoers generator (SudoersGenerator: user or group, hosts, Runas, command whitelist or ALL, NOPASSWD / NOEXEC / SETENV / LOG_INPUT options, risk checks and visudo validation / deployment commands)",
+        "Improvements: the seven new tools show a NEW badge in the App Center while the four apps added in the previous release (Depth of Field Calculator / Sudoku / Certificate Generator / Schulte Grid) drop theirs; READMEs and the website now list 12 categories / 222 tools",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-12-25 V2.32.0 Release", "2026-12-25 V2.32.0 Release", "2026-12-25 V2.32.0 Release"),
     items: trio(
       [

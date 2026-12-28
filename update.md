@@ -1,3 +1,32 @@
+# MagicTools v2.33.0
+
+## 更新内容
+
+### ✨ 新增
+
+- 新增 **7 个「运维工具」分类工具**（工具总数 215 → 222，「运维工具」20 → 27）：
+  - **备份窗口与 RPO/RTO 计算**（BackupWindowCalc）：按数据量、压缩 / 去重、带宽、备份方式与周期估算全量 / 增量 / 差异备份耗时，输出实际 RPO / RTO、恢复链、备份窗口占用、最低带宽与保留容量，附 3-2-1 自查清单
+  - **磁盘 IOPS 计算**（DiskIopsCalc）：基于 HDD / SAS / SATA SSD / NVMe 基线，按 RAID 级别读写并行度与写惩罚估算随机 IOPS、混合读写 IOPS、顺序带宽与重建时间
+  - **fail2ban 配置生成**（Fail2banGenerator）：sshd / Nginx 等 Jail 预设、封禁策略与累进封禁、ignoreip 白名单、风险检查，输出 jail.local 配置与校验 / 部署 / 解封命令
+  - **防火墙规则生成**（FirewallGenerator）：支持 iptables 与 nftables 双后端脚本，默认策略、SSH 限速、端口 / 范围 / 来源 / 协议放行规则、ICMP 与丢弃日志、风险检查及持久化命令
+  - **K8s 节点与 Pod 资源规划**（K8sResourceCalc）：按节点规格、系统预留、DaemonSet 开销与 Pod Requests / Limits / 副本数计算单节点可调度 Pod 数、最少 / 建议节点数、集群利用率与风险建议，生成 Deployment YAML 示例
+  - **日志容量与保留估算**（LogCapacityCalc）：按每日日志量、节点数、压缩比、副本、开销、分片大小与保留天数估算集群容量与节点数，生成 Elasticsearch ILM / logrotate / Loki 配置并给出风险检查
+  - **sudoers 配置生成**（SudoersGenerator）：按用户或用户组、生效主机、Runas、命令白名单或 ALL 与 NOPASSWD / NOEXEC / SETENV / LOG_INPUT 选项生成配置，附风险检查、visudo 校验与部署命令
+
+### 🛠 体验优化
+
+- **7 个新工具**在应用中心显示 **NEW** 徽标；上个版本新增的 **4 个应用**（景深计算器 / 数独 / 奖状生成器 / 舒尔特方格）撤下 NEW 徽标
+- README 三语与官网三页同步为 **12 大分类 / 222 个工具**，补充 7 个新运维工具的介绍与条目
+
+### 📊 页面总数
+
+- 工具总数 **215 → 222**（新增 7 个运维工具），分类维持 **12 个**
+- 「运维工具」**20 → 27** 个
+
+### 🛠 工程 / CI
+
+- 7 个新工具各配单元测试（`lib.test.ts` + `index.test.tsx`），全量单元测试、`npx tsc --noEmit` 与 `npm run build:renderer` 通过
+
 # MagicTools v2.32.0
 
 ## 更新内容
