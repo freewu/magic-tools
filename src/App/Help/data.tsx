@@ -94,6 +94,24 @@ const trio = (zh: string[], tw: string[], en: string[]) => ({ 'zh-CN': zh, 'zh-T
 export const eventList: HelpEvent[] = [
   {
     color: "green",
+    title: tri("2027-01-01 V2.34.0 Release", "2027-01-01 V2.34.0 Release", "2027-01-01 V2.34.0 Release"),
+    items: trio(
+      [
+        "新增应用: 工具总数 222 → 232, 「运维工具」分类新增 10 个工具 (27 → 37) —— ss / netstat 输出解析 (SsNetstatParser, 监听端口、连接状态分布、远端连接与进程占用, 标出通配地址高危端口, 支持筛选与 TSV 导出), 网卡 Bond / Bridge / VLAN 配置生成 (BondBridgeVlanGenerator, bond 模式、bridge 端口与 VLAN 子接口, 冲突校验, nmcli / netplan / ifcfg / systemd-networkd 四种格式), netplan 静态 IP 配置生成 (NetplanStaticIpGenerator, 多网卡 IPv4 / IPv6 多地址、默认网关、DNS 与静态路由), Prometheus 存储容量估算 (PrometheusStorageCalc, 活跃序列数、采集间隔、每样本字节、保留天数与磁盘余量, TSDB 磁盘需求与写入速率、启动参数、记录 / 告警规则与分析命令), auditd 审计规则生成 (AuditdRulesGenerator, 文件 watch、syscall 与特权规则、全局控制项、风险检查与 ausearch / aureport 命令), Docker daemon.json 生成 (DockerDaemonJsonGenerator, 数据目录、日志轮转、网桥地址池、镜像加速、资源限制与安全选项及 JSON 校验), Swap / ulimit 规划 (SwapUlimitPlanner, Swap 与 swappiness、nofile / nproc 推算、sysctl / limits.conf / systemd 限制与风险检查), 服务器并发与带宽估算 (ServerConcurrencyCalc, 日均 PV 推算峰值 QPS、并发、带宽与服务器台数, Nginx / Tomcat 调优与压测命令), 端口规划表生成 (PortPlanningGenerator, 服务 / 协议 / 端口范围 / 节点 / 暴露范围, 冲突与公网高危暴露检测, Markdown / CSV 导出), TLS 安全配置生成 (TlsSecurityConfigGenerator, Nginx / Apache TLS 1.2 / 1.3 档案、加密套件、HSTS、OCSP Stapling、HTTP/2、mTLS 与校验命令)",
+        "体验改进: 10 个新工具在应用中心显示 NEW 徽标, 上个版本新增的 7 个运维工具撤下 NEW; README 与官网同步为 12 大分类 / 232 个工具",
+      ],
+      [
+        "新增應用: 工具總數 222 → 232, 「運維工具」分類新增 10 個工具 (27 → 37) —— ss / netstat 輸出解析 (SsNetstatParser, 監聽連接埠、連線狀態分布、遠端連線與程序佔用, 標出萬用位址高危連接埠, 支援篩選與 TSV 匯出), 網卡 Bond / Bridge / VLAN 設定產生 (BondBridgeVlanGenerator, bond 模式、bridge 連接埠與 VLAN 子介面, 衝突檢查, nmcli / netplan / ifcfg / systemd-networkd 四種格式), netplan 靜態 IP 設定產生 (NetplanStaticIpGenerator, 多網卡 IPv4 / IPv6 多位址、預設閘道、DNS 與靜態路由), Prometheus 儲存容量估算 (PrometheusStorageCalc, 活躍序列數、採集間隔、每樣本位元組、保留天數與磁碟餘量, TSDB 磁碟需求與寫入速率、啟動參數、記錄 / 告警規則與分析指令), auditd 稽核規則產生 (AuditdRulesGenerator, 檔案 watch、syscall 與特權規則、全域控制項、風險檢查與 ausearch / aureport 指令), Docker daemon.json 產生 (DockerDaemonJsonGenerator, 資料目錄、日誌輪替、橋接位址池、映像加速、資源限制與安全選項及 JSON 檢查), Swap / ulimit 規劃 (SwapUlimitPlanner, Swap 與 swappiness、nofile / nproc 推算、sysctl / limits.conf / systemd 限制與風險檢查), 伺服器並發與頻寬估算 (ServerConcurrencyCalc, 日均 PV 推算峰值 QPS、並發、頻寬與伺服器台數, Nginx / Tomcat 調校與壓測指令), 連接埠規劃表產生 (PortPlanningGenerator, 服務 / 協定 / 連接埠範圍 / 節點 / 暴露範圍, 衝突與公網高危暴露檢查, Markdown / CSV 匯出), TLS 安全設定產生 (TlsSecurityConfigGenerator, Nginx / Apache TLS 1.2 / 1.3 設定檔、加密套件、HSTS、OCSP Stapling、HTTP/2、mTLS 與驗證指令)",
+        "體驗改進: 10 個新工具在應用中心顯示 NEW 徽標, 上個版本新增的 7 個運維工具撤下 NEW; README 與官網同步為 12 大分類 / 232 個工具",
+      ],
+      [
+        "New apps: tools 222 → 232, adding ten Ops Tools (27 → 37) — ss / netstat output parser (SsNetstatParser: listening ports, connection state counts, remote peers and process usage, flags wildcard-bound dangerous ports, supports filtering and TSV export), NIC Bond / Bridge / VLAN config generator (BondBridgeVlanGenerator: bond modes, bridge ports and VLAN sub-interfaces, conflict checks, output for nmcli / netplan / ifcfg / systemd-networkd), netplan static IP generator (NetplanStaticIpGenerator: multi-NIC Netplan YAML with IPv4 / IPv6 addresses, default gateway, DNS and static routes), Prometheus storage calculator (PrometheusStorageCalc: TSDB disk need and write rate from active series, scrape interval, bytes per sample, retention days and disk margin, plus startup flags, recording / alert rules and analysis commands), auditd rules generator (AuditdRulesGenerator: file watches, syscall and privilege rules, global controls, risk checks and ausearch / aureport commands), Docker daemon.json generator (DockerDaemonJsonGenerator: data-root, log rotation, bridge address pools, registry mirrors, resource limits and security options with JSON validation), swap / ulimit planner (SwapUlimitPlanner: swap sizing and swappiness, nofile / nproc estimates, sysctl / limits.conf / systemd limits and risk checks), server concurrency & bandwidth calculator (ServerConcurrencyCalc: peak QPS, concurrency, bandwidth and server count from daily PV, plus Nginx / Tomcat tuning and load-test commands), port planning table generator (PortPlanningGenerator: services, protocols, port ranges, nodes and exposure, conflict and dangerous public exposure checks, Markdown / CSV export) and TLS security config generator (TlsSecurityConfigGenerator: Nginx / Apache modern TLS 1.2 / 1.3 profiles, cipher suites, HSTS, OCSP stapling, HTTP/2, mTLS and validation commands)",
+        "Improvements: the ten new tools show a NEW badge in the App Center while the seven Ops Tools added in the previous release drop theirs; READMEs and the website now list 12 categories / 232 tools",
+      ],
+    ),
+  },
+  {
+    color: "green",
     title: tri("2026-12-28 V2.33.0 Release", "2026-12-28 V2.33.0 Release", "2026-12-28 V2.33.0 Release"),
     items: trio(
       [

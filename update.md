@@ -1,3 +1,35 @@
+# MagicTools v2.34.0
+
+## 更新内容
+
+### ✨ 新增
+
+- 新增 **10 个「运维工具」分类工具**（工具总数 222 → 232，「运维工具」27 → 37）：
+  - **ss / netstat 输出解析**（SsNetstatParser）：解析 ss 与 netstat 输出，统计监听端口、连接状态分布、远端连接与进程占用，标出监听在通配地址的高危端口，支持按状态 / 端口 / IP / 进程筛选并导出 TSV
+  - **网卡 Bond / Bridge / VLAN 配置生成**（BondBridgeVlanGenerator）：生成 Linux bond 模式、bridge 端口与 VLAN 子接口配置，含冲突校验，输出 nmcli / netplan / ifcfg / systemd-networkd 四种格式
+  - **netplan 静态 IP 配置生成**（NetplanStaticIpGenerator）：多网卡 Netplan YAML，支持 IPv4 / IPv6 多地址、默认网关、DNS 与静态路由及校验
+  - **Prometheus 存储容量估算**（PrometheusStorageCalc）：按活跃序列数、采集间隔、每样本字节、保留天数与磁盘余量估算 TSDB 磁盘需求与写入速率，生成启动参数、记录 / 告警规则与分析命令
+  - **auditd 审计规则生成**（AuditdRulesGenerator）：文件 watch、syscall 与特权规则、全局控制项、风险检查与 augenrules / ausearch / aureport 命令
+  - **Docker daemon.json 生成**（DockerDaemonJsonGenerator）：数据目录、日志驱动与轮转、网桥地址池、镜像加速、资源限制与安全选项，附 JSON 校验
+  - **Swap / ulimit 规划**（SwapUlimitPlanner）：按内存与场景规划 Swap 与 swappiness，按并发连接推算 nofile / nproc，输出 sysctl / limits.conf / systemd 限制并做风险检查
+  - **服务器并发与带宽估算**（ServerConcurrencyCalc）：按日均 PV、单请求大小与峰值系数估算峰值 QPS、并发、带宽与服务器台数，附 Nginx / Tomcat 调优与压测命令
+  - **端口规划表生成**（PortPlanningGenerator）：整理服务、协议、端口范围、节点与暴露范围，检测端口冲突与公网高危暴露，导出 Markdown / CSV
+  - **TLS 安全配置生成**（TlsSecurityConfigGenerator）：Nginx / Apache 现代 TLS 1.2 / 1.3 档案、加密套件、HSTS、OCSP Stapling、HTTP/2、mTLS 与校验命令
+
+### 🛠 体验优化
+
+- **10 个新工具**在应用中心显示 **NEW** 徽标；上个版本新增的 **7 个运维工具**（备份窗口与 RPO/RTO / 磁盘 IOPS / fail2ban / 防火墙规则 / K8s 资源规划 / 日志容量 / sudoers）撤下 NEW 徽标
+- README 三语与官网三页同步为 **12 大分类 / 232 个工具**，补充 10 个新运维工具的介绍与条目
+
+### 📊 页面总数
+
+- 工具总数 **222 → 232**（新增 10 个运维工具），分类维持 **12 个**
+- 「运维工具」**27 → 37** 个
+
+### 🛠 工程 / CI
+
+- 10 个新工具各配单元测试（`lib.test.ts` + `index.test.tsx`），全量单元测试、`npx tsc --noEmit` 与 `npm run build:renderer` 通过
+
 # MagicTools v2.33.0
 
 ## 更新内容
