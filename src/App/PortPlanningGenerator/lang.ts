@@ -1,0 +1,126 @@
+import { createLangPack } from '../../lib/ui-lang';
+
+const { pack, u, uT } = createLangPack('端口規劃表產生器', 'port planning table generator', {
+  '端口规划表生成器': ['端口規劃表產生器', 'Port planning table generator'],
+  '按服务、协议、端口范围、节点与暴露范围整理端口规划，自动检测端口冲突与公网高危暴露，导出 Markdown / CSV': [
+    '按服務、協定、連接埠範圍、節點與暴露範圍整理連接埠規劃，自動偵測連接埠衝突與公網高危暴露，匯出 Markdown / CSV',
+    'Organize port plans by service, protocol, port range, node and exposure scope; detect conflicts and public high-risk exposure; export Markdown / CSV',
+  ],
+  '场景预设': ['情境預設', 'Presets'],
+  'Web 应用基础': ['Web 應用基礎', 'Web app basics'],
+  'Nginx 80/443 + SSH + 应用 8080': ['Nginx 80/443 + SSH + 應用 8080', 'Nginx 80/443 + SSH + app 8080'],
+  '数据库服务器': ['資料庫伺服器', 'Database server'],
+  'MySQL / Redis / PostgreSQL + 监控端口': ['MySQL / Redis / PostgreSQL + 監控連接埠', 'MySQL / Redis / PostgreSQL + monitoring ports'],
+  'Kubernetes 节点': ['Kubernetes 節點', 'Kubernetes node'],
+  'apiserver / etcd / kubelet / NodePort': ['apiserver / etcd / kubelet / NodePort', 'apiserver / etcd / kubelet / NodePort'],
+  '中间件集群': ['中介軟體叢集', 'Middleware cluster'],
+  'RabbitMQ / Kafka / ZooKeeper / Elasticsearch': ['RabbitMQ / Kafka / ZooKeeper / Elasticsearch', 'RabbitMQ / Kafka / ZooKeeper / Elasticsearch'],
+  '监控与运维': ['監控與維運', 'Monitoring & ops'],
+  'Prometheus / Grafana / Loki / Exporters': ['Prometheus / Grafana / Loki / Exporters', 'Prometheus / Grafana / Loki / Exporters'],
+  '端口规划明细': ['連接埠規劃明細', 'Port plan details'],
+  '共 {n} 条': ['共 {n} 條', '{n} entries'],
+  '添加端口': ['新增連接埠', 'Add port'],
+  '服务 / 组件': ['服務 / 元件', 'Service / component'],
+  '协议': ['協定', 'Protocol'],
+  '端口 / 范围': ['連接埠 / 範圍', 'Port / range'],
+  '节点 / 主机': ['節點 / 主機', 'Node / host'],
+  '暴露范围': ['暴露範圍', 'Exposure'],
+  '用途说明': ['用途說明', 'Purpose'],
+  '操作': ['操作', 'Actions'],
+  '删除': ['刪除', 'Delete'],
+  'TCP': ['TCP', 'TCP'],
+  'UDP': ['UDP', 'UDP'],
+  'TCP+UDP': ['TCP+UDP', 'TCP+UDP'],
+  '仅本机': ['僅本機', 'Localhost only'],
+  '内网': ['內網', 'Intranet'],
+  '公网': ['公網', 'Public'],
+  '端口支持单端口（如 8080）与范围（如 30000-32767）。节点留空或填 * 表示所有节点（全局）；不同节点/主机可复用同一端口，同一节点内同协议端口重叠会判定为冲突；TCP 与 UDP 使用相同端口不冲突。': [
+    '連接埠支援單一連接埠（如 8080）與範圍（如 30000-32767）。節點留空或填 * 表示所有節點（全域）；不同節點/主機可重複使用同一連接埠，同一節點內同協定連接埠重疊會判定為衝突；TCP 與 UDP 使用相同連接埠不衝突。',
+    'Ports accept a single port (e.g. 8080) or a range (e.g. 30000-32767). Blank or * means all nodes (global); different nodes/hosts may reuse a port, overlapping same-protocol ports on the same node conflict; TCP and UDP on the same port do not conflict.',
+  ],
+  '参数有误': ['參數有誤', 'Invalid parameters'],
+  '规划概览与校验': ['規劃概覽與校驗', 'Plan overview & validation'],
+  '服务条目': ['服務條目', 'Service entries'],
+  '规划端口总数': ['規劃連接埠總數', 'Total planned ports'],
+  '公网暴露条目': ['公網暴露條目', 'Public entries'],
+  '错误 / 警告': ['錯誤 / 警告', 'Errors / warnings'],
+  '{n} 条': ['{n} 條', '{n} entries'],
+  '{n} 个': ['{n} 個', '{n} ports'],
+  '有 {n} 条安全或规划提醒': ['有 {n} 條安全或規劃提醒', '{n} security or planning reminders'],
+  '未发现端口冲突或明显风险。': ['未發現連接埠衝突或明顯風險。', 'No port conflicts or obvious risks found.'],
+  '导出与核对': ['匯出與核對', 'Export & verification'],
+  '复制': ['複製', 'Copy'],
+  'Markdown 表格': ['Markdown 表格', 'Markdown table'],
+  'CSV': ['CSV', 'CSV'],
+  '核对命令': ['核對命令', 'Verification commands'],
+  'Markdown 可直接粘贴到 Wiki / 工单 / 设计文档；CSV 可导入 Excel（含逗号字段已加引号转义）；核对命令需在目标主机和目标网络环境中按最小权限执行。': [
+    'Markdown 可直接貼到 Wiki / 工單 / 設計文件；CSV 可匯入 Excel（含逗號欄位已加引號轉義）；核對命令需在目標主機與目標網路環境中按最小權限執行。',
+    'Markdown can be pasted into wiki/tickets/design docs; CSV imports into Excel (comma fields are quoted); run verification commands on the target host/network with least privilege.',
+  ],
+  '规划说明': ['規劃說明', 'Planning notes'],
+  '端口范围必须在 1–65535 之间；1–1023 为特权端口，非 root 进程需要 CAP_NET_BIND_SERVICE 才能监听。': [
+    '連接埠範圍必須在 1–65535 之間；1–1023 為特權連接埠，非 root 程序需要 CAP_NET_BIND_SERVICE 才能監聽。',
+    'Ports must be between 1–65535; 1–1023 are privileged and require root or CAP_NET_BIND_SERVICE.',
+  ],
+  'Linux 默认临时端口范围通常为 32768–60999，服务监听端口尽量避开该区间，避免与客户端出站连接随机端口冲突；如确实需要可调整 net.ipv4.ip_local_port_range。': [
+    'Linux 預設臨時連接埠範圍通常為 32768–60999，服務監聽連接埠盡量避開該區間，避免與用戶端出站連線隨機連接埠衝突；如確實需要可調整 net.ipv4.ip_local_port_range。',
+    'Linux ephemeral ports are usually 32768–60999; avoid listening in this range to prevent clashes with outbound connections, or tune net.ipv4.ip_local_port_range.',
+  ],
+  '冲突判定按「节点 + 协议 + 端口区间」进行：同一节点内同协议端口重叠为错误，TCP 与 UDP 同端口互不冲突，不同节点/主机可复用同一端口；节点留空或 * 表示所有节点（与指定节点重叠也会视为冲突）。': [
+    '衝突判定按「節點 + 協定 + 連接埠區間」進行：同一節點內同協定連接埠重疊為錯誤，TCP 與 UDP 同連接埠互不衝突，不同節點/主機可重複使用同一連接埠；節點留空或 * 表示所有節點（與指定節點重疊也會視為衝突）。',
+    'Conflicts are checked by node + protocol + port range: overlapping same-protocol ports on one node are errors, TCP and UDP do not conflict, different nodes may reuse ports; blank or * means all nodes (overlapping named nodes also conflict).',
+  ],
+  '公网暴露的高危端口（如 MySQL 3306、Redis 6379、Elasticsearch 9200、Docker 2375、etcd 2379、Kubelet 10250 等）以及公网 SSH 会被重点提示；生产建议仅暴露必要的 80/443 等入口，数据面与管理端口收敛到内网或通过 VPN/跳板机访问。': [
+    '公網暴露的高危連接埠（如 MySQL 3306、Redis 6379、Elasticsearch 9200、Docker 2375、etcd 2379、Kubelet 10250 等）以及公網 SSH 會被重點提示；生產建議僅暴露必要的 80/443 等入口，資料面與管理連接埠收斂到內網或透過 VPN/跳板機存取。',
+    'Publicly exposed high-risk ports (MySQL 3306, Redis 6379, Elasticsearch 9200, Docker 2375, etcd 2379, Kubelet 10250, etc.) and public SSH are highlighted; expose only necessary 80/443 in production and keep data/management ports internal or behind VPN/bastion.',
+  ],
+  '防火墙与服务实际监听需以目标主机为准：可用 ss -tulnp 查看实际监听，firewall-cmd --list-all、ufw status、nft list ruleset 核对防火墙放行范围。': [
+    '防火牆與服務實際監聽需以目標主機為準：可用 ss -tulnp 查看實際監聽，firewall-cmd --list-all、ufw status、nft list ruleset 核對防火牆放行範圍。',
+    'Verify actual listeners and firewall rules on the target host: use ss -tulnp, firewall-cmd --list-all, ufw status and nft list ruleset.',
+  ],
+  '云服务器还需同时核对安全组 / 网络 ACL 规则，Kubernetes 环境需同步核对 Service、NodePort、NetworkPolicy 与云负载均衡监听配置。': [
+    '雲端伺服器還需同時核對安全群組 / 網路 ACL 規則，Kubernetes 環境需同步核對 Service、NodePort、NetworkPolicy 與雲端負載平衡監聽設定。',
+    'On cloud servers also check security groups/network ACLs; in Kubernetes also check Services, NodePorts, NetworkPolicies and load balancer listeners.',
+  ],
+  '已复制': ['已複製', 'Copied'],
+  '至少需要保留一条端口规划记录': ['至少需要保留一筆連接埠規劃記錄', 'Keep at least one port plan entry'],
+  '第 {row} 行：服务 / 组件名称不能为空': ['第 {row} 列：服務 / 元件名稱不能為空', 'Row {row}: service/component name is required'],
+  '第 {row} 行（{svc}）：端口不能为空': ['第 {row} 列（{svc}）：連接埠不能為空', 'Row {row} ({svc}): port is required'],
+  '第 {row} 行（{svc}）：端口格式无效，仅支持单端口（如 8080）或范围（如 30000-32767）': [
+    '第 {row} 列（{svc}）：連接埠格式無效，僅支援單一連接埠（如 8080）或範圍（如 30000-32767）',
+    'Row {row} ({svc}): invalid port format; use a single port (8080) or range (30000-32767)',
+  ],
+  '第 {row} 行（{svc}）：端口范围必须在 1–65535 之间': ['第 {row} 列（{svc}）：連接埠範圍必須在 1–65535 之間', 'Row {row} ({svc}): port must be within 1–65535'],
+  '第 {row} 行（{svc}）：起始端口不能大于结束端口': ['第 {row} 列（{svc}）：起始連接埠不能大於結束連接埠', 'Row {row} ({svc}): start port cannot exceed end port'],
+  '端口冲突：节点 {node} 上的 {proto} 端口 {portA} 与 {portB} 重叠（{svcA} 与 {svcB}）': [
+    '連接埠衝突：節點 {node} 上的 {proto} 連接埠 {portA} 與 {portB} 重疊（{svcA} 與 {svcB}）',
+    'Port conflict: {proto} ports {portA} and {portB} overlap on node {node} ({svcA} vs {svcB})',
+  ],
+  '包含 1–1023 特权端口：{list}；非 root 或未授予 CAP_NET_BIND_SERVICE 的进程无法监听。': [
+    '包含 1–1023 特權連接埠：{list}；非 root 或未授予 CAP_NET_BIND_SERVICE 的程序無法監聽。',
+    'Includes privileged ports 1–1023: {list}; non-root processes without CAP_NET_BIND_SERVICE cannot listen.',
+  ],
+  '端口范围与 Linux 默认临时端口范围 32768–60999 重叠：{list}；服务监听端口尽量避开该区间，或调整 net.ipv4.ip_local_port_range。': [
+    '連接埠範圍與 Linux 預設臨時連接埠範圍 32768–60999 重疊：{list}；服務監聽連接埠盡量避開該區間，或調整 net.ipv4.ip_local_port_range。',
+    'Port range overlaps Linux ephemeral range 32768–60999: {list}; avoid listening in this range or tune net.ipv4.ip_local_port_range.',
+  ],
+  '{svc}（{port}）覆盖 {count} 个端口，端口范围过大，建议按实际需要缩小范围。': [
+    '{svc}（{port}）涵蓋 {count} 個連接埠，連接埠範圍過大，建議依實際需要縮小範圍。',
+    '{svc} ({port}) covers {count} ports — range too large; narrow it to actual needs.',
+  ],
+  '公网暴露高危端口：{list}；生产建议仅暴露必要的 80/443 等入口，数据面与管理端口收敛到内网或通过 VPN/跳板机访问。': [
+    '公網暴露高危連接埠：{list}；生產建議僅暴露必要的 80/443 等入口，資料面與管理連接埠收斂到內網或透過 VPN/跳板機存取。',
+    'Publicly exposed high-risk ports: {list}; expose only necessary 80/443 and keep data/management ports internal or behind VPN/bastion.',
+  ],
+  '公网暴露 SSH（22）：{list}；建议限制来源 IP 或改用堡垒机登录。': [
+    '公網暴露 SSH（22）：{list}；建議限制來源 IP 或改用跳板機登入。',
+    'Public SSH (22): {list}; restrict source IPs or use a bastion host.',
+  ],
+  '公网暴露大范围端口：{svc}（{port}，共 {count} 个端口），建议仅放行必要端口。': [
+    '公網暴露大範圍連接埠：{svc}（{port}，共 {count} 個連接埠），建議僅放行必要連接埠。',
+    'Publicly exposed wide port range: {svc} ({port}, {count} ports); allow only necessary ports.',
+  ],
+});
+
+export default pack;
+export { u, uT };

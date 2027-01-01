@@ -226,6 +226,16 @@ import FirewallGenerator from './FirewallGenerator/lang';
 import K8sResourceCalc from './K8sResourceCalc/lang';
 import LogCapacityCalc from './LogCapacityCalc/lang';
 import SudoersGenerator from './SudoersGenerator/lang';
+import SsNetstatParser from './SsNetstatParser/lang';
+import BondBridgeVlanGenerator from './BondBridgeVlanGenerator/lang';
+import PrometheusStorageCalc from './PrometheusStorageCalc/lang';
+import NetplanStaticIpGenerator from './NetplanStaticIpGenerator/lang';
+import AuditdRulesGenerator from './AuditdRulesGenerator/lang';
+import DockerDaemonJsonGenerator from './DockerDaemonJsonGenerator/lang';
+import SwapUlimitPlanner from './SwapUlimitPlanner/lang';
+import PortPlanningGenerator from './PortPlanningGenerator/lang';
+import ServerConcurrencyCalc from './ServerConcurrencyCalc/lang';
+import TlsSecurityConfigGenerator from './TlsSecurityConfigGenerator/lang';
 
 export const langPacks = {
   Hash: Hash,
@@ -454,4 +464,14 @@ export const langPacks = {
   K8sResourceCalc,
   LogCapacityCalc,
   SudoersGenerator,
+  SsNetstatParser,
+  BondBridgeVlanGenerator,
+  PrometheusStorageCalc,
+  NetplanStaticIpGenerator,
+  AuditdRulesGenerator,
+  DockerDaemonJsonGenerator,
+  SwapUlimitPlanner,
+  PortPlanningGenerator,
+  ServerConcurrencyCalc,
+  TlsSecurityConfigGenerator,
 };
